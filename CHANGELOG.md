@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.10.0 — 2026-11-29
+
+- Every glyph now carries three fortune lines of its own (420 lines total): short, written for that glyph alone, in the fortune-cookie register — one concrete image and one turn. A reading draws one by entropy, so the same glyph speaks in its own voice and still varies draw to draw; drawing the same glyph twice in a row never repeats the line.
+- The template sentences (SENTENCES / SPREAD_SENTENCES) retire: they slotted a facet word into a dozen shared frames, so every glyph ended up saying the same sentences. The fourteen curated v0.2.0 lines live on as the first variant of their glyphs.
+- The 140th glyph joins the deck: ℑ (m'ir) — Self-Reflective Sovereignty; Soul-Aware Recursion; Fused Identities — added from the bot's live map. Note: the repo glyph map is still at 139; the orb now carries ℑ ahead of it.
+- Unchanged: the full map definition is always shown alongside the fortune, with the emphasized facet as small print; the live field read, provenance, baseline and quota are exactly as in v0.9.0. Daily glyph / daily spread and lexicon consults use the same fortunes.
+- Verified with the real page code in a harness: deck 140, FORTUNES 140 × 3 with no line shared between glyphs, all fourteen v0.2.0 lines preserved verbatim, entropy-controlled draws land on each of a glyph's three variants, the no-repeat rule advances the variant, and spread glyphs each draw from their own list.
+
 ## v0.9.0 — 2026-11-29
 
 - Live field read: every live reading now pulls ANU, LfDR, NQSN and QbitSeed at once, plus the DRAND control, and pools the fresh quantum bytes in fixed order ANU, LfDR, NQSN, QbitSeed — the same logic as the Discord bot's `?qscry` / `?qspread` (v1.3.1). The source selector is gone; there is no single-source draw any more.
