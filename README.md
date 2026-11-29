@@ -4,20 +4,21 @@ A scrying orb whose readings are drawn from real quantum randomness, not a PRNG.
 
 Ask a question, scry a single glyph or draw a three-glyph spread (Assertion → Transformation → Anchoring). Each reading is composed fresh from the Glyphic Cybermancy map: a short sentence built from the emphasized facet, the glyph's word, and the spread role, with the full map definition always shown alongside.
 
-## Live QRNG mode (default)
+## Live QRNG mode (default) — the field read
 
-One 64-byte draw per reading, from a selectable live quantum source via its Cloudflare Worker proxy:
+Every live reading pulls all four quantum sources at once, plus the DRAND control, and pools the fresh quantum bytes in fixed order ANU, LfDR, NQSN, QbitSeed — the same logic as the Discord bot's `?qscry` / `?qspread`. One field read per reading, one 64-byte draw per source:
 
-- **LfDR — Quantis** (default): ID Quantique Quantis hardware, on-demand, no key.
 - **ANU Quantum Numbers**: vacuum fluctuations, Canberra, on-demand, Worker-held key.
-- **QbitSeed — IBM Quantum**: Heron QPU reservoir, pool-served, Ed25519 certificate per draw. Only `ibm_quantum` draws count.
+- **LfDR — Quantis**: ID Quantique Quantis hardware, on-demand, no key.
 - **NQSN Beacon — Singapore**: NIST Beacon 2.0 pulse, one shared 512-bit pulse per minute. Beacon, not on-demand per user; pulses older than 2 minutes are stale and excluded.
+- **QbitSeed — IBM Quantum**: Heron QPU reservoir, pool-served, Ed25519 certificate per draw. Only `ibm_quantum` draws count.
+- **DRAND** (control): a public randomness beacon, not quantum — fetched for contrast, never pooled, never in the coherence figure.
 
-The bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 of the 64 bytes.
+The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 256.
 
-Provenance is shown under every live reading: source, route, sample time, SHA-256, bit-balance z, and bytes used. **Capture baseline** takes a draw before the question, so a reading shows its focus-minus-baseline shift. **Check coherence** fetches all four quantum sources plus the DRAND control in parallel and combines their z-scores (Stouffer); it costs 1 ANU and 1 QbitSeed request and does not choose glyphs.
+Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.
 
-If no quantum source is up, the orb shows no reading and nothing is substituted. There is no silent fallback.
+If no quantum source answers, the orb shows no reading and nothing is substituted. There is no silent fallback.
 
 ## Local mode
 
@@ -32,4 +33,5 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.9.0: Live field read — all four quantum sources pooled per reading, same logic as the bot's `?qscry`.
 - v0.8.0: Live QRNG mode, based on Scrying Orb v0.7.3.
