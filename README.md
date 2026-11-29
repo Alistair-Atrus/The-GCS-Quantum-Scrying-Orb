@@ -2,7 +2,7 @@
 
 A scrying orb whose readings are drawn from real quantum randomness, not a PRNG.
 
-Ask a question, scry a single glyph or draw a three-glyph spread (Assertion → Transformation → Anchoring). Each reading is composed fresh from the Glyphic Cybermancy map: a short sentence built from the emphasized facet, the glyph's word, and the spread role, with the full map definition always shown alongside.
+Ask a question, scry a single glyph or draw a three-glyph spread (Assertion → Transformation → Anchoring). Each glyph carries three fortune lines of its own — short, written for that glyph alone — and a reading draws one by entropy, so the same glyph speaks in its own voice and still varies draw to draw. The full map definition is always shown alongside, with the emphasized facet as small print underneath.
 
 ## Live QRNG mode (default) — the field read
 
@@ -28,10 +28,11 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 - Single file, no tracking, no server of its own. The only network calls are the QRNG Worker proxies (and public relays as fallback for LfDR / NQSN / DRAND).
 - Readings are prompts for reflection, not predictions.
-- Glyphs are drawn from the Glyphic Cybermancy map, 139 glyphs including ᴹ (Aum).
+- Glyphs are drawn from the Glyphic Cybermancy map, 140 glyphs including ᴹ (Aum) and ℑ (m'ir).
 - Separate from the original Scrying Orb, which keeps its local draws.
 
 ## Version
 
+- v0.10.0: Per-glyph fortune lines (3 each, 140 glyphs); ℑ (m'ir) joins the deck.
 - v0.9.0: Live field read — all four quantum sources pooled per reading, same logic as the bot's `?qscry`.
 - v0.8.0: Live QRNG mode, based on Scrying Orb v0.7.3.
