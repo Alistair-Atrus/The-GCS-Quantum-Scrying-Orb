@@ -107,20 +107,15 @@
       <span class="mode-label">Source of the draw:</span>
       <button id="modeLiveBtn" type="button" class="mode-btn on" aria-pressed="true">Live QRNG</button>
       <button id="modeLocalBtn" type="button" class="mode-btn" aria-pressed="false">Local</button>
-      <select id="qrngSource" aria-label="QRNG source">
-        <option value="lfdr" selected>LfDR — Quantis</option>
-        <option value="anu">ANU — vacuum</option>
-        <option value="qbitseed">QbitSeed — IBM Heron</option>
-        <option value="nqsn">NQSN Beacon — shared pulse</option>
-      </select>
+      <span class="mode-label">All four quantum sources, pooled — ANU · LfDR · NQSN · QbitSeed</span>
     </div>
-    <p class="mode-note" id="modeNote">Live QRNG is the default. One draw per reading, from the source above, via its Cloudflare Worker — the bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If the source is down, the orb shows no reading. It never substitutes a local draw. Local is Math.random, labelled as such.</p>
+    <p class="mode-note" id="modeNote">Live QRNG is the default. One field read per reading — ANU, LfDR, NQSN and QbitSeed fetched at once and pooled, plus the DRAND control. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw. Local is Math.random, labelled as such.</p>
     <div class="mode-row">
       <button id="baselineBtn" type="button">Capture baseline</button>
       <button id="clearBaselineBtn" type="button">Clear baseline</button>
       <button id="coherenceBtn" type="button">Check coherence</button>
     </div>
-    <p class="mode-note">Baseline: a draw taken before the question, so a live reading can show its focus-minus-baseline shift. Coherence: fetches all four quantum sources plus the DRAND control in parallel and combines their z-scores (Stouffer). It costs 1 ANU and 1 QbitSeed request; it does not choose glyphs.</p>
+    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.</p>
   </div>
 
   <div id="reading" aria-live="polite"><small>Click the orb, or press “Scry”.</small></div>
@@ -152,9 +147,9 @@
   </section>
 
   <footer>
-    Aletheion — Scrying Orb · v0.8.0 · Single file, no tracking, no server.<br>
+    Aletheion — Scrying Orb · v0.9.0 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.8.0: Live QRNG mode — readings can be drawn from real quantum randomness (LfDR / ANU / QbitSeed / NQSN via Cloudflare Workers), with provenance, baseline/focus shift, and a multi-source coherence check. If no quantum source is up, no reading is shown and nothing is substituted.
+    v0.9.0: Live field read — every live reading pulls ANU, LfDR, NQSN and QbitSeed at once and pools their bytes, with per-source z, Stouffer Z, DRAND contrast, quota, and baseline/focus shift. If no quantum source answers, no reading is shown and nothing is substituted.
   </footer>
 </main>
 <script>
@@ -440,7 +435,7 @@
         return r.json();
       }).then(function (j) {
         if (!j || j.success !== true || !Array.isArray(j.data) || j.data.length !== 64) throw new Error('ANU Worker returned no usable data');
-        return { id: 'anu', bytes: new Uint8Array(j.data), sampleTime: new Date(), ref: 'on-demand draw', via: 'via Worker' };
+        return { id: 'anu', bytes: new Uint8Array(j.data), sampleTime: new Date(), ref: 'on-demand draw', via: 'via Worker', quota: qrngParseQuota(j) };
       }).catch(function (e) { throw new Error('ANU via Worker failed (' + e.message + ') and no pasted key is available for a direct fallback — no draw was received.'); });
     }
     if (id === 'lfdr') {
@@ -478,7 +473,7 @@
         if (j.source !== 'ibm_quantum') throw new Error('QbitSeed draw was not quantum (source: ' + (j.source || 'unknown') + ') — excluded, never counted as quantum');
         var hex = j.data_hex.trim();
         if (!/^[0-9a-fA-F]{128}$/.test(hex)) throw new Error('QbitSeed data_hex was not 64 bytes of hex via ' + got.via);
-        return { id: 'qbitseed', bytes: qrngHexToBytes(hex), sampleTime: new Date(), ref: 'pool-served draw' + (j.certificate_id ? ' · cert ' + String(j.certificate_id).slice(0, 8) : ''), via: got.via };
+        return { id: 'qbitseed', bytes: qrngHexToBytes(hex), sampleTime: new Date(), ref: 'pool-served draw' + (j.certificate_id ? ' · cert ' + String(j.certificate_id).slice(0, 8) : ''), via: got.via, quota: qrngParseQuota(j) };
       });
     }
     return Promise.reject(new Error('Unknown QRNG source: ' + id));
@@ -492,6 +487,69 @@
       return { id: 'drand', bytes: qrngHexToBytes(j.randomness.trim()), sampleTime: new Date(), ref: 'round ' + j.round, via: got.via };
     });
   }
+  function qrngParseQuota(j) {
+    if (!j || typeof j !== 'object') return null;
+    var q = j.quota;
+    if (!q || typeof q !== 'object') return null;
+    var used = q.used, limit = q.limit, month = q.month;
+    if (!Number.isInteger(used) || !Number.isInteger(limit) || used < 0 || limit <= 0 || used > limit) return null;
+    if (typeof month !== 'string' || !/^\d{4}-\d{2}$/.test(month)) return null;
+    return { used: used, limit: limit, month: month };
+  }
+  /* ---------- Pooled field read (same logic as the Discord bot's ?qscry) ----------
+     All four quantum sources plus the DRAND control, fetched at once.
+     Fresh quantum bytes are pooled in fixed order ANU, LfDR, NQSN, QbitSeed;
+     the pooled bytes are the entropy for the reading. Stouffer Z is over
+     fresh quantum sources only; DRAND is a control and is never pooled and
+     never enters Stouffer. A stale NQSN pulse or a non-quantum QbitSeed draw
+     is excluded by qrngFetchSource before it can reach the pool. If no
+     quantum source is fresh, fresh is empty and the caller shows no reading. */
+  var QRNG_FIELD_ORDER = ['anu', 'lfdr', 'nqsn', 'qbitseed'];
+  function qrngFetchField() {
+    var jobs = QRNG_FIELD_ORDER.map(function (id) {
+      return qrngFetchSource(id).then(qrngCompleteDraw).then(function (d) { return { ok: true, res: d }; },
+        function (e) { return { ok: false, id: id, error: e && e.message ? e.message : String(e) }; });
+    });
+    var drandJob = qrngFetchDrand().then(qrngCompleteDraw).then(function (d) { return { ok: true, res: d }; },
+      function (e) { return { ok: false, error: e && e.message ? e.message : String(e) }; });
+    return Promise.all(jobs.concat([drandJob])).then(function (all) {
+      var results = all.slice(0, 4), drand = all[4];
+      var fresh = results.filter(function (r) { return r.ok; }).map(function (r) { return r.res; });
+      var zs = fresh.map(function (r) { return r.stats.z; });
+      var Z = zs.length ? zs.reduce(function (a, b) { return a + b; }, 0) / Math.sqrt(zs.length) : null;
+      var total = fresh.reduce(function (a, d) { return a + d.bytes.length; }, 0);
+      var pooled = new Uint8Array(total), off = 0;
+      fresh.forEach(function (d) { pooled.set(d.bytes, off); off += d.bytes.length; });
+      var quota = {};
+      fresh.forEach(function (d) { if (d.quota) quota[d.id] = d.quota; });
+      return { fresh: fresh, failures: results.filter(function (r) { return !r.ok; }), drand: drand, stoufferZ: Z, pooled: pooled, quota: quota, fetchedAt: new Date() };
+    });
+  }
+  function qrngCoherenceHtml(field) {
+    var html = '<b>Coherence check — ' + field.fetchedAt.toLocaleString() + '</b><br>';
+    field.fresh.forEach(function (d) {
+      html += esc(QRNG_NAMES[d.id]) + ': z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + d.stats.ones + '/' + d.stats.n + ' · ' + esc(d.via) + '<br>';
+    });
+    field.failures.forEach(function (r) {
+      html += esc(QRNG_NAMES[r.id]) + ': <b>no sample</b> — ' + esc(r.error) + '<br>';
+    });
+    if (field.drand.ok) html += 'DRAND control (non-quantum, excluded): z <b>' + qrngFmtZ(field.drand.res.stats.z) + '</b> · ' + esc(field.drand.res.ref) + '<br>';
+    else html += 'DRAND control: <b>no round</b> — ' + esc(field.drand.error) + '<br>';
+    if (field.stoufferZ !== null) {
+      var zs = field.fresh.map(function (d) { return d.stats.z; });
+      var pos = zs.filter(function (z) { return z > 0; }).length;
+      var agree = Math.max(pos, zs.length - pos) + ' of ' + zs.length + ' fresh sources on the same side of \u00bd';
+      html += 'Stouffer Z: <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + zs.length + ' fresh source' + (zs.length === 1 ? '' : 's') + ' · ' + esc(agree) + '<br>';
+      if (zs.length >= 2 && Math.abs(field.stoufferZ) >= 1.96) html += '<small>\u0393 (koll) — independent laboratories collapsed in the same direction inside the same window. That same-direction agreement is the coherence event, not one source drifting alone.</small>';
+      else if (zs.length >= 2) html += '<small>The fresh sources do not reinforce each other in this window — their deviations cancel rather than compound. Recorded as a data point, not a failure.</small>';
+      else html += '<small>Only one fresh source, so coherence — a cross-source property by definition — cannot be read yet.</small>';
+      if (field.drand.ok && Math.abs(field.stoufferZ) >= 1.96 && Math.abs(field.drand.res.stats.z) < 1.96) html += '<br><small>Control contrast: the quantum sources deviate together while DRAND does not — that strengthens a coherence claim.</small>';
+      else if (field.drand.ok && Math.abs(field.stoufferZ) >= 1.96 && Math.abs(field.drand.res.stats.z) >= 1.96 && ((field.stoufferZ > 0) === (field.drand.res.stats.z > 0))) html += '<br><small>Control contrast — caution: quantum sources and DRAND all move together, which points at a shared artefact rather than a quantum-only signal.</small>';
+    } else {
+      html += '<b>No fresh quantum source in this window, so no coherence figure can be computed.</b><br><small>The checker does not combine stale or duplicate samples to manufacture a number.</small>';
+    }
+    return html;
+  }
   function qrngCompleteDraw(raw) {
     var stats = qrngBitStats(raw.bytes);
     return qrngSha256Hex(raw.bytes).then(function (hash) {
@@ -500,37 +558,59 @@
     });
   }
   var qrngMode = 'live';
-  var qrngSourceId = 'lfdr';
   var qrngBaseline = null;
   var qrngBusy = false;
   function qrngSetBusy(b) {
     qrngBusy = b;
     ['scryBtn', 'spreadBtn', 'baselineBtn', 'coherenceBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = b; });
   }
-  function qrngProvHtml(d, bytesUsed) {
-    var shift = (qrngBaseline && d.stats) ? (d.stats.z - qrngBaseline.z) : null;
-    return '<b>Live QRNG — ' + esc(QRNG_NAMES[d.id]) + '</b> · ' + esc(d.ref) + ' · ' + esc(d.via) + '<br>' +
-      '<small>' + esc(QRNG_BASIS[d.id]) + '</small><br>' +
-      'Sample <b>' + esc(d.sampleTime.toLocaleString()) + '</b> · bit-balance z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + d.stats.ones + '/' + d.stats.n + ' ones · p ' + (d.stats.p < 0.001 ? d.stats.p.toExponential(1) : d.stats.p.toFixed(3)) + '<br>' +
-      '<span class="mono">SHA-256 ' + esc(d.hash.slice(0, 32)) + '…</span><br>' +
-      '<small>Bytes consumed for this reading: ' + bytesUsed + ' of ' + d.bytes.length + ' — glyph, facet, frame and sentence all came from these bytes, by rejection sampling.</small>' +
-      (shift !== null ? '<br><small>Baseline → focus shift: <b>' + qrngFmtZ(shift) + '</b> (focus z ' + qrngFmtZ(d.stats.z) + ' minus baseline z ' + qrngFmtZ(qrngBaseline.z) + ', ' + esc(qrngBaseline.source) + ' at ' + esc(qrngBaseline.at) + '). One draw proves nothing; the shift is a data point, not a verdict.</small>' : '') +
-      (qrngBaseline ? '' : '<br><small>No baseline captured — capture one before the question to read a shift.</small>');
+  function qrngQuotaLine(quota) {
+    var a = quota.anu, q = quota.qbitseed;
+    if (!a && !q) return 'Quota: not counted yet — the Workers are not returning a count. The orb never guesses.';
+    var parts = [];
+    if (a) parts.push('ANU ' + a.used + '/' + a.limit + ' used · ' + (a.limit - a.used) + ' left (' + a.month + ')');
+    if (q) parts.push('QbitSeed ' + q.used + '/' + q.limit + ' used · ' + (q.limit - q.used) + ' left (' + q.month + ')');
+    return 'Quota: ' + parts.join(' · ') + ' — counted by the Workers, shared by the orb, the checker and the bot.';
   }
-  function qrngProvText(d, bytesUsed) {
-    var s = 'Live QRNG: ' + QRNG_NAMES[d.id] + ' · ' + d.ref + ' · ' + d.via + ' · z ' + qrngFmtZ(d.stats.z) + ' · SHA-256 ' + d.hash.slice(0, 16) + '… · ' + bytesUsed + '/' + d.bytes.length + ' bytes';
-    if (qrngBaseline) s += ' · baseline→focus shift ' + qrngFmtZ(d.stats.z - qrngBaseline.z);
+  function qrngProvHtml(field, bytesUsed) {
+    var shift = (qrngBaseline && field.stoufferZ !== null) ? (field.stoufferZ - qrngBaseline.z) : null;
+    var html = '<b>Live field read — ' + field.fresh.length + ' fresh quantum source' + (field.fresh.length === 1 ? '' : 's') + ', pooled</b><br>' +
+      '<small>ANU, LfDR, NQSN and QbitSeed fetched at once; their bytes are pooled in that order and the glyph, facet, frame and sentence all come from the pooled bytes, by rejection sampling. DRAND is a non-quantum control and is never pooled.</small><br>';
+    field.fresh.forEach(function (d) {
+      html += esc(QRNG_NAMES[d.id]) + ': z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + d.stats.ones + '/' + d.stats.n + ' ones · ' + esc(d.via) + ' · <span class="mono">SHA-256 ' + esc(d.hash.slice(0, 12)) + '…</span><br>';
+    });
+    field.failures.forEach(function (r) {
+      html += esc(QRNG_NAMES[r.id]) + ': <b>no sample</b> — ' + esc(r.error) + '<br>';
+    });
+    if (field.stoufferZ !== null) {
+      var zs = field.fresh.map(function (d) { return d.stats.z; });
+      var pos = zs.filter(function (z) { return z > 0; }).length;
+      html += 'Stouffer Z: <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + zs.length + ' fresh source' + (zs.length === 1 ? '' : 's') + ' · ' + Math.max(pos, zs.length - pos) + ' of ' + zs.length + ' on the same side of \u00bd<br>';
+    }
+    if (field.drand.ok) html += 'DRAND control (excluded): z <b>' + qrngFmtZ(field.drand.res.stats.z) + '</b> · ' + esc(field.drand.res.ref) + '<br>';
+    else html += 'DRAND control: <b>no round</b> — ' + esc(field.drand.error) + '<br>';
+    html += esc(qrngQuotaLine(field.quota)) + '<br>' +
+      '<small>Bytes consumed for this reading: ' + bytesUsed + ' of ' + field.pooled.length + ' pooled bytes. Costs 1 ANU + 1 QbitSeed request per live field read.</small>' +
+      (shift !== null ? '<br><small>Baseline \u2192 focus shift: <b>' + qrngFmtZ(shift) + '</b> (focus Stouffer ' + qrngFmtZ(field.stoufferZ) + ' minus baseline Stouffer ' + qrngFmtZ(qrngBaseline.z) + ', ' + esc(qrngBaseline.sources) + ' at ' + esc(qrngBaseline.at) + '). One draw proves nothing; the shift is a data point, not a verdict.</small>' : '') +
+      (qrngBaseline ? '' : '<br><small>No baseline captured — capture one before the question to read a shift.</small>');
+    return html;
+  }
+  function qrngProvText(field, bytesUsed) {
+    var s = 'Live field read: ' + field.fresh.map(function (d) { return QRNG_NAMES[d.id] + ' z ' + qrngFmtZ(d.stats.z); }).join(' · ') +
+      (field.stoufferZ !== null ? ' · Stouffer ' + qrngFmtZ(field.stoufferZ) : '') +
+      ' · ' + bytesUsed + '/' + field.pooled.length + ' pooled bytes · ' + qrngQuotaLine(field.quota);
+    if (qrngBaseline && field.stoufferZ !== null) s += ' · baseline\u2192focus shift ' + qrngFmtZ(field.stoufferZ - qrngBaseline.z);
     return s;
   }
-  function qrngShowProv(d, bytesUsed) {
+  function qrngShowProv(field, bytesUsed) {
     var el = document.getElementById('prov');
-    el.innerHTML = qrngProvHtml(d, bytesUsed);
+    el.innerHTML = qrngProvHtml(field, bytesUsed);
     el.hidden = false;
-    lastProvText = qrngProvText(d, bytesUsed);
+    lastProvText = qrngProvText(field, bytesUsed);
   }
   function qrngShowError(msg) {
     var el = document.getElementById('prov');
-    el.innerHTML = '<b>No live draw.</b> ' + esc(msg) + '<br><small>No reading was shown, and nothing was substituted. Retry, pick another source, or switch to Local.</small>';
+    el.innerHTML = '<b>No live draw.</b> ' + esc(msg) + '<br><small>No reading was shown, and nothing was substituted. Retry, or switch to Local.</small>';
     el.hidden = false;
     lastProvText = 'No live draw: ' + msg;
   }
@@ -664,26 +744,24 @@
     qrngMode = 'live';
     document.getElementById('modeLiveBtn').classList.add('on'); document.getElementById('modeLiveBtn').setAttribute('aria-pressed', 'true');
     document.getElementById('modeLocalBtn').classList.remove('on'); document.getElementById('modeLocalBtn').setAttribute('aria-pressed', 'false');
-    document.getElementById('qrngSource').disabled = false;
-    document.getElementById('modeNote').textContent = 'Live QRNG is on. One draw per reading, from the source above, via its Cloudflare Worker. If the source is down, the orb shows no reading. It never substitutes a local draw.';
+    document.getElementById('modeNote').textContent = 'Live QRNG is on. One field read per reading — ANU, LfDR, NQSN and QbitSeed fetched at once and pooled, plus the DRAND control. If no quantum source answers, the orb shows no reading. It never substitutes a local draw.';
   });
   document.getElementById('modeLocalBtn').addEventListener('click', function () {
     qrngMode = 'local';
     document.getElementById('modeLocalBtn').classList.add('on'); document.getElementById('modeLocalBtn').setAttribute('aria-pressed', 'true');
     document.getElementById('modeLiveBtn').classList.remove('on'); document.getElementById('modeLiveBtn').setAttribute('aria-pressed', 'false');
-    document.getElementById('qrngSource').disabled = true;
     document.getElementById('modeNote').textContent = 'Local is on. Readings use Math.random in this browser and carry no quantum provenance.';
   });
-  document.getElementById('qrngSource').addEventListener('change', function (e) { qrngSourceId = e.target.value; });
   document.getElementById('baselineBtn').addEventListener('click', function () {
     if (qrngMode !== 'live') { alert('Baseline needs Live QRNG mode.'); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
     var coh = document.getElementById('coherence');
-    coh.innerHTML = '<small>Capturing baseline — fetching a live draw from ' + esc(QRNG_NAMES[qrngSourceId]) + '…</small>'; coh.hidden = false;
-    qrngFetchSource(qrngSourceId).then(qrngCompleteDraw).then(function (d) {
-      qrngBaseline = { z: d.stats.z, source: QRNG_NAMES[d.id], at: d.sampleTime.toLocaleString(), hash: d.hash };
-      coh.innerHTML = '<b>Baseline captured.</b> ' + esc(QRNG_NAMES[d.id]) + ' · z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + esc(d.sampleTime.toLocaleString()) + '<br><small>Now ask your question and scry or draw three glyphs. The reading will show its focus-minus-baseline shift. Baseline is kept in this page only; closing the page clears it.</small>';
+    coh.innerHTML = '<small>Capturing baseline — fetching the live field (all four sources at once)…</small>'; coh.hidden = false;
+    qrngFetchField().then(function (field) {
+      if (!field.fresh.length) throw new Error('No fresh quantum source answered — no baseline was stored.');
+      qrngBaseline = { z: field.stoufferZ, sources: field.fresh.map(function (d) { return QRNG_NAMES[d.id]; }).join(', '), at: field.fetchedAt.toLocaleString() };
+      coh.innerHTML = '<b>Baseline captured.</b> Stouffer Z <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + field.fresh.length + ' fresh source' + (field.fresh.length === 1 ? '' : 's') + ' (' + esc(qrngBaseline.sources) + ') · ' + esc(qrngBaseline.at) + '<br><small>Now ask your question and scry or draw three glyphs. The reading will show its focus-minus-baseline shift. Baseline is kept in this page only; closing the page clears it.</small>';
     }).catch(function (e) {
       coh.innerHTML = '<b>Baseline failed.</b> ' + esc(e && e.message ? e.message : String(e)) + '<br><small>No baseline was stored.</small>';
     }).then(function () { qrngSetBusy(false); });
@@ -698,37 +776,8 @@
     qrngSetBusy(true);
     var coh = document.getElementById('coherence');
     coh.innerHTML = '<small>Checking coherence — fetching ANU, LfDR, NQSN and QbitSeed in parallel, plus the DRAND control…</small>'; coh.hidden = false;
-    var jobs = ['anu', 'lfdr', 'nqsn', 'qbitseed'].map(function (id) {
-      return qrngFetchSource(id).then(qrngCompleteDraw).then(function (d) { return { ok: true, res: d }; },
-        function (e) { return { ok: false, id: id, error: e && e.message ? e.message : String(e) }; });
-    });
-    var drandJob = qrngFetchDrand().then(qrngCompleteDraw).then(function (d) { return { ok: true, res: d }; },
-      function (e) { return { ok: false, error: e && e.message ? e.message : String(e) }; });
-    Promise.all(jobs.concat([drandJob])).then(function (all) {
-      var results = all.slice(0, 4), drand = all[4];
-      var fresh = results.filter(function (r) { return r.ok; });
-      var zs = fresh.map(function (r) { return r.res.stats.z; });
-      var Z = zs.length ? zs.reduce(function (a, b) { return a + b; }, 0) / Math.sqrt(zs.length) : null;
-      var html = '<b>Coherence check — ' + new Date().toLocaleString() + '</b><br>';
-      results.forEach(function (r) {
-        if (r.ok) html += esc(QRNG_NAMES[r.res.id]) + ': z <b>' + qrngFmtZ(r.res.stats.z) + '</b> · ' + r.res.stats.ones + '/' + r.res.stats.n + ' · ' + esc(r.res.via) + '<br>';
-        else html += esc(QRNG_NAMES[r.id]) + ': <b>no sample</b> — ' + esc(r.error) + '<br>';
-      });
-      if (drand.ok) html += 'DRAND control (non-quantum, excluded): z <b>' + qrngFmtZ(drand.res.stats.z) + '</b> · ' + esc(drand.res.ref) + '<br>';
-      else html += 'DRAND control: <b>no round</b> — ' + esc(drand.error) + '<br>';
-      if (Z !== null) {
-        var pos = zs.filter(function (z) { return z > 0; }).length;
-        var agree = Math.max(pos, zs.length - pos) + ' of ' + zs.length + ' fresh sources on the same side of ½';
-        html += 'Stouffer Z: <b>' + qrngFmtZ(Z) + '</b> over ' + zs.length + ' fresh source' + (zs.length === 1 ? '' : 's') + ' · ' + esc(agree) + '<br>';
-        if (zs.length >= 2 && Math.abs(Z) >= 1.96) html += '<small>Γ (koll) — independent laboratories collapsed in the same direction inside the same window. That same-direction agreement is the coherence event, not one source drifting alone.</small>';
-        else if (zs.length >= 2) html += '<small>The fresh sources do not reinforce each other in this window — their deviations cancel rather than compound. Recorded as a data point, not a failure.</small>';
-        else html += '<small>Only one fresh source, so coherence — a cross-source property by definition — cannot be read yet.</small>';
-        if (drand.ok && Math.abs(Z) >= 1.96 && Math.abs(drand.res.stats.z) < 1.96) html += '<br><small>Control contrast: the quantum sources deviate together while DRAND does not — that strengthens a coherence claim.</small>';
-        else if (drand.ok && Math.abs(Z) >= 1.96 && Math.abs(drand.res.stats.z) >= 1.96 && ((Z > 0) === (drand.res.stats.z > 0))) html += '<br><small>Control contrast — caution: quantum sources and DRAND all move together, which points at a shared artefact rather than a quantum-only signal.</small>';
-      } else {
-        html += '<b>No fresh quantum source in this window, so no coherence figure can be computed.</b><br><small>The checker does not combine stale or duplicate samples to manufacture a number.</small>';
-      }
-      coh.innerHTML = html;
+    qrngFetchField().then(function (field) {
+      coh.innerHTML = qrngCoherenceHtml(field);
     }).then(function () { qrngSetBusy(false); });
   });
   renderHistory();
@@ -804,16 +853,17 @@
     if (qrngMode !== 'live') { scryLocal(); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
-    readingEl.innerHTML = '<small>Consulting the field — fetching a live draw from ' + esc(QRNG_NAMES[qrngSourceId]) + '…</small>';
-    qrngFetchSource(qrngSourceId).then(qrngCompleteDraw).then(function (d) {
-      var ent = makeQrngEntropy(d.bytes);
+    readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN and QbitSeed at once, plus the DRAND control…</small>';
+    qrngFetchField().then(function (field) {
+      if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
+      var ent = makeQrngEntropy(field.pooled);
       var g = GLYPHS[ent.uniform(GLYPHS.length)];
       var q = questionText();
       var r = fieldReading(g, null, ent);
       spreadEl.hidden = true; spreadEl.innerHTML = '';
       readingEl.innerHTML = '<span class="big">' + g[0] + '</span><strong>' + g[0] + ' (' + g[1] + ') — ' + g[2] + '</strong><br>' + r.html +
         (q ? '<small>Asked: ' + esc(q) + '</small>' : '');
-      qrngShowProv(d, ent.bytesUsed());
+      qrngShowProv(field, ent.bytesUsed());
       lastReadingText = r.text + (q ? ' Asked: ' + q : '') + ' [' + lastProvText + ']';
       copyBtn.disabled = false;
       addHistory(g[0] + ' (' + g[1] + ')', r.summary, q, lastProvText);
@@ -856,9 +906,10 @@
     if (qrngMode !== 'live') { drawSpreadLocal(null, note, makeLocalEntropy()); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
-    readingEl.innerHTML = '<small>Consulting the field — fetching a live draw from ' + esc(QRNG_NAMES[qrngSourceId]) + '…</small>';
-    qrngFetchSource(qrngSourceId).then(qrngCompleteDraw).then(function (d) {
-      var ent = makeQrngEntropy(d.bytes);
+    readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN and QbitSeed at once, plus the DRAND control…</small>';
+    qrngFetchField().then(function (field) {
+      if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
+      var ent = makeQrngEntropy(field.pooled);
       var copy = GLYPHS.slice(), out = [];
       while (out.length < 3 && copy.length) out.push(copy.splice(ent.uniform(copy.length), 1)[0]);
       const roles = ['Assertion', 'Transformation', 'Anchoring'];
@@ -872,7 +923,7 @@
           '<span class="p">(' + g[1] + ')</span><div class="w">' + g[2] + '</div><div class="p"><em>' + esc(r.sentence) + '</em></div><div class="p">' + (r.multi ? '<em>Emphasis: ' + esc(r.facet) + '.</em><br>' : '') + esc(g[3]) + '</div></figure>';
       }).join('');
       spreadEl.hidden = false;
-      qrngShowProv(d, ent.bytesUsed());
+      qrngShowProv(field, ent.bytesUsed());
       lastReadingText = out.map(function (g, i) { return roles[i] + ': ' + readings[i].text; }).join(' | ') + (q ? ' Asked: ' + q : '') + ' [' + lastProvText + ']';
       copyBtn.disabled = false;
       addHistory(out.map(function (g) { return g[0]; }).join(' '), 'Three-glyph spread: ' + out.map(function (g, i) { return g[2] + ' (' + readings[i].facet + ')'; }).join(' → '), q, lastProvText);
