@@ -16,7 +16,7 @@ Every live reading pulls all four quantum sources at once, plus the DRAND contro
 
 The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 256.
 
-Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.
+Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor from bleumagma's conscious-interaction equation, Ψ′ = Ψ·e^(−α·Ω) — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.
 
 If no quantum source answers, the orb shows no reading and nothing is substituted. There is no silent fallback.
 
@@ -33,6 +33,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.11.0: Imprint readout — Ψ′ = Ψ·e^(−α·Ω) with measured Ω and α in the provenance.
 - v0.10.1: "Check usage" button — the month's ANU and QbitSeed counts, read from the Workers without spending a draw. Also fixes a bug where the mode/baseline/coherence buttons only worked after the first reading, and re-registered on every reading (so one coherence click could fire several field reads).
 - v0.10.0: Per-glyph fortune lines (3 each, 140 glyphs); ℑ (m'ir) joins the deck.
 - v0.9.0: Live field read — all four quantum sources pooled per reading, same logic as the bot's `?qscry`.
