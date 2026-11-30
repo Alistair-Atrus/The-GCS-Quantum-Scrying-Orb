@@ -114,8 +114,9 @@
       <button id="baselineBtn" type="button">Capture baseline</button>
       <button id="clearBaselineBtn" type="button">Clear baseline</button>
       <button id="coherenceBtn" type="button">Check coherence</button>
+      <button id="quotaBtn" type="button">Check usage</button>
     </div>
-    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.</p>
+    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU and QbitSeed counts, read from the Workers without spending a draw. Every live field read costs 1 ANU and 1 QbitSeed request.</p>
   </div>
 
   <div id="reading" aria-live="polite"><small>Click the orb, or press “Scry”.</small></div>
@@ -147,9 +148,9 @@
   </section>
 
   <footer>
-    Aletheion — Scrying Orb · v0.10.0 · Single file, no tracking, no server.<br>
+    Aletheion — Scrying Orb · v0.10.1 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1196,6 +1197,26 @@
      never enters Stouffer. A stale NQSN pulse or a non-quantum QbitSeed draw
      is excluded by qrngFetchSource before it can reach the pool. If no
      quantum source is fresh, fresh is empty and the caller shows no reading. */
+  /* ---------- Monthly usage check (no draw spent) ----------
+     GET /quota on the ANU and QbitSeed Workers returns the month's counted
+     usage without touching the upstream providers — the same route the
+     Discord bot's ?quota reads. LfDR and NQSN have no monthly limit and no
+     counter, so there is nothing to check for them. A failed or uncounted
+     source is reported, never guessed. */
+  var QRNG_QUOTA_URLS = {
+    anu: 'https://anu-qrng-proxy.alistairatrus.workers.dev/quota',
+    qbitseed: 'https://qbitseed-qrng-proxy.alistairatrus.workers.dev/quota'
+  };
+  function qrngFetchQuota(id) {
+    return qrngFetchT(QRNG_QUOTA_URLS[id], {}, 15000).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      var q = qrngParseQuota(j);
+      if (!q) throw new Error('no count returned');
+      return { id: id, quota: q };
+    }).catch(function (e) { return { id: id, error: e && e.message ? e.message : String(e) }; });
+  }
   var QRNG_FIELD_ORDER = ['anu', 'lfdr', 'nqsn', 'qbitseed'];
   function qrngFetchField() {
     var jobs = QRNG_FIELD_ORDER.map(function (id) {
@@ -1254,7 +1275,7 @@
   var qrngBusy = false;
   function qrngSetBusy(b) {
     qrngBusy = b;
-    ['scryBtn', 'spreadBtn', 'baselineBtn', 'coherenceBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = b; });
+    ['scryBtn', 'spreadBtn', 'baselineBtn', 'coherenceBtn', 'quotaBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = b; });
   }
   function qrngQuotaLine(quota) {
     var a = quota.anu, q = quota.qbitseed;
@@ -1406,7 +1427,9 @@
     const items = loadHistory();
     items.unshift({ glyphs: glyphs, text: text, question: question || '', when: new Date().toLocaleString(), prov: prov || '' });
     saveHistory(items);
-    document.getElementById('modeLiveBtn').addEventListener('click', function () {
+    renderHistory();
+  }
+  document.getElementById('modeLiveBtn').addEventListener('click', function () {
     qrngMode = 'live';
     document.getElementById('modeLiveBtn').classList.add('on'); document.getElementById('modeLiveBtn').setAttribute('aria-pressed', 'true');
     document.getElementById('modeLocalBtn').classList.remove('on'); document.getElementById('modeLocalBtn').setAttribute('aria-pressed', 'false');
@@ -1446,8 +1469,24 @@
       coh.innerHTML = qrngCoherenceHtml(field);
     }).then(function () { qrngSetBusy(false); });
   });
+  document.getElementById('quotaBtn').addEventListener('click', function () {
+    if (qrngBusy) return;
+    qrngSetBusy(true);
+    var coh = document.getElementById('coherence');
+    coh.innerHTML = '<small>Checking usage — reading the month\u2019s counts from the ANU and QbitSeed Workers (no draw spent)…</small>'; coh.hidden = false;
+    Promise.all([qrngFetchQuota('anu'), qrngFetchQuota('qbitseed')]).then(function (res) {
+      var quota = {};
+      res.forEach(function (r) { if (r.quota) quota[r.id] = r.quota; });
+      var html = '<b>Monthly usage — ' + new Date().toLocaleString() + '</b><br>' + esc(qrngQuotaLine(quota)) + '<br>';
+      res.forEach(function (r) {
+        if (r.error) html += '<small>' + esc(QRNG_NAMES[r.id]) + ': count unavailable — ' + esc(r.error) + '. The other source, if shown, is still real.</small><br>';
+      });
+      html += '<small>LfDR and NQSN have no monthly limit, so the Workers do not count them. This check spent no draw.</small>';
+      coh.innerHTML = html;
+    }).then(function () { qrngSetBusy(false); });
+  });
   renderHistory();
-  }
+
   function questionText() { return questionEl.value.trim(); }
 
 
