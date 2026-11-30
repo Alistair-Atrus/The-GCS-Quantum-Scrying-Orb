@@ -3,6 +3,7 @@
 ## v0.11.1 — 2026-11-30
 
 - Renamed to The GCS Quantum Scrying Orb. The new name is on every visible surface — browser title, page header, orb photo caption, footer and README title. Display name only: the repo name, the Pages URL and all behaviour are unchanged.
+- Layout: the Live QRNG and Local buttons are grouped in a single toggle, so on a narrow screen they sit side by side instead of stacking one above the other.
 
 ## v0.11.0 — 2026-11-30
 
