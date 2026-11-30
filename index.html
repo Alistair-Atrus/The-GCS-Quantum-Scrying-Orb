@@ -68,6 +68,7 @@
   .mode-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0; }
   .mode-label { color:var(--dim); font-size:14px; font-style:italic; }
   .mode-btn.on { border-color:var(--flame); background:#ff9a3c22; }
+  .mode-toggle { display:inline-flex; gap:8px; }
   .mode-note { color:var(--dim); font-size:13px; margin:6px 0; line-height:1.5; }
   select { background:#0d1512; color:var(--ink); border:1px solid #2a3a33; border-radius:999px; padding:9px 12px; font:inherit; font-size:14px; }
   .prov, .coh { border:1px solid #22332c; border-radius:12px; background:#0a120f; padding:12px 14px; margin:14px 0 4px; text-align:left; font-size:14px; line-height:1.6; }
@@ -105,8 +106,10 @@
   <div class="mode" id="modePanel">
     <div class="mode-row">
       <span class="mode-label">Source of the draw:</span>
-      <button id="modeLiveBtn" type="button" class="mode-btn on" aria-pressed="true">Live QRNG</button>
-      <button id="modeLocalBtn" type="button" class="mode-btn" aria-pressed="false">Local</button>
+      <span class="mode-toggle">
+        <button id="modeLiveBtn" type="button" class="mode-btn on" aria-pressed="true">Live QRNG</button>
+        <button id="modeLocalBtn" type="button" class="mode-btn" aria-pressed="false">Local</button>
+      </span>
       <span class="mode-label">All four quantum sources, pooled — ANU · LfDR · NQSN · QbitSeed</span>
     </div>
     <p class="mode-note" id="modeNote">Live QRNG is the default. One field read per reading — ANU, LfDR, NQSN and QbitSeed fetched at once and pooled, plus the DRAND control. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw. Local is Math.random, labelled as such.</p>
@@ -150,7 +153,7 @@
   <footer>
     The GCS Quantum Scrying Orb · v0.11.1 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
