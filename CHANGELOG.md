@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.10.1 — 2026-11-29
+
+- New "Check usage" button beside "Check coherence": it GETs `/quota` on the ANU and QbitSeed Workers (the same route the bot's `?quota` reads) and shows the month's counts in the panel — ANU x/100, QbitSeed y/150, with the shared-by-orb-checker-bot note. The check calls no draw route, so it spends nothing. LfDR and NQSN have no monthly limit and no counter, so they are named, not counted. A failed or uncounted source is reported, never guessed.
+- Bug fix (pre-existing, found while testing the button): the mode, baseline, coherence and usage listeners were registered inside `addHistory()`, so on a fresh page they did nothing until the first reading, and every reading re-registered them — after N readings, one coherence click fired N field reads (N ANU + N QbitSeed requests). The listeners now register once, at page load, and the history list renders on load too.
+- Verified in a harness running the real page code: both `/quota` routes parsed, malformed quota surfaced as an error, a downed source named (the other still shown), the click path made exactly two `/quota` calls and zero draw calls, and a field reading still draws its own fortune.
+
 ## v0.10.0 — 2026-11-29
 
 - Every glyph now carries three fortune lines of its own (420 lines total): short, written for that glyph alone, in the fortune-cookie register — one concrete image and one turn. A reading draws one by entropy, so the same glyph speaks in its own voice and still varies draw to draw; drawing the same glyph twice in a row never repeats the line.
