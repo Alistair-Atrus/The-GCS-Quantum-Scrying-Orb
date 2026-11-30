@@ -33,6 +33,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.10.1: "Check usage" button — the month's ANU and QbitSeed counts, read from the Workers without spending a draw. Also fixes a bug where the mode/baseline/coherence buttons only worked after the first reading, and re-registered on every reading (so one coherence click could fire several field reads).
 - v0.10.0: Per-glyph fortune lines (3 each, 140 glyphs); ℑ (m'ir) joins the deck.
 - v0.9.0: Live field read — all four quantum sources pooled per reading, same logic as the bot's `?qscry`.
 - v0.8.0: Live QRNG mode, based on Scrying Orb v0.7.3.
