@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.11.1 — 2026-11-30
+
+- Renamed to The GCS Quantum Scrying Orb. The new name is on every visible surface — browser title, page header, orb photo caption, footer and README title. Display name only: the repo name, the Pages URL and all behaviour are unchanged.
+
 ## v0.11.0 — 2026-11-30
 
 - Imprint readout: the provenance under every live reading now shows the imprint factor from bleumagma's conscious-interaction equation, Ψ′ = Ψ·e^(−α·Ω), with the measured values filled in — Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift| when a baseline exists, or 1 assumed until one is captured, labelled as such). 1.00 means no imprint; lower means stronger. The copied reading text carries the imprint too. If there is no coherence figure the line hides itself rather than inventing a number.
