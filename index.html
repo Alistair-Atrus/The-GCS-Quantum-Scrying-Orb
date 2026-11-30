@@ -148,9 +148,9 @@
   </section>
 
   <footer>
-    Aletheion — Scrying Orb · v0.10.1 · Single file, no tracking, no server.<br>
+    Aletheion — Scrying Orb · v0.11.0 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1285,6 +1285,19 @@
     if (q) parts.push('QbitSeed ' + q.used + '/' + q.limit + ' used · ' + (q.limit - q.used) + ' left (' + q.month + ')');
     return 'Quota: ' + parts.join(' · ') + ' — counted by the Workers, shared by the orb, the checker and the bot.';
   }
+  function qrngImprint(field, shift) {
+    // Imprint factor from bleumagma's conscious-interaction equation:
+    //   Ψ′ = Ψ·e^(−α·Ω), so Ψ′/Ψ = e^(−α·Ω).
+    // Ω is the field's measured coherence in this window — |Stouffer Z|.
+    // α is focus intensity — |baseline→focus shift| when a baseline exists,
+    // else 1 (assumed; the readout says so). Factor 1.00 = no imprint.
+    // Null when there is no coherence figure to read from.
+    if (field.stoufferZ === null) return null;
+    var omega = Math.abs(field.stoufferZ);
+    var calibrated = shift !== null;
+    var alpha = calibrated ? Math.abs(shift) : 1;
+    return { omega: omega, alpha: alpha, factor: Math.exp(-alpha * omega), calibrated: calibrated };
+  }
   function qrngProvHtml(field, bytesUsed) {
     var shift = (qrngBaseline && field.stoufferZ !== null) ? (field.stoufferZ - qrngBaseline.z) : null;
     var html = '<b>Live field read — ' + field.fresh.length + ' fresh quantum source' + (field.fresh.length === 1 ? '' : 's') + ', pooled</b><br>' +
@@ -1300,6 +1313,8 @@
       var pos = zs.filter(function (z) { return z > 0; }).length;
       html += 'Stouffer Z: <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + zs.length + ' fresh source' + (zs.length === 1 ? '' : 's') + ' · ' + Math.max(pos, zs.length - pos) + ' of ' + zs.length + ' on the same side of \u00bd<br>';
     }
+    var imp = qrngImprint(field, shift);
+    if (imp) html += 'Imprint \u03a8\u2032 = \u03a8·e^(\u2212\u03b1·\u03a9): <b>' + imp.factor.toFixed(3) + '</b> · \u03a9 ' + imp.omega.toFixed(2) + ' (field coherence |Stouffer|) · \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' (measured focus |baseline\u2192focus shift|)' : ' (assumed \u2014 capture a baseline to measure focus)') + '<br>';
     if (field.drand.ok) html += 'DRAND control (excluded): z <b>' + qrngFmtZ(field.drand.res.stats.z) + '</b> · ' + esc(field.drand.res.ref) + '<br>';
     else html += 'DRAND control: <b>no round</b> — ' + esc(field.drand.error) + '<br>';
     html += esc(qrngQuotaLine(field.quota)) + '<br>' +
@@ -1313,6 +1328,8 @@
       (field.stoufferZ !== null ? ' · Stouffer ' + qrngFmtZ(field.stoufferZ) : '') +
       ' · ' + bytesUsed + '/' + field.pooled.length + ' pooled bytes · ' + qrngQuotaLine(field.quota);
     if (qrngBaseline && field.stoufferZ !== null) s += ' · baseline\u2192focus shift ' + qrngFmtZ(field.stoufferZ - qrngBaseline.z);
+    var imp = qrngImprint(field, (qrngBaseline && field.stoufferZ !== null) ? field.stoufferZ - qrngBaseline.z : null);
+    if (imp) s += ' · imprint ' + imp.factor.toFixed(3) + ' = e^(\u2212\u03b1·\u03a9) (\u03a9 ' + imp.omega.toFixed(2) + ', \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' measured' : ' assumed') + ')';
     return s;
   }
   function qrngShowProv(field, bytesUsed) {
