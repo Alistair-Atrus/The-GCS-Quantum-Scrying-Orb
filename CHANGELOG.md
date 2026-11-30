@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.11.0 — 2026-11-30
+
+- Imprint readout: the provenance under every live reading now shows the imprint factor from bleumagma's conscious-interaction equation, Ψ′ = Ψ·e^(−α·Ω), with the measured values filled in — Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift| when a baseline exists, or 1 assumed until one is captured, labelled as such). 1.00 means no imprint; lower means stronger. The copied reading text carries the imprint too. If there is no coherence figure the line hides itself rather than inventing a number.
+- Verified with the real page code in a harness: the helper passes 6/6 unit cases (including zero shift → 1.00, negative Stouffer → magnitudes, no Stouffer → null), and the provenance renders the imprint line correctly in the calibrated, uncalibrated and no-Stouffer paths.
+
 ## v0.10.1 — 2026-11-29
 
 - New "Check usage" button beside "Check coherence": it GETs `/quota` on the ANU and QbitSeed Workers (the same route the bot's `?quota` reads) and shows the month's counts in the panel — ANU x/100, QbitSeed y/150, with the shared-by-orb-checker-bot note. The check calls no draw route, so it spends nothing. LfDR and NQSN have no monthly limit and no counter, so they are named, not counted. A failed or uncounted source is reported, never guessed.
