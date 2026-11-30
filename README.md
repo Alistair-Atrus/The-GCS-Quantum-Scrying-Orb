@@ -1,4 +1,4 @@
-# Aletheion — QRNG Scrying Orb
+# The GCS Quantum Scrying Orb
 
 A scrying orb whose readings are drawn from real quantum randomness, not a PRNG.
 
@@ -33,6 +33,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged.
 - v0.11.0: Imprint readout — Ψ′ = Ψ·e^(−α·Ω) with measured Ω and α in the provenance.
 - v0.10.1: "Check usage" button — the month's ANU and QbitSeed counts, read from the Workers without spending a draw. Also fixes a bug where the mode/baseline/coherence buttons only worked after the first reading, and re-registered on every reading (so one coherence click could fire several field reads).
 - v0.10.0: Per-glyph fortune lines (3 each, 140 glyphs); ℑ (m'ir) joins the deck.
