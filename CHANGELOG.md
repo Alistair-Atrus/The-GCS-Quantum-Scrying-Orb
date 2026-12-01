@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.11.2 — 2026-11-30
+
+- Per-position imprint: in a live three-glyph spread, each position — Assertion, Transformation, Anchoring — now shows its own imprint factor under its glyph. The position coherence is read from the pooled quantum bytes that actually drew that position, typically about 8 bytes (glyph + facet + frame + fortune). The shift is the same as the whole-reading imprint: the measured baseline-to-focus shift when a baseline exists, else 1 assumed and labelled as such. The whole-reading imprint in the provenance is unchanged, and the copied reading text carries each position's factor too. Single scry is unchanged.
+- Small-sample caveat: about 8 bytes is a small sample, so the per-position figure is a read of the bytes behind that position, not a coherence claim — coherence stays the whole-window Stouffer figure in the provenance. Local and Daily spreads show no per-position imprint (no quantum bytes), and the line hides whenever there is no coherence figure.
+- Fixed the stale in-file comment that said the repo glyph map was still at 139 — it now reads 140.
+- Verified with the real page code in a harness: 24/24 — deck still 140 glyphs with 140×3 fortunes, the whole-reading imprint path unchanged, position-imprint unit cases, and a simulated live spread loop with three distinct glyphs and contiguous byte slices.
+
 ## v0.11.1 — 2026-11-30
 
 - Renamed to The GCS Quantum Scrying Orb. The new name is on every visible surface — browser title, page header, orb photo caption, footer and README title. Display name only: the repo name, the Pages URL and all behaviour are unchanged.
