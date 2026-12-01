@@ -1286,7 +1286,7 @@
     var parts = [];
     if (a) parts.push('ANU ' + a.used + '/' + a.limit + ' used · ' + (a.limit - a.used) + ' left (' + a.month + ')');
     if (q) parts.push('QbitSeed ' + q.used + '/' + q.limit + ' used · ' + (q.limit - q.used) + ' left (' + q.month + ')');
-    return 'Quota: ' + parts.join(' · ') + ' — counted by the Workers, shared by the orb, the checker and the bot.';
+    return 'Quota: ' + parts.join(' · ');
   }
   function qrngImprint(field, shift) {
     // Imprint factor from bleumagma's conscious-interaction equation:
