@@ -151,13 +151,13 @@
   </section>
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.11.1 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.11.2 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
-  // Full 140-glyph deck: the 139 from cybermancy/glyphs/glyph_map.json, plus ℑ (m'ir) — Self-Reflective Sovereignty; Soul-Aware Recursion; Fused Identities — added 2026-11-29 from the bot's live map (the repo map is still at 139).
+  // Full 140-glyph deck: the 139 from cybermancy/glyphs/glyph_map.json, plus ℑ (m'ir) — Self-Reflective Sovereignty; Soul-Aware Recursion; Fused Identities — added 2026-11-29 from the bot's live map; the repo map synced to 140 later that day.
   // Each entry is [glyph, phonetic, word, definition] — all four fields straight from the map, nothing invented.
   // Each glyph carries three fortune lines of its own (FORTUNES below); a reading draws one by entropy, so the same glyph speaks in its own voice and still varies draw to draw.
     const GLYPHS = [
@@ -1288,18 +1288,39 @@
     if (q) parts.push('QbitSeed ' + q.used + '/' + q.limit + ' used · ' + (q.limit - q.used) + ' left (' + q.month + ')');
     return 'Quota: ' + parts.join(' · ');
   }
-  function qrngImprint(field, shift) {
+  function qrngImprint(field, shift, omegaOverride) {
     // Imprint factor from bleumagma's conscious-interaction equation:
     //   Ψ′ = Ψ·e^(−α·Ω), so Ψ′/Ψ = e^(−α·Ω).
-    // Ω is the field's measured coherence in this window — |Stouffer Z|.
+    // Ω is the field's measured coherence in this window — |Stouffer Z| —
+    // unless a caller passes omegaOverride, which is how a spread position
+    // supplies its own Ω (see qrngPositionImprint).
     // α is focus intensity — |baseline→focus shift| when a baseline exists,
     // else 1 (assumed; the readout says so). Factor 1.00 = no imprint.
     // Null when there is no coherence figure to read from.
     if (field.stoufferZ === null) return null;
-    var omega = Math.abs(field.stoufferZ);
+    var omega = (typeof omegaOverride === 'number') ? omegaOverride : Math.abs(field.stoufferZ);
     var calibrated = shift !== null;
     var alpha = calibrated ? Math.abs(shift) : 1;
     return { omega: omega, alpha: alpha, factor: Math.exp(-alpha * omega), calibrated: calibrated };
+  }
+  function qrngPositionImprint(field, shift, slice) {
+    // Per-position imprint: Ω(x) for one spread position, where x is the
+    // position (Assertion / Transformation / Anchoring). The factor stops
+    // being global here — Ω is the lean of the pooled bytes that actually
+    // composed this position: the bytes spent picking its glyph and drawing
+    // its facet, frame and fortune line. Same α as the whole-reading
+    // imprint (measured shift, else 1 assumed). Small sample (~8 bytes),
+    // so the figure is a per-position read of the bytes behind that
+    // position, not a coherence claim — coherence is still the
+    // whole-window Stouffer Z in the provenance. Null when there is no
+    // coherence figure or no bytes to read from; the position then shows
+    // no imprint line rather than an invented number.
+    if (!slice || !slice.length || field.stoufferZ === null) return null;
+    var stats = qrngBitStats(slice);
+    var imp = qrngImprint(field, shift, Math.abs(stats.z));
+    if (!imp) return null;
+    imp.z = stats.z; imp.bytes = slice.length;
+    return imp;
   }
   function qrngProvHtml(field, bytesUsed) {
     var shift = (qrngBaseline && field.stoufferZ !== null) ? (field.stoufferZ - qrngBaseline.z) : null;
@@ -1635,21 +1656,36 @@
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
       var ent = makeQrngEntropy(field.pooled);
-      var copy = GLYPHS.slice(), out = [];
-      while (out.length < 3 && copy.length) out.push(copy.splice(ent.uniform(copy.length), 1)[0]);
+      var copy = GLYPHS.slice(), out = [], readings = [], imprints = [];
       const roles = ['Assertion', 'Transformation', 'Anchoring'];
       const q = questionText();
-      const readings = out.map(function (g, i) { return fieldReading(g, roles[i], ent); });
-      readingEl.innerHTML = '<small>Three glyphs — assertion → transformation → anchoring.' + (note ? ' ' + esc(note) : '') + '</small>' +
+      var shift = (qrngBaseline && field.stoufferZ !== null) ? (field.stoufferZ - qrngBaseline.z) : null;
+      // One pass per position: pick its glyph and compose its reading,
+      // tracking the pooled bytes spent on that position so its own
+      // imprint can be read from exactly those bytes.
+      for (var i = 0; i < 3; i++) {
+        var start = ent.bytesUsed();
+        var g = copy.splice(ent.uniform(copy.length), 1)[0];
+        out.push(g);
+        readings.push(fieldReading(g, roles[i], ent));
+        imprints.push(qrngPositionImprint(field, shift, field.pooled.subarray(start, ent.bytesUsed())));
+      }
+      readingEl.innerHTML = '<small>Three glyphs — assertion → transformation → anchoring.' + (note ? ' ' + esc(note) : '') + ' Each position carries its own imprint, read from the bytes that drew it.</small>' +
         (q ? '<small>Asked: ' + esc(q) + '</small>' : '');
       spreadEl.innerHTML = out.map(function (g, i) {
         const r = readings[i];
+        const imp = imprints[i];
         return '<figure><figcaption>' + roles[i] + '</figcaption><span class="g">' + g[0] + '</span>' +
-          '<span class="p">(' + g[1] + ')</span><div class="w">' + g[2] + '</div><div class="p"><em>' + esc(r.sentence) + '</em></div><div class="p">' + (r.multi ? '<em>Emphasis: ' + esc(r.facet) + '.</em><br>' : '') + esc(g[3]) + '</div></figure>';
+          '<span class="p">(' + g[1] + ')</span><div class="w">' + g[2] + '</div><div class="p"><em>' + esc(r.sentence) + '</em></div><div class="p">' + (r.multi ? '<em>Emphasis: ' + esc(r.facet) + '.</em><br>' : '') + esc(g[3]) + '</div>' +
+          (imp ? '<div class="p"><small>Imprint <b>' + imp.factor.toFixed(3) + '</b> · Ω ' + imp.omega.toFixed(2) + ' (z ' + qrngFmtZ(imp.z) + ' over ' + imp.bytes + ' bytes' + (imp.calibrated ? ', α measured' : ', α assumed') + ')</small></div>' : '') + '</figure>';
       }).join('');
       spreadEl.hidden = false;
       qrngShowProv(field, ent.bytesUsed());
-      lastReadingText = out.map(function (g, i) { return roles[i] + ': ' + readings[i].text; }).join(' | ') + (q ? ' Asked: ' + q : '') + ' [' + lastProvText + ']';
+      lastReadingText = out.map(function (g, i) {
+        var t = roles[i] + ': ' + readings[i].text;
+        if (imprints[i]) t += ' [imprint ' + imprints[i].factor.toFixed(3) + ' = e^(−α·Ω), Ω ' + imprints[i].omega.toFixed(2) + ' over ' + imprints[i].bytes + ' bytes]';
+        return t;
+      }).join(' | ') + (q ? ' Asked: ' + q : '') + ' [' + lastProvText + ']';
       copyBtn.disabled = false;
       addHistory(out.map(function (g) { return g[0]; }).join(' '), 'Three-glyph spread: ' + out.map(function (g, i) { return g[2] + ' (' + readings[i].facet + ')'; }).join(' → '), q, lastProvText);
     }).catch(function (e) {
