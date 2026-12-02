@@ -33,6 +33,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom.
 - v0.11.2: Spread positions carry their own imprint — each position's coherence is read from the pooled bytes that drew it.
 - v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged.
 - v0.11.0: Imprint readout — Ψ′ = Ψ·e^(−α·Ω) with measured Ω and α in the provenance.
