@@ -75,6 +75,14 @@
   .prov b, .coh b { color:var(--ink); }
   .prov small, .coh small { color:var(--dim); }
   .prov .mono, .coh .mono { font-family:ui-monospace, Menlo, monospace; font-size:12px; word-break:break-all; }
+  .steps { text-align:left; margin:26px auto 0; max-width:560px; padding-left:24px; font-size:16px; line-height:1.5; }
+  .steps li { margin:16px 0; }
+  .steps li::marker { color:var(--flame); }
+  .steps label.q { margin:6px 0; }
+  .steps .mode-row { margin:8px 0 2px; }
+  .steps button { margin:6px 6px 6px 0; }
+  section.details { text-align:left; margin-top:36px; border-top:1px solid #22332c; padding-top:18px; }
+  section.details h2 { font-size:15px; letter-spacing:.12em; text-transform:uppercase; font-weight:normal; color:var(--dim); margin:0 0 10px; }
   footer { color:var(--dim); font-size:13px; margin-top:36px; }
   footer a { color:var(--orb); }
 </style>
@@ -100,39 +108,25 @@
     <span class="spark" style="left:70%; animation-delay:2.1s"></span>
   </div>
 
-  <label class="q" for="question">Ask the orb a question — optional, kept only in this browser.</label>
-  <input type="text" id="question" placeholder="What should I pay attention to?" autocomplete="off">
-
-  <div class="mode" id="modePanel">
-    <div class="mode-row">
-      <span class="mode-label">Source of the draw:</span>
-      <span class="mode-toggle">
+    <ol class="steps">
+    <li><b>Capture your baseline first,</b> so the reading can show your shift.
+      <button id="baselineBtn" type="button">Capture baseline</button></li>
+    <li><b>Ask your question.</b>
+      <label class="q" for="question">Optional — kept only in this browser.</label>
+      <input type="text" id="question" placeholder="What should I pay attention to?" autocomplete="off"></li>
+    <li><b>Draw.</b>
+      <div class="mode-row"><span class="mode-label">Source:</span> <span class="mode-toggle">
         <button id="modeLiveBtn" type="button" class="mode-btn on" aria-pressed="true">Live QRNG</button>
         <button id="modeLocalBtn" type="button" class="mode-btn" aria-pressed="false">Local</button>
-      </span>
-      <span class="mode-label">All four quantum sources, pooled — ANU · LfDR · NQSN · QbitSeed</span>
-    </div>
-    <p class="mode-note" id="modeNote">Live QRNG is the default. One field read per reading — ANU, LfDR, NQSN and QbitSeed fetched at once and pooled, plus the DRAND control. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw. Local is Math.random, labelled as such.</p>
-    <div class="mode-row">
-      <button id="baselineBtn" type="button">Capture baseline</button>
-      <button id="clearBaselineBtn" type="button">Clear baseline</button>
-      <button id="coherenceBtn" type="button">Check coherence</button>
-      <button id="quotaBtn" type="button">Check usage</button>
-    </div>
-    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU and QbitSeed counts, read from the Workers without spending a draw. Every live field read costs 1 ANU and 1 QbitSeed request.</p>
-  </div>
-
-  <div id="reading" aria-live="polite"><small>Click the orb, or press “Scry”.</small></div>
-  <div id="prov" class="prov" hidden></div>
-  <div id="coherence" class="coh" hidden></div>
-  <div class="spread" id="spread" hidden></div>
-
-  <div>
-    <button id="scryBtn" class="primary" type="button">Scry</button>
+      </span></div>
+          <button id="scryBtn" class="primary" type="button">Scry</button>
     <button id="spreadBtn" type="button">Draw three glyphs</button>
     <button id="copyBtn" type="button" disabled>Copy reading</button>
-  </div>
-  <p class="hint">Single scry: one glyph, one line. Three glyphs: assertion → transformation → anchoring. Click any lexicon glyph to consult it. Each reading is composed fresh — a short sentence, a facet, a frame. The same glyph never reads the same way twice. Enter in the question box also scries. In Live QRNG mode a scry takes a moment: it is fetching real quantum bytes. Daily glyph / daily spread stay deterministic for the date, and lexicon consults stay local — neither is a live draw.</p>
+  </li>
+  </ol>
+  <div id="coherence" class="coh" hidden></div>
+  <div id="reading" aria-live="polite"><small>Click the orb, or press “Scry”.</small></div>
+  <div class="spread" id="spread" hidden></div>
   <p><button id="dailyBtn" type="button">Today&rsquo;s glyph</button>
   <button id="dailySpreadBtn" type="button">Today&rsquo;s spread</button>
   <button id="lexBtn" type="button">Browse the lexicon</button></p>
@@ -140,7 +134,6 @@
     <input id="lexSearch" type="text" placeholder="Search glyph, phonetic or word&hellip;" style="width:100%; padding:8px; border-radius:8px; border:1px solid #7dd3fc55; background:#0b1226; color:var(--ink); font:inherit; margin-bottom:10px;">
     <div id="lexList"></div>
   </div>
-
   <section class="history" aria-label="Reading history">
     <div class="row">
       <h2>Reading history</h2>
@@ -149,11 +142,32 @@
     </div>
     <ul id="historyList"><li><small>No readings yet in this browser.</small></li></ul>
   </section>
+  <section class="details" aria-label="Details">
+    <h2>Details</h2>
+    <div id="prov" class="prov" hidden></div>
+    <div class="mode" id="modePanel">
+    <div class="mode-row">
+      <span class="mode-label">Source of the draw:</span>
+      
+      <span class="mode-label">All four quantum sources, pooled — ANU · LfDR · NQSN · QbitSeed</span>
+    </div>
+    <p class="mode-note" id="modeNote">Live QRNG is the default. One field read per reading — ANU, LfDR, NQSN and QbitSeed fetched at once and pooled, plus the DRAND control. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw. Local is Math.random, labelled as such.</p>
+    <div class="mode-row">
+      
+      <button id="clearBaselineBtn" type="button">Clear baseline</button>
+      <button id="coherenceBtn" type="button">Check coherence</button>
+      <button id="quotaBtn" type="button">Check usage</button>
+    </div>
+    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU and QbitSeed counts, read from the Workers without spending a draw. Every live field read costs 1 ANU and 1 QbitSeed request.</p>
+  </div>
+    <p class="hint">Single scry: one glyph, one line. Three glyphs: assertion → transformation → anchoring. Click any lexicon glyph to consult it. Each reading is composed fresh — a short sentence, a facet, a frame. The same glyph never reads the same way twice. Enter in the question box also scries. In Live QRNG mode a scry takes a moment: it is fetching real quantum bytes. Daily glyph / daily spread stay deterministic for the date, and lexicon consults stay local — neither is a live draw.</p>
+  </section>
+
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.11.2 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.12.0 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
