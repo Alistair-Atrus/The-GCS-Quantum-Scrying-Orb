@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.12.0 — 2026-12-02
+
+- Simplified the page — three steps at the top: 1. Capture your baseline first, so the reading can show your shift. 2. Ask your question. 3. Draw (source toggle + Scry / Draw three glyphs). All sources, math and tools moved to a Details section at the bottom: the provenance, the how-it-works notes, the hint, and the Clear baseline / Check coherence / Check usage tools.
+- The reading itself keeps the glyph, fortune and per-position imprint lines. The baseline confirmation ("Baseline captured") shows in a status line right under the steps, hidden until something is captured or checked; Check coherence / Check usage results land in the same line. Daily glyph / spread and the lexicon sit below the reading, above history.
+- Verified 35/35 in a harness on the real page code — layout order, mode toggle, local scry, mocked live spread (3 figures, 3 imprint lines, provenance shown), baseline capture and clear, usage check, daily glyph, lexicon. The script is byte-identical to live v0.11.2, so no behaviour changed, only placement.
+
 ## v0.11.2 — 2026-11-30
 
 - Per-position imprint: in a live three-glyph spread, each position — Assertion, Transformation, Anchoring — now shows its own imprint factor under its glyph. The position coherence is read from the pooled quantum bytes that actually drew that position, typically about 8 bytes (glyph + facet + frame + fortune). The shift is the same as the whole-reading imprint: the measured baseline-to-focus shift when a baseline exists, else 1 assumed and labelled as such. The whole-reading imprint in the provenance is unchanged, and the copied reading text carries each position's factor too. Single scry is unchanged.
