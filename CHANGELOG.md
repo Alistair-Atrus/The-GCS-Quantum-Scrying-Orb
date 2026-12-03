@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.2 — 2026-12-03
+
+- Every working button now shows its own state, same pattern as the baseline button in v0.12.1: Scry reads "Scrying…" while the live field fetches, back to "Scry" when the reading lands; Draw three glyphs reads "Drawing…", back to "Draw three glyphs"; Check coherence / Check usage read "Checking…" while they work, then flash "Checked ✓" for 1.5 seconds; Copy reading flashes "Copied ✓" (it already flashed "Copied"); Clear baseline flashes "Cleared ✓". Left alone: the orb image, the Live/Local toggle, Today's glyph/spread, the lexicon and Clear history — their results appear immediately where the user is looking. Verified 25/25 in a harness on the real page code.
+
 ## v0.12.1 — 2026-12-03
 
 - The Capture baseline button now shows its own state: "Capturing baseline…" while it fetches (and stays disabled, so repeat taps do nothing), "Baseline captured ✓" once the baseline is stored, back to "Capture baseline" if it fails or is cleared. Testers were tapping it repeatedly because the only confirmation was the status line below the steps, below the fold on mobile. The status line keeps its full message unchanged. No other behaviour changes.
