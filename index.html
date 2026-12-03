@@ -165,9 +165,9 @@
 
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.12.0 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.12.1 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1500,18 +1500,22 @@
     if (qrngMode !== 'live') { alert('Baseline needs Live QRNG mode.'); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
+    document.getElementById('baselineBtn').textContent = 'Capturing baseline…';
     var coh = document.getElementById('coherence');
     coh.innerHTML = '<small>Capturing baseline — fetching the live field (all four sources at once)…</small>'; coh.hidden = false;
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered — no baseline was stored.');
       qrngBaseline = { z: field.stoufferZ, sources: field.fresh.map(function (d) { return QRNG_NAMES[d.id]; }).join(', '), at: field.fetchedAt.toLocaleString() };
+      document.getElementById('baselineBtn').textContent = 'Baseline captured ✓';
       coh.innerHTML = '<b>Baseline captured.</b> Stouffer Z <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + field.fresh.length + ' fresh source' + (field.fresh.length === 1 ? '' : 's') + ' (' + esc(qrngBaseline.sources) + ') · ' + esc(qrngBaseline.at) + '<br><small>Now ask your question and scry or draw three glyphs. The reading will show its focus-minus-baseline shift. Baseline is kept in this page only; closing the page clears it.</small>';
     }).catch(function (e) {
+      document.getElementById('baselineBtn').textContent = 'Capture baseline';
       coh.innerHTML = '<b>Baseline failed.</b> ' + esc(e && e.message ? e.message : String(e)) + '<br><small>No baseline was stored.</small>';
     }).then(function () { qrngSetBusy(false); });
   });
   document.getElementById('clearBaselineBtn').addEventListener('click', function () {
     qrngBaseline = null;
+    document.getElementById('baselineBtn').textContent = 'Capture baseline';
     var coh = document.getElementById('coherence');
     coh.innerHTML = '<small>Baseline cleared.</small>'; coh.hidden = false;
   });
