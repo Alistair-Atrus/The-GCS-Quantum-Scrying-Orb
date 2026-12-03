@@ -34,6 +34,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.12.2: Every working button shows its own state — Scry "Scrying…", Draw "Drawing…", Check coherence / Check usage flash "Checked ✓", Copy "Copied ✓", Clear baseline "Cleared ✓".
 - v0.12.1: Capture baseline button shows its own state — "Capturing baseline…" while fetching, "Baseline captured ✓" once stored.
 - v0.13.0 (pending — drafted, not yet live): NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes; pooled last, after QbitSeed.
 - v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom.
