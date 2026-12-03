@@ -165,9 +165,9 @@
 
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.12.1 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.12.2 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1516,21 +1516,24 @@
   document.getElementById('clearBaselineBtn').addEventListener('click', function () {
     qrngBaseline = null;
     document.getElementById('baselineBtn').textContent = 'Capture baseline';
+    var b = document.getElementById('clearBaselineBtn'); b.textContent = 'Cleared ✓'; setTimeout(function () { b.textContent = 'Clear baseline'; }, 1500);
     var coh = document.getElementById('coherence');
     coh.innerHTML = '<small>Baseline cleared.</small>'; coh.hidden = false;
   });
   document.getElementById('coherenceBtn').addEventListener('click', function () {
     if (qrngBusy) return;
     qrngSetBusy(true);
+    document.getElementById('coherenceBtn').textContent = 'Checking coherence…';
     var coh = document.getElementById('coherence');
     coh.innerHTML = '<small>Checking coherence — fetching ANU, LfDR, NQSN and QbitSeed in parallel, plus the DRAND control…</small>'; coh.hidden = false;
     qrngFetchField().then(function (field) {
       coh.innerHTML = qrngCoherenceHtml(field);
-    }).then(function () { qrngSetBusy(false); });
+    }).then(function () { var b = document.getElementById('coherenceBtn'); b.textContent = 'Checked ✓'; setTimeout(function () { b.textContent = 'Check coherence'; }, 1500); qrngSetBusy(false); });
   });
   document.getElementById('quotaBtn').addEventListener('click', function () {
     if (qrngBusy) return;
     qrngSetBusy(true);
+    document.getElementById('quotaBtn').textContent = 'Checking usage…';
     var coh = document.getElementById('coherence');
     coh.innerHTML = '<small>Checking usage — reading the month\u2019s counts from the ANU and QbitSeed Workers (no draw spent)…</small>'; coh.hidden = false;
     Promise.all([qrngFetchQuota('anu'), qrngFetchQuota('qbitseed')]).then(function (res) {
@@ -1542,7 +1545,7 @@
       });
       html += '<small>LfDR and NQSN have no monthly limit, so the Workers do not count them. This check spent no draw.</small>';
       coh.innerHTML = html;
-    }).then(function () { qrngSetBusy(false); });
+    }).then(function () { var b = document.getElementById('quotaBtn'); b.textContent = 'Checked ✓'; setTimeout(function () { b.textContent = 'Check usage'; }, 1500); qrngSetBusy(false); });
   });
   renderHistory();
 
@@ -1617,6 +1620,7 @@
     if (qrngMode !== 'live') { scryLocal(); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
+    document.getElementById('scryBtn').textContent = 'Scrying…';
     readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN and QbitSeed at once, plus the DRAND control…</small>';
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
@@ -1634,7 +1638,7 @@
     }).catch(function (e) {
       readingEl.innerHTML = '<small>No live draw — the orb shows no reading rather than substituting one.</small>';
       qrngShowError(e && e.message ? e.message : String(e));
-    }).then(function () { qrngSetBusy(false); });
+    }).then(function () { document.getElementById('scryBtn').textContent = 'Scry'; qrngSetBusy(false); });
   }
 
   function drawSpreadLocal(three, note, ent) {
@@ -1670,6 +1674,7 @@
     if (qrngMode !== 'live') { drawSpreadLocal(null, note, makeLocalEntropy()); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
+    document.getElementById('spreadBtn').textContent = 'Drawing…';
     readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN and QbitSeed at once, plus the DRAND control…</small>';
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
@@ -1709,7 +1714,7 @@
     }).catch(function (e) {
       readingEl.innerHTML = '<small>No live draw — the orb shows no reading rather than substituting one.</small>';
       qrngShowError(e && e.message ? e.message : String(e));
-    }).then(function () { qrngSetBusy(false); });
+    }).then(function () { document.getElementById('spreadBtn').textContent = 'Draw three glyphs'; qrngSetBusy(false); });
   }
 
   document.getElementById('scryBtn').addEventListener('click', scry);
@@ -1718,7 +1723,7 @@
   document.getElementById('orbWrap').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); scry(); } });
   questionEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); scry(); } });
   copyBtn.addEventListener('click', function () {
-    const done = function () { copyBtn.textContent = 'Copied'; setTimeout(function () { copyBtn.textContent = 'Copy reading'; }, 1500); };
+    const done = function () { copyBtn.textContent = 'Copied ✓'; setTimeout(function () { copyBtn.textContent = 'Copy reading'; }, 1500); };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(lastReadingText).then(done, done);
     } else {
