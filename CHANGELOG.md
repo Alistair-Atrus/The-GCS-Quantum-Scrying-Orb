@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.12.1 — 2026-12-03
+
+- The Capture baseline button now shows its own state: "Capturing baseline…" while it fetches (and stays disabled, so repeat taps do nothing), "Baseline captured ✓" once the baseline is stored, back to "Capture baseline" if it fails or is cleared. Testers were tapping it repeatedly because the only confirmation was the status line below the steps, below the fold on mobile. The status line keeps its full message unchanged. No other behaviour changes.
+
+## Unreleased — v0.13.0 (NIST, drafted 2026-12-02, not shipped yet)
+
+- Added the NIST Randomness Beacon, chain 2, as a fifth live quantum source: NIST Beacon 2.0, 512 bits per pulse, one pulse per minute, public, no key. It stalled for about six days (last pulse 2044989, 2026-11-26 18:08 UTC) before resuming on 2026-12-02 — verified live that day at pulse 2046971, 23:25 UTC, fresh within the minute, CORS `*`. The QRNG Coherence Checker re-added it the same day as v0.5.0.
+- NIST fetches direct first, because NIST sends CORS `*` — no Worker proxy is needed or used — with the public relays (allorigins, then codetabs) as fallback. Pulses older than 2 minutes at fetch time are flagged stale and excluded from Stouffer, never trusted silently; a stale pulse throws in `qrngFetchSource` before it can reach the pool, same as NQSN. NIST returns UPPERCASE hex — the validator accepts both cases, as it already did for the other hex sources.
+- NIST is a beacon, not on-demand per user — everyone gets the same pulse for that minute — and it is pooled last, in fixed order ANU, LfDR, NQSN, QbitSeed, NIST. It counts in Stouffer when fresh. The pooled field read is now up to 320 bytes (5 sources × 64). DRAND stays a non-quantum control outside Stouffer; the per-position imprint, baseline shift and quota line are unchanged.
+- Includes the v0.12.1 button fix — the Capture baseline button shows its own state — merged into the draft so the next release does not lose it.
+
 ## v0.12.0 — 2026-12-02
 
 - Simplified the page — three steps at the top: 1. Capture your baseline first, so the reading can show your shift. 2. Ask your question. 3. Draw (source toggle + Scry / Draw three glyphs). All sources, math and tools moved to a Details section at the bottom: the provenance, the how-it-works notes, the hint, and the Clear baseline / Check coherence / Check usage tools.
