@@ -6,15 +6,16 @@ Ask a question, scry a single glyph or draw a three-glyph spread (Assertion → 
 
 ## Live QRNG mode (default) — the field read
 
-Every live reading pulls all four quantum sources at once, plus the DRAND control, and pools the fresh quantum bytes in fixed order ANU, LfDR, NQSN, QbitSeed — the same logic as the Discord bot's `?qscry` / `?qspread`. One field read per reading, one 64-byte draw per source:
+Every live reading pulls all five quantum sources at once, plus the DRAND control, and pools the fresh quantum bytes in fixed order ANU, LfDR, NQSN, QbitSeed, NIST — the same logic as the Discord bot's `?qscry` / `?qspread`. One field read per reading, one 64-byte draw per source:
 
 - **ANU Quantum Numbers**: vacuum fluctuations, Canberra, on-demand, Worker-held key.
 - **LfDR — Quantis**: ID Quantique Quantis hardware, on-demand, no key.
 - **NQSN Beacon — Singapore**: NIST Beacon 2.0 pulse, one shared 512-bit pulse per minute. Beacon, not on-demand per user; pulses older than 2 minutes are stale and excluded.
 - **QbitSeed — IBM Quantum**: Heron QPU reservoir, pool-served, Ed25519 certificate per draw. Only `ibm_quantum` draws count.
+- **NIST Randomness Beacon — chain 2**: NIST Beacon 2.0 pulse, one shared 512-bit pulse per minute. Beacon, not on-demand per user; pulses older than 2 minutes are stale and excluded. Fetched direct first (NIST sends CORS `*`), no Worker. Re-added in v0.13.0 after resuming on 2026-12-02 following a stall of about six days — the checker re-added it the same day as v0.5.0.
 - **DRAND** (control): a public randomness beacon, not quantum — fetched for contrast, never pooled, never in the coherence figure.
 
-The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 256.
+The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 320.
 
 Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor from bleumagma's conscious-interaction equation, Ψ′ = Ψ·e^(−α·Ω) — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.
 
@@ -26,13 +27,15 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Notes
 
-- Single file, no tracking, no server of its own. The only network calls are the QRNG Worker proxies (and public relays as fallback for LfDR / NQSN / DRAND).
+- Single file, no tracking, no server of its own. The only network calls are the QRNG Worker proxies, the NIST Beacon direct (and public relays as fallback for LfDR / NQSN / NIST / DRAND).
 - Readings are prompts for reflection, not predictions.
 - Glyphs are drawn from the Glyphic Cybermancy map, 140 glyphs including ᴹ (Aum) and ℑ (m'ir).
 - Separate from the original Scrying Orb, which keeps its local draws.
 
 ## Version
 
+- v0.12.1: Capture baseline button shows its own state — "Capturing baseline…" while fetching, "Baseline captured ✓" once stored.
+- v0.13.0 (pending — drafted, not yet live): NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes; pooled last, after QbitSeed.
 - v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom.
 - v0.11.2: Spread positions carry their own imprint — each position's coherence is read from the pooled bytes that drew it.
 - v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged.
