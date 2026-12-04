@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.13.0 — 2026-12-03
+
+- Added the NIST Randomness Beacon, chain 2, as a fifth live quantum source: NIST Beacon 2.0, 512 bits per pulse, one pulse per minute, public, no key. It stalled for about six days (last pulse 2044989, 2026-11-26 18:08 UTC) before resuming on 2026-12-02 — verified live that day at pulse 2046971, 23:25 UTC, fresh within the minute, CORS `*`. The QRNG Coherence Checker re-added it the same day as v0.5.0.
+- NIST fetches direct first, because NIST sends CORS `*` — no Worker proxy is needed or used — with the public relays (allorigins, then codetabs) as fallback. Pulses older than 2 minutes at fetch time are flagged stale and excluded from Stouffer, never trusted silently; a stale pulse throws in `qrngFetchSource` before it can reach the pool, same as NQSN. NIST returns UPPERCASE hex — the validator accepts both cases, as it already did for the other hex sources.
+- Added Qrypt (Atlas EaaS) as a sixth live quantum source, pooled last: Qrypt Entropy-as-a-Service, Atlas QRNG (Oak Ridge lineage, four quantum sources XOR-combined, NIST SP 800-90B ESV validated), 1 KiB per request, first 64 bytes scored. Worker-only — the EaaS key lives as a Cloudflare secret, no direct or relay fallback — and a draw counts only when its source field reads `qrypt_atlas` with 128 valid hex chars, checked per draw. Whether the EaaS endpoint is a per-request live draw or a pool is not yet established, so Qrypt is labelled Atlas and is not called a live draw. Same handling as the QRNG Coherence Checker v0.6.0, shipped the same day.
+- NIST is a beacon, not on-demand per user — everyone gets the same pulse for that minute. The pooled field read is now up to 384 bytes (6 sources × 64) in fixed order ANU, LfDR, NQSN, QbitSeed, NIST, Qrypt; each counts in Stouffer when fresh. A stale NQSN or NIST pulse, a non-quantum QbitSeed draw or a non-Atlas Qrypt draw is excluded before it can reach the pool, and the reading still works on the remaining sources. DRAND stays a non-quantum control outside Stouffer; the per-position imprint, baseline shift and quota line are unchanged.
+- QCi was to land here too, but its Worker auth returns 401 with the activation token (emailed to Tan Nguyen 2026-12-03) — it lands separately once that is resolved.
+- Includes the v0.12.1/v0.12.2 button fixes — every working button shows its own state — merged into the draft so this release does not lose them. Also fixes the stale source lists the NIST draft left behind ("Consulting the field" and the mode note still said four sources) and restores the missing v0.12.1/v0.12.2 footer notes. Verified 30/30 in a harness on the real page code, including the wrong-source Qrypt and stale-NIST cases.
+
 ## v0.12.2 — 2026-12-03
 
 - Every working button now shows its own state, same pattern as the baseline button in v0.12.1: Scry reads "Scrying…" while the live field fetches, back to "Scry" when the reading lands; Draw three glyphs reads "Drawing…", back to "Draw three glyphs"; Check coherence / Check usage read "Checking…" while they work, then flash "Checked ✓" for 1.5 seconds; Copy reading flashes "Copied ✓" (it already flashed "Copied"); Clear baseline flashes "Cleared ✓". Left alone: the orb image, the Live/Local toggle, Today's glyph/spread, the lexicon and Clear history — their results appear immediately where the user is looking. Verified 25/25 in a harness on the real page code.
@@ -8,12 +17,6 @@
 
 - The Capture baseline button now shows its own state: "Capturing baseline…" while it fetches (and stays disabled, so repeat taps do nothing), "Baseline captured ✓" once the baseline is stored, back to "Capture baseline" if it fails or is cleared. Testers were tapping it repeatedly because the only confirmation was the status line below the steps, below the fold on mobile. The status line keeps its full message unchanged. No other behaviour changes.
 
-## Unreleased — v0.13.0 (NIST, drafted 2026-12-02, not shipped yet)
-
-- Added the NIST Randomness Beacon, chain 2, as a fifth live quantum source: NIST Beacon 2.0, 512 bits per pulse, one pulse per minute, public, no key. It stalled for about six days (last pulse 2044989, 2026-11-26 18:08 UTC) before resuming on 2026-12-02 — verified live that day at pulse 2046971, 23:25 UTC, fresh within the minute, CORS `*`. The QRNG Coherence Checker re-added it the same day as v0.5.0.
-- NIST fetches direct first, because NIST sends CORS `*` — no Worker proxy is needed or used — with the public relays (allorigins, then codetabs) as fallback. Pulses older than 2 minutes at fetch time are flagged stale and excluded from Stouffer, never trusted silently; a stale pulse throws in `qrngFetchSource` before it can reach the pool, same as NQSN. NIST returns UPPERCASE hex — the validator accepts both cases, as it already did for the other hex sources.
-- NIST is a beacon, not on-demand per user — everyone gets the same pulse for that minute — and it is pooled last, in fixed order ANU, LfDR, NQSN, QbitSeed, NIST. It counts in Stouffer when fresh. The pooled field read is now up to 320 bytes (5 sources × 64). DRAND stays a non-quantum control outside Stouffer; the per-position imprint, baseline shift and quota line are unchanged.
-- Includes the v0.12.1 button fix — the Capture baseline button shows its own state — merged into the draft so the next release does not lose it.
 
 ## v0.12.0 — 2026-12-02
 
