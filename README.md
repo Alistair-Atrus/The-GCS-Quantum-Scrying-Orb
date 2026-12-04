@@ -34,6 +34,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.13.1: Qrypt usage is now counted — "Check usage" shows the month's Qrypt count alongside ANU and QbitSeed, and live readings carry it in the quota line; monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, "Qrypt: not counted yet" when the Worker has no quota counting.
 - v0.13.0: NIST Beacon chain 2 + Qrypt (Atlas EaaS) as fifth and sixth live quantum sources — NIST direct first, stale after 2 minutes; Qrypt Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw; pooled last, up to 384 bytes per field read.
 - v0.12.2: Every working button shows its own state — Scry "Scrying…", Draw "Drawing…", Check coherence / Check usage flash "Checked ✓", Copy "Copied ✓", Clear baseline "Cleared ✓".
 - v0.12.1: Capture baseline button shows its own state — "Capturing baseline…" while fetching, "Baseline captured ✓" once stored.
