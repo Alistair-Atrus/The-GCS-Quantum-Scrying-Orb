@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.1 — 2026-12-03
+
+- Qrypt usage is now counted. The "Check usage" button reads the Qrypt Worker's /quota route alongside ANU and QbitSeed, and the quota line in live readings carries the Qrypt count from the draw response (the same `quota` object the Qrypt Worker v2 returns). Counted monthly only: limit 10240 (10 MB/month at 1 KiB per request, on a 10 MiB reading — a decimal-MB reading would be 9,765; the count is a usage guide, not a billing record). The daily 1,000-request cap is not tracked, same as ANU/QbitSeed. If the Qrypt Worker has no KV binding it serves draws with no quota field and answers /quota with 503 — the orb then shows "Qrypt: not counted yet", never a guessed number. No change to the Qrypt draw logic, the Atlas label, or any pool-vs-live wording. Verified in a harness on the real page code: quota-bearing Qrypt draw, /quota counts for all three sources, and the 503 no-KV fallback.
+
 ## v0.13.0 — 2026-12-03
 
 - Added the NIST Randomness Beacon, chain 2, as a fifth live quantum source: NIST Beacon 2.0, 512 bits per pulse, one pulse per minute, public, no key. It stalled for about six days (last pulse 2044989, 2026-11-26 18:08 UTC) before resuming on 2026-12-02 — verified live that day at pulse 2046971, 23:25 UTC, fresh within the minute, CORS `*`. The QRNG Coherence Checker re-added it the same day as v0.5.0.
