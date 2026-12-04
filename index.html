@@ -165,9 +165,9 @@
 
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.13.0 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.13.1 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1204,7 +1204,7 @@
         if (j.source !== 'qrypt_atlas') throw new Error('Qrypt draw was not from Atlas (source: ' + (j.source || 'unknown') + ') — excluded, never counted as quantum');
         var hex = j.data_hex.trim();
         if (!/^[0-9a-fA-F]{128}$/.test(hex)) throw new Error('Qrypt data_hex was not 64 bytes of hex via ' + got.via);
-        return { id: 'qrypt', bytes: qrngHexToBytes(hex), sampleTime: new Date(), ref: 'Atlas draw', via: got.via };
+        return { id: 'qrypt', bytes: qrngHexToBytes(hex), sampleTime: new Date(), ref: 'Atlas draw', via: got.via, quota: qrngParseQuota(j) };
       });
     }
     if (id === 'nist') {
@@ -1253,14 +1253,20 @@
      is excluded by qrngFetchSource before it can reach the pool. If no
      quantum source is fresh, fresh is empty and the caller shows no reading. */
   /* ---------- Monthly usage check (no draw spent) ----------
-     GET /quota on the ANU and QbitSeed Workers returns the month's counted
+     GET /quota on the ANU, QbitSeed and Qrypt Workers returns the month's counted
      usage without touching the upstream providers — the same route the
-     Discord bot's ?quota reads. LfDR and NQSN have no monthly limit and no
+     Discord bot's ?quota reads. LfDR, NQSN and NIST have no monthly limit and no
      counter, so there is nothing to check for them. A failed or uncounted
-     source is reported, never guessed. */
+     source is reported, never guessed. Qrypt counts monthly only: the Worker
+     limit is 10240 (10 MB/month at 1 KiB per request, on a 10 MiB reading —
+     a decimal-MB reading would be 9,765; the count is a usage guide, not a
+     billing record). The daily 1,000-request cap is not tracked. If the
+     Qrypt Worker has no KV binding it serves draws with no quota field,
+     and the quota line says "not counted yet". */
   var QRNG_QUOTA_URLS = {
     anu: 'https://anu-qrng-proxy.alistairatrus.workers.dev/quota',
-    qbitseed: 'https://qbitseed-qrng-proxy.alistairatrus.workers.dev/quota'
+    qbitseed: 'https://qbitseed-qrng-proxy.alistairatrus.workers.dev/quota',
+    qrypt: 'https://qrypt-qrng-proxy.alistairatrus.workers.dev/quota'
   };
   function qrngFetchQuota(id) {
     return qrngFetchT(QRNG_QUOTA_URLS[id], {}, 15000).then(function (r) {
@@ -1333,11 +1339,13 @@
     ['scryBtn', 'spreadBtn', 'baselineBtn', 'coherenceBtn', 'quotaBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = b; });
   }
   function qrngQuotaLine(quota) {
-    var a = quota.anu, q = quota.qbitseed;
-    if (!a && !q) return 'Quota: not counted yet — the Workers are not returning a count. The orb never guesses.';
+    var a = quota.anu, q = quota.qbitseed, y = quota.qrypt;
+    if (!a && !q && !y) return 'Quota: not counted yet — the Workers are not returning a count. The orb never guesses.';
     var parts = [];
     if (a) parts.push('ANU ' + a.used + '/' + a.limit + ' used · ' + (a.limit - a.used) + ' left (' + a.month + ')');
     if (q) parts.push('QbitSeed ' + q.used + '/' + q.limit + ' used · ' + (q.limit - q.used) + ' left (' + q.month + ')');
+    if (y) parts.push('Qrypt ' + y.used + '/' + y.limit + ' used · ' + (y.limit - y.used) + ' left (' + y.month + ')');
+    else parts.push('Qrypt: not counted yet');
     return 'Quota: ' + parts.join(' · ');
   }
   function qrngImprint(field, shift, omegaOverride) {
@@ -1573,15 +1581,15 @@
     qrngSetBusy(true);
     document.getElementById('quotaBtn').textContent = 'Checking usage…';
     var coh = document.getElementById('coherence');
-    coh.innerHTML = '<small>Checking usage — reading the month\u2019s counts from the ANU and QbitSeed Workers (no draw spent)…</small>'; coh.hidden = false;
-    Promise.all([qrngFetchQuota('anu'), qrngFetchQuota('qbitseed')]).then(function (res) {
+    coh.innerHTML = '<small>Checking usage — reading the month\u2019s counts from the ANU, QbitSeed and Qrypt Workers (no draw spent)…</small>'; coh.hidden = false;
+    Promise.all([qrngFetchQuota('anu'), qrngFetchQuota('qbitseed'), qrngFetchQuota('qrypt')]).then(function (res) {
       var quota = {};
       res.forEach(function (r) { if (r.quota) quota[r.id] = r.quota; });
       var html = '<b>Monthly usage — ' + new Date().toLocaleString() + '</b><br>' + esc(qrngQuotaLine(quota)) + '<br>';
       res.forEach(function (r) {
-        if (r.error) html += '<small>' + esc(QRNG_NAMES[r.id]) + ': count unavailable — ' + esc(r.error) + '. The other source, if shown, is still real.</small><br>';
+        if (r.error) html += '<small>' + esc(QRNG_NAMES[r.id]) + ': count unavailable — ' + esc(r.error) + '. The other sources, if shown, are still real.</small><br>';
       });
-      html += '<small>LfDR, NQSN and NIST have no monthly limit, so the Workers do not count them. Qrypt is not counted here either. This check spent no draw.</small>';
+      html += '<small>LfDR, NQSN and NIST have no monthly limit, so the Workers do not count them. Qrypt is counted monthly only (10 MB/month at 1 KiB per request); the daily 1,000-request cap is not tracked. This check spent no draw.</small>';
       coh.innerHTML = html;
     }).then(function () { var b = document.getElementById('quotaBtn'); b.textContent = 'Checked ✓'; setTimeout(function () { b.textContent = 'Check usage'; }, 1500); qrngSetBusy(false); });
   });
