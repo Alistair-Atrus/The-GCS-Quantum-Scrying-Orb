@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.2 — 2026-12-05
+
+- The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — in the provenance, the copied text and the per-position lines, and in the page source and footer history. The per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request per live field read). No behaviour change to the readings themselves.
+- Verified in a harness on the real page code (44/44): the page, the copied single and spread texts and the footer history carry no formula and no attribution; the imprint still reads in words only, the calibrated (baseline) imprint still works, wrong-source Qrypt and stale NIST are still excluded with the reading working on the remaining four sources, and the button states are unchanged.
+
 ## v0.13.1 — 2026-12-03
 
 - Qrypt usage is now counted. The "Check usage" button reads the Qrypt Worker's /quota route alongside ANU and QbitSeed, and the quota line in live readings carries the Qrypt count from the draw response (the same `quota` object the Qrypt Worker v2 returns). Counted monthly only: limit 10240 (10 MB/month at 1 KiB per request, on a 10 MiB reading — a decimal-MB reading would be 9,765; the count is a usage guide, not a billing record). The daily 1,000-request cap is not tracked, same as ANU/QbitSeed. If the Qrypt Worker has no KV binding it serves draws with no quota field and answers /quota with 503 — the orb then shows "Qrypt: not counted yet", never a guessed number. No change to the Qrypt draw logic, the Atlas label, or any pool-vs-live wording. Verified in a harness on the real page code: quota-bearing Qrypt draw, /quota counts for all three sources, and the 503 no-KV fallback.
@@ -43,7 +48,7 @@
 
 ## v0.11.0 — 2026-11-30
 
-- Imprint readout: the provenance under every live reading now shows the imprint factor from bleumagma's conscious-interaction equation, Ψ′ = Ψ·e^(−α·Ω), with the measured values filled in — Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift| when a baseline exists, or 1 assumed until one is captured, labelled as such). 1.00 means no imprint; lower means stronger. The copied reading text carries the imprint too. If there is no coherence figure the line hides itself rather than inventing a number.
+- Imprint readout: the provenance under every live reading now shows the imprint factor, with the measured values filled in — Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift| when a baseline exists, or 1 assumed until one is captured, labelled as such). 1.00 means no imprint; lower means stronger. The copied reading text carries the imprint too. If there is no coherence figure the line hides itself rather than inventing a number.
 - Verified with the real page code in a harness: the helper passes 6/6 unit cases (including zero shift → 1.00, negative Stouffer → magnitudes, no Stouffer → null), and the provenance renders the imprint line correctly in the calibrated, uncalibrated and no-Stouffer paths.
 
 ## v0.10.1 — 2026-11-29
