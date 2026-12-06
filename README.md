@@ -17,7 +17,7 @@ Every live reading pulls all five quantum sources at once, plus the DRAND contro
 
 The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 320.
 
-Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.
+Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed / Qrypt used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request.
 
 If no quantum source answers, the orb shows no reading and nothing is substituted. There is no silent fallback.
 
@@ -34,6 +34,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.13.2: Imprint readout in words only — no formula displayed; per-read cost line now counts ANU, QbitSeed and Qrypt.
 - v0.13.1: Qrypt usage is now counted — "Check usage" shows the month's Qrypt count alongside ANU and QbitSeed, and live readings carry it in the quota line; monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, "Qrypt: not counted yet" when the Worker has no quota counting.
 - v0.13.0: NIST Beacon chain 2 + Qrypt (Atlas EaaS) as fifth and sixth live quantum sources — NIST direct first, stale after 2 minutes; Qrypt Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw; pooled last, up to 384 bytes per field read.
 - v0.12.2: Every working button shows its own state — Scry "Scrying…", Draw "Drawing…", Check coherence / Check usage flash "Checked ✓", Copy "Copied ✓", Clear baseline "Cleared ✓".
