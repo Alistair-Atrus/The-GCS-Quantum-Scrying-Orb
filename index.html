@@ -158,16 +158,16 @@
       <button id="coherenceBtn" type="button">Check coherence</button>
       <button id="quotaBtn" type="button">Check usage</button>
     </div>
-    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU and QbitSeed counts, read from the Workers without spending a draw. Every live field read costs 1 ANU and 1 QbitSeed request.</p>
+    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU, QbitSeed and Qrypt counts, read from the Workers without spending a draw. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request.</p>
   </div>
     <p class="hint">Single scry: one glyph, one line. Three glyphs: assertion → transformation → anchoring. Click any lexicon glyph to consult it. Each reading is composed fresh — a short sentence, a facet, a frame. The same glyph never reads the same way twice. Enter in the question box also scries. In Live QRNG mode a scry takes a moment: it is fetching real quantum bytes. Daily glyph / daily spread stay deterministic for the date, and lexicon consults stay local — neither is a live draw.</p>
   </section>
 
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.13.1 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.13.2 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor Ψ′ = Ψ·e^(−α·Ω) with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1349,8 +1349,7 @@
     return 'Quota: ' + parts.join(' · ');
   }
   function qrngImprint(field, shift, omegaOverride) {
-    // Imprint factor from bleumagma's conscious-interaction equation:
-    //   Ψ′ = Ψ·e^(−α·Ω), so Ψ′/Ψ = e^(−α·Ω).
+    // Imprint factor, from the field's measured coherence and focus shift.
     // Ω is the field's measured coherence in this window — |Stouffer Z| —
     // unless a caller passes omegaOverride, which is how a spread position
     // supplies its own Ω (see qrngPositionImprint).
@@ -1398,11 +1397,11 @@
       html += 'Stouffer Z: <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + zs.length + ' fresh source' + (zs.length === 1 ? '' : 's') + ' · ' + Math.max(pos, zs.length - pos) + ' of ' + zs.length + ' on the same side of \u00bd<br>';
     }
     var imp = qrngImprint(field, shift);
-    if (imp) html += 'Imprint \u03a8\u2032 = \u03a8·e^(\u2212\u03b1·\u03a9): <b>' + imp.factor.toFixed(3) + '</b> · \u03a9 ' + imp.omega.toFixed(2) + ' (field coherence |Stouffer|) · \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' (measured focus |baseline\u2192focus shift|)' : ' (assumed \u2014 capture a baseline to measure focus)') + '<br>';
+    if (imp) html += 'Imprint <b>' + imp.factor.toFixed(3) + '</b> · \u03a9 ' + imp.omega.toFixed(2) + ' (field coherence |Stouffer|) · \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' (measured focus |baseline\u2192focus shift|)' : ' (assumed \u2014 capture a baseline to measure focus)') + '<br>';
     if (field.drand.ok) html += 'DRAND control (excluded): z <b>' + qrngFmtZ(field.drand.res.stats.z) + '</b> · ' + esc(field.drand.res.ref) + '<br>';
     else html += 'DRAND control: <b>no round</b> — ' + esc(field.drand.error) + '<br>';
     html += esc(qrngQuotaLine(field.quota)) + '<br>' +
-      '<small>Bytes consumed for this reading: ' + bytesUsed + ' of ' + field.pooled.length + ' pooled bytes. Costs 1 ANU + 1 QbitSeed request per live field read.</small>' +
+      '<small>Bytes consumed for this reading: ' + bytesUsed + ' of ' + field.pooled.length + ' pooled bytes. Costs 1 ANU + 1 QbitSeed + 1 Qrypt request per live field read.</small>' +
       (shift !== null ? '<br><small>Baseline \u2192 focus shift: <b>' + qrngFmtZ(shift) + '</b> (focus Stouffer ' + qrngFmtZ(field.stoufferZ) + ' minus baseline Stouffer ' + qrngFmtZ(qrngBaseline.z) + ', ' + esc(qrngBaseline.sources) + ' at ' + esc(qrngBaseline.at) + '). One draw proves nothing; the shift is a data point, not a verdict.</small>' : '') +
       (qrngBaseline ? '' : '<br><small>No baseline captured — capture one before the question to read a shift.</small>');
     return html;
@@ -1413,7 +1412,7 @@
       ' · ' + bytesUsed + '/' + field.pooled.length + ' pooled bytes · ' + qrngQuotaLine(field.quota);
     if (qrngBaseline && field.stoufferZ !== null) s += ' · baseline\u2192focus shift ' + qrngFmtZ(field.stoufferZ - qrngBaseline.z);
     var imp = qrngImprint(field, (qrngBaseline && field.stoufferZ !== null) ? field.stoufferZ - qrngBaseline.z : null);
-    if (imp) s += ' · imprint ' + imp.factor.toFixed(3) + ' = e^(\u2212\u03b1·\u03a9) (\u03a9 ' + imp.omega.toFixed(2) + ', \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' measured' : ' assumed') + ')';
+    if (imp) s += ' · imprint ' + imp.factor.toFixed(3) + ' (\u03a9 ' + imp.omega.toFixed(2) + ', \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' measured' : ' assumed') + ')';
     return s;
   }
   function qrngShowProv(field, bytesUsed) {
@@ -1752,7 +1751,7 @@
       qrngShowProv(field, ent.bytesUsed());
       lastReadingText = out.map(function (g, i) {
         var t = roles[i] + ': ' + readings[i].text;
-        if (imprints[i]) t += ' [imprint ' + imprints[i].factor.toFixed(3) + ' = e^(−α·Ω), Ω ' + imprints[i].omega.toFixed(2) + ' over ' + imprints[i].bytes + ' bytes]';
+        if (imprints[i]) t += ' [imprint ' + imprints[i].factor.toFixed(3) + ', Ω ' + imprints[i].omega.toFixed(2) + ' over ' + imprints[i].bytes + ' bytes]';
         return t;
       }).join(' | ') + (q ? ' Asked: ' + q : '') + ' [' + lastProvText + ']';
       copyBtn.disabled = false;
