@@ -4,26 +4,23 @@ A scrying orb whose readings are drawn from real quantum randomness, not a PRNG.
 
 Ask a question, scry a single glyph or draw a three-glyph spread (Assertion → Transformation → Anchoring). Each glyph carries three fortune lines of its own — short, written for that glyph alone — and a reading draws one by entropy, so the same glyph speaks in its own voice and still varies draw to draw. The full map definition is always shown alongside, with the emphasized facet as small print underneath.
 
-## Live QRNG mode (default) — the field read
+## The field read
 
-Every live reading pulls all five quantum sources at once, plus the DRAND control, and pools the fresh quantum bytes in fixed order ANU, LfDR, NQSN, QbitSeed, NIST — the same logic as the Discord bot's `?qscry` / `?qspread`. One field read per reading, one 64-byte draw per source:
+Every live reading pulls all six quantum sources at once, plus the DRAND control, and pools the fresh quantum bytes in fixed order ANU, LfDR, NQSN, QbitSeed, NIST, Qrypt — the same logic as the Discord bot's `?qscry` / `?qspread`. One field read per reading, one 64-byte draw per source:
 
 - **ANU Quantum Numbers**: vacuum fluctuations, Canberra, on-demand, Worker-held key.
 - **LfDR — Quantis**: ID Quantique Quantis hardware, on-demand, no key.
 - **NQSN Beacon — Singapore**: NIST Beacon 2.0 pulse, one shared 512-bit pulse per minute. Beacon, not on-demand per user; pulses older than 2 minutes are stale and excluded.
 - **QbitSeed — IBM Quantum**: Heron QPU reservoir, pool-served, Ed25519 certificate per draw. Only `ibm_quantum` draws count.
 - **NIST Randomness Beacon — chain 2**: NIST Beacon 2.0 pulse, one shared 512-bit pulse per minute. Beacon, not on-demand per user; pulses older than 2 minutes are stale and excluded. Fetched direct first (NIST sends CORS `*`), no Worker. Re-added in v0.13.0 after resuming on 2026-12-02 following a stall of about six days — the checker re-added it the same day as v0.5.0.
+- **Qrypt — Atlas EaaS**: Entropy-as-a-Service, Atlas QRNG (Oak Ridge lineage), 1 KiB per request, first 64 bytes scored. Worker-only — the key lives as a Cloudflare secret — and a draw counts only when its source field reads `qrypt_atlas` with 128 valid hex chars, checked per draw. Labelled Atlas, not called a live draw; pooled last.
 - **DRAND** (control): a public randomness beacon, not quantum — fetched for contrast, never pooled, never in the coherence figure.
 
-The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 320.
+The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 384.
 
 Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed / Qrypt used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request.
 
-If no quantum source answers, the orb shows no reading and nothing is substituted. There is no silent fallback.
-
-## Local mode
-
-Switch to Local and readings use `Math.random` in the browser, labelled as such, with no quantum provenance and no coherence figure. Daily glyph / daily spread stay deterministic for the date, and lexicon consults stay local — neither is a live draw.
+If no quantum source answers, the orb shows no reading and nothing is substituted. There is no silent fallback. Daily glyph / daily spread stay deterministic for the date, and lexicon consults are just lookups — neither is a live draw.
 
 ## Notes
 
@@ -34,6 +31,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 
 ## Version
 
+- v0.13.3: Local mode removed — the orb is live QRNG only; daily glyph/spread and lexicon consults unchanged.
 - v0.13.2: Imprint readout in words only — no formula displayed; per-read cost line now counts ANU, QbitSeed and Qrypt.
 - v0.13.1: Qrypt usage is now counted — "Check usage" shows the month's Qrypt count alongside ANU and QbitSeed, and live readings carry it in the quota line; monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, "Qrypt: not counted yet" when the Worker has no quota counting.
 - v0.13.0: NIST Beacon chain 2 + Qrypt (Atlas EaaS) as fifth and sixth live quantum sources — NIST direct first, stale after 2 minutes; Qrypt Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw; pooled last, up to 384 bytes per field read.
