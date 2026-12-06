@@ -17,7 +17,7 @@ Every live reading pulls all five quantum sources at once, plus the DRAND contro
 
 The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 320.
 
-Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor from bleumagma's conscious-interaction equation, Ψ′ = Ψ·e^(−α·Ω) — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.
+Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the DRAND contrast, and the quota line (ANU / QbitSeed used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU and 1 QbitSeed request.
 
 If no quantum source answers, the orb shows no reading and nothing is substituted. There is no silent fallback.
 
@@ -41,7 +41,7 @@ Switch to Local and readings use `Math.random` in the browser, labelled as such,
 - v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom.
 - v0.11.2: Spread positions carry their own imprint — each position's coherence is read from the pooled bytes that drew it.
 - v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged.
-- v0.11.0: Imprint readout — Ψ′ = Ψ·e^(−α·Ω) with measured Ω and α in the provenance.
+- v0.11.0: Imprint readout — measured coherence (Ω) and shift (α) in the provenance.
 - v0.10.1: "Check usage" button — the month's ANU and QbitSeed counts, read from the Workers without spending a draw. Also fixes a bug where the mode/baseline/coherence buttons only worked after the first reading, and re-registered on every reading (so one coherence click could fire several field reads).
 - v0.10.0: Per-glyph fortune lines (3 each, 140 glyphs); ℑ (m'ir) joins the deck.
 - v0.9.0: Live field read — all four quantum sources pooled per reading, same logic as the bot's `?qscry`.
