@@ -67,8 +67,6 @@
   .mode { border:1px solid #22332c; border-radius:12px; background:#0a120f; padding:14px; margin:18px 0 4px; text-align:left; }
   .mode-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0; }
   .mode-label { color:var(--dim); font-size:14px; font-style:italic; }
-  .mode-btn.on { border-color:var(--flame); background:#ff9a3c22; }
-  .mode-toggle { display:inline-flex; gap:8px; }
   .mode-note { color:var(--dim); font-size:13px; margin:6px 0; line-height:1.5; }
   select { background:#0d1512; color:var(--ink); border:1px solid #2a3a33; border-radius:999px; padding:9px 12px; font:inherit; font-size:14px; }
   .prov, .coh { border:1px solid #22332c; border-radius:12px; background:#0a120f; padding:12px 14px; margin:14px 0 4px; text-align:left; font-size:14px; line-height:1.6; }
@@ -79,7 +77,6 @@
   .steps li { margin:16px 0; }
   .steps li::marker { color:var(--flame); }
   .steps label.q { margin:6px 0; }
-  .steps .mode-row { margin:8px 0 2px; }
   .steps button { margin:6px 6px 6px 0; }
   section.details { text-align:left; margin-top:36px; border-top:1px solid #22332c; padding-top:18px; }
   section.details h2 { font-size:15px; letter-spacing:.12em; text-transform:uppercase; font-weight:normal; color:var(--dim); margin:0 0 10px; }
@@ -115,10 +112,6 @@
       <label class="q" for="question">Optional — kept only in this browser.</label>
       <input type="text" id="question" placeholder="What should I pay attention to?" autocomplete="off"></li>
     <li><b>Draw.</b>
-      <div class="mode-row"><span class="mode-label">Source:</span> <span class="mode-toggle">
-        <button id="modeLiveBtn" type="button" class="mode-btn on" aria-pressed="true">Live QRNG</button>
-        <button id="modeLocalBtn" type="button" class="mode-btn" aria-pressed="false">Local</button>
-      </span></div>
           <button id="scryBtn" class="primary" type="button">Scry</button>
     <button id="spreadBtn" type="button">Draw three glyphs</button>
     <button id="copyBtn" type="button" disabled>Copy reading</button>
@@ -151,7 +144,7 @@
       
       <span class="mode-label">All six quantum sources, pooled — ANU · LfDR · NQSN · QbitSeed · NIST · Qrypt</span>
     </div>
-    <p class="mode-note" id="modeNote">Live QRNG is the default. One field read per reading — ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once and pooled, plus the DRAND control. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw. Local is Math.random, labelled as such.</p>
+    <p class="mode-note" id="modeNote">One field read per reading — ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once and pooled, plus the DRAND control. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw.</p>
     <div class="mode-row">
       
       <button id="clearBaselineBtn" type="button">Clear baseline</button>
@@ -160,14 +153,14 @@
     </div>
     <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU, QbitSeed and Qrypt counts, read from the Workers without spending a draw. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request.</p>
   </div>
-    <p class="hint">Single scry: one glyph, one line. Three glyphs: assertion → transformation → anchoring. Click any lexicon glyph to consult it. Each reading is composed fresh — a short sentence, a facet, a frame. The same glyph never reads the same way twice. Enter in the question box also scries. In Live QRNG mode a scry takes a moment: it is fetching real quantum bytes. Daily glyph / daily spread stay deterministic for the date, and lexicon consults stay local — neither is a live draw.</p>
+    <p class="hint">Single scry: one glyph, one line. Three glyphs: assertion → transformation → anchoring. Click any lexicon glyph to consult it. Each reading is composed fresh — a short sentence, a facet, a frame. The same glyph never reads the same way twice. Enter in the question box also scries. A scry takes a moment: it is fetching real quantum bytes. Daily glyph / daily spread stay deterministic for the date, and lexicon consults are just lookups — neither is a live draw.</p>
   </section>
 
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.13.2 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.13.3 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.13.3: Local mode removed — the orb is live QRNG only, no toggle and no local draws. Daily glyph / daily spread and lexicon consults are unchanged (their glyphs are fixed by date or chosen by you; their sentences are composed in the browser). v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1035,17 +1028,20 @@
   let lastReadingText = '';
   let lastProvText = '';
 
-  /* ---------- entropy: local vs QRNG ----------
+  /* ---------- entropy: QRNG vs browser ----------
      Every random choice in a reading goes through an entropy object with
-     uniform(n) and uniformFloat(). Local uses Math.random. QRNG consumes
-     bytes from one live quantum draw, by rejection sampling on uint16
-     blocks: limit = floor(65536/n)*n, reject values >= limit, then mod n.
+     uniform(n) and uniformFloat(). QRNG consumes bytes from one live
+     quantum draw, by rejection sampling on uint16 blocks:
+     limit = floor(65536/n)*n, reject values >= limit, then mod n.
      Modulo on raw bytes would bias the low indices; this does not.
      A live field read pools up to 384 bytes (6 sources × 64); a whole reading (spread included) uses
      well under 40, so one field read per reading is enough. If the bytes run
-     out, the draw fails loudly — it never falls back to Math.random. */
-  function makeLocalEntropy() {
-    return { kind: 'local', uniform: function (n) { return n <= 1 ? 0 : Math.floor(Math.random() * n); },
+     out, the draw fails loudly — it never falls back to browser randomness.
+     Daily glyphs, daily spreads and lexicon consults compose their sentences
+     with browser randomness instead — their glyphs are fixed by date or
+     chosen by you, so no quantum draw is spent. */
+  function makeBrowserEntropy() {
+    return { kind: 'browser', uniform: function (n) { return n <= 1 ? 0 : Math.floor(Math.random() * n); },
       uniformFloat: function () { return Math.random(); }, bytesUsed: function () { return 0; } };
   }
   function makeQrngEntropy(bytes) {
@@ -1331,7 +1327,6 @@
       return raw;
     });
   }
-  var qrngMode = 'live';
   var qrngBaseline = null;
   var qrngBusy = false;
   function qrngSetBusy(b) {
@@ -1423,26 +1418,11 @@
   }
   function qrngShowError(msg) {
     var el = document.getElementById('prov');
-    el.innerHTML = '<b>No live draw.</b> ' + esc(msg) + '<br><small>No reading was shown, and nothing was substituted. Retry, or switch to Local.</small>';
+    el.innerHTML = '<b>No live draw.</b> ' + esc(msg) + '<br><small>No reading was shown, and nothing was substituted. Retry.</small>';
     el.hidden = false;
     lastProvText = 'No live draw: ' + msg;
   }
-  function qrngShowLocalProv() {
-    var el = document.getElementById('prov');
-    el.innerHTML = '<b>Local draw — Math.random.</b><br><small>This reading was composed locally in the browser. It carries no quantum provenance and no coherence figure.</small>';
-    el.hidden = false;
-    lastProvText = 'Local draw: Math.random, no QRNG provenance.';
-  }
 
-  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-  function pickThree() {
-    const copy = GLYPHS.slice();
-    const out = [];
-    while (out.length < 3 && copy.length) {
-      out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
-    }
-    return out;
-  }
   function esc(s) {
     return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
@@ -1463,7 +1443,7 @@
   let lastDraw = { glyph: '', facet: '', frame: -1, sentence: -1 };
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   function fieldReading(g, role, ent) {
-    ent = ent || makeLocalEntropy();
+    ent = ent || makeBrowserEntropy();
     const facets = g[3].split('; ');
     let facet = facets[ent.uniform(facets.length)];
     if (facets.length > 1 && g[0] === lastDraw.glyph && facet === lastDraw.facet) {
@@ -1529,20 +1509,7 @@
     saveHistory(items);
     renderHistory();
   }
-  document.getElementById('modeLiveBtn').addEventListener('click', function () {
-    qrngMode = 'live';
-    document.getElementById('modeLiveBtn').classList.add('on'); document.getElementById('modeLiveBtn').setAttribute('aria-pressed', 'true');
-    document.getElementById('modeLocalBtn').classList.remove('on'); document.getElementById('modeLocalBtn').setAttribute('aria-pressed', 'false');
-    document.getElementById('modeNote').textContent = 'Live QRNG is on. One field read per reading — ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once and pooled, plus the DRAND control. If no quantum source answers, the orb shows no reading. It never substitutes a local draw.';
-  });
-  document.getElementById('modeLocalBtn').addEventListener('click', function () {
-    qrngMode = 'local';
-    document.getElementById('modeLocalBtn').classList.add('on'); document.getElementById('modeLocalBtn').setAttribute('aria-pressed', 'true');
-    document.getElementById('modeLiveBtn').classList.remove('on'); document.getElementById('modeLiveBtn').setAttribute('aria-pressed', 'false');
-    document.getElementById('modeNote').textContent = 'Local is on. Readings use Math.random in this browser and carry no quantum provenance.';
-  });
   document.getElementById('baselineBtn').addEventListener('click', function () {
-    if (qrngMode !== 'live') { alert('Baseline needs Live QRNG mode.'); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
     document.getElementById('baselineBtn').textContent = 'Capturing baseline…';
@@ -1647,22 +1614,7 @@
     drawSpread(seededPickThree(seed), 'Today\u2019s spread — ' + d.toLocaleDateString());
   });
 
-  function scryLocal() {
-    const g = pick(GLYPHS);
-    const q = questionText();
-    const r = fieldReading(g, null, makeLocalEntropy());
-    spreadEl.hidden = true;
-    spreadEl.innerHTML = '';
-    readingEl.innerHTML = '<span class="big">' + g[0] + '</span><strong>' + g[0] + ' (' + g[1] + ') — ' + g[2] + '</strong><br>' + r.html +
-      (q ? '<small>Asked: ' + esc(q) + '</small>' : '');
-    lastReadingText = r.text + (q ? ' Asked: ' + q : '');
-    copyBtn.disabled = false;
-    qrngShowLocalProv();
-    lastReadingText += ' [' + lastProvText + ']';
-    addHistory(g[0] + ' (' + g[1] + ')', r.summary, q, lastProvText);
-  }
   function scry() {
-    if (qrngMode !== 'live') { scryLocal(); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
     document.getElementById('scryBtn').textContent = 'Scrying…';
@@ -1686,9 +1638,8 @@
     }).then(function () { document.getElementById('scryBtn').textContent = 'Scry'; qrngSetBusy(false); });
   }
 
-  function drawSpreadLocal(three, note, ent) {
-    three = three || pickThree();
-    ent = ent || makeLocalEntropy();
+  function drawSpreadSeeded(three, note, ent) {
+    ent = ent || makeBrowserEntropy();
     const roles = ['Assertion', 'Transformation', 'Anchoring'];
     const q = questionText();
     const readings = three.map(function (g, i) { return fieldReading(g, roles[i], ent); });
@@ -1702,21 +1653,15 @@
     spreadEl.hidden = false;
     lastReadingText = three.map(function (g, i) { return roles[i] + ': ' + readings[i].text; }).join(' | ') + (q ? ' Asked: ' + q : '');
     copyBtn.disabled = false;
-    if (note) {
-      lastProvText = note + ' — deterministic for the date, not a live draw.';
-      var pv = document.getElementById('prov');
-      pv.innerHTML = '<b>' + esc(note) + '.</b><br><small>Deterministic for the date — the glyphs are fixed for today, the sentence composition is local. Not a live QRNG draw.</small>';
-      pv.hidden = false;
-      lastReadingText += ' [' + lastProvText + ']';
-    } else {
-      qrngShowLocalProv();
-      lastReadingText += ' [' + lastProvText + ']';
-    }
+    lastProvText = note + ' — deterministic for the date, not a live draw.';
+    var pv = document.getElementById('prov');
+    pv.innerHTML = '<b>' + esc(note) + '.</b><br><small>Deterministic for the date — the glyphs are fixed for today, the sentences are composed in the browser. Not a live QRNG draw.</small>';
+    pv.hidden = false;
+    lastReadingText += ' [' + lastProvText + ']';
     addHistory(three.map(function (g) { return g[0]; }).join(' '), 'Three-glyph spread: ' + three.map(function (g, i) { return g[2] + ' (' + readings[i].facet + ')'; }).join(' → '), q, lastProvText);
   }
   function drawSpread(three, note) {
-    if (three) { drawSpreadLocal(three, note, makeLocalEntropy()); return; }
-    if (qrngMode !== 'live') { drawSpreadLocal(null, note, makeLocalEntropy()); return; }
+    if (three) { drawSpreadSeeded(three, note, makeBrowserEntropy()); return; }
     if (qrngBusy) return;
     qrngSetBusy(true);
     document.getElementById('spreadBtn').textContent = 'Drawing…';
