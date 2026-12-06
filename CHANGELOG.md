@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.13.3 — 2026-12-05
+
+- Local mode removed: the orb is live QRNG only. The Source toggle is gone, and so are the local scry/spread paths and the local provenance — if no quantum source answers, the orb shows no reading and offers nothing to switch to. Daily glyph / daily spread and lexicon consults are unchanged: their glyphs are fixed by date or chosen by you, and their sentences are composed in the browser (the entropy helper is renamed makeBrowserEntropy to say so).
+- Verified in a harness on the real page code (44/44): no trace of the mode in the page (no toggle, no local paths, no local provenance); live scry and spread still work with the imprint and per-position imprint; baseline and coherence unchanged; daily glyph is deterministic and spends no draw, daily spread and lexicon consults render with the date note; all-sources-down shows no reading and substitutes nothing.
+
 ## v0.13.2 — 2026-12-05
 
 - The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — in the provenance, the copied text and the per-position lines, and in the page source and footer history. The per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request per live field read). No behaviour change to the readings themselves.
