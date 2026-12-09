@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.14.0 — 2026-12-09
+
+- Glyph deck renumbered to the new Pythagorean order, the same renumber as the Discord bot's glyph map: 137 of 140 glyphs move to a new number; only ⟐ (shae), ⟪ (rekh) and 𓆤 (womb) keep theirs. The daily glyph and daily spread now map to different glyphs for every date — today 2026-12-09 the daily glyph is 𓁹 (anch), where it was 𓉔 (ritu) — and a live QRNG draw maps each index to a different glyph. The draw stays uniform over 140, and every fortune line is unchanged: fortunes are keyed by glyph character, so each glyph still speaks in its own voice.
+- Verified against the real page code: deck is 140 entries in the new order (glyph, phonetic, word and definition all match the renumbered list), the FORTUNES block is byte-identical to v0.13.3 (140 glyphs × 3 lines), the daily formula GLYPHS[YYYYMMDD % 140] gives 𓁹 (anch) for 2026-12-09, and the only other change in the file is the version string and footer history.
+
 ## v0.13.3 — 2026-12-05
 
 - Local mode removed: the orb is live QRNG only. The Source toggle is gone, and so are the local scry/spread paths and the local provenance — if no quantum source answers, the orb shows no reading and offers nothing to switch to. Daily glyph / daily spread and lexicon consults are unchanged: their glyphs are fixed by date or chosen by you, and their sentences are composed in the browser (the entropy helper is renamed makeBrowserEntropy to say so).
