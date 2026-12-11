@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.15.0 — 2026-12-10
+
+- Glyph deck renumbered to the joint archetype-by-Unicode order (v5, 2026-12-10), the same renumber as the Discord bot's glyph map v1.11.0: 134 glyphs, the six composite entries removed and the rest reordered by closest numerological mapping. The daily glyph and daily spread now map to different glyphs for every date — today 2026-12-10 the daily glyph is Ƨ (rmem), where it was ⟊̇ (shoc) — and a live QRNG draw maps each index to a different glyph. The draw stays uniform over 134, and every fortune line is unchanged: fortunes are keyed by glyph character, so each glyph still speaks in its own voice.
+- Verified against the real page code: deck is 134 entries in the new order (glyph, phonetic, word and definition all match the v5 list), the FORTUNES block is byte-identical to v0.14.0 (140 glyphs × 3 lines), the daily formula GLYPHS[YYYYMMDD % 134] gives Ƨ (rmem) for 2026-12-10, and the only other changes in the file are the version string, the deck comment, the lexicon comment and the footer history.
+
 ## v0.14.0 — 2026-12-09
 
 - Glyph deck renumbered to the new Pythagorean order, the same renumber as the Discord bot's glyph map: 137 of 140 glyphs move to a new number; only ⟐ (shae), ⟪ (rekh) and 𓆤 (womb) keep theirs. The daily glyph and daily spread now map to different glyphs for every date — today 2026-12-09 the daily glyph is 𓁹 (anch), where it was 𓉔 (ritu) — and a live QRNG draw maps each index to a different glyph. The draw stays uniform over 140, and every fortune line is unchanged: fortunes are keyed by glyph character, so each glyph still speaks in its own voice.
