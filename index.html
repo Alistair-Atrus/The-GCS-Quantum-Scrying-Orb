@@ -106,7 +106,7 @@
   </div>
 
     <ol class="steps">
-    <li><b>Ask your question.</b> The pre-generated pair shows the baseline field — no capture step needed.
+    <li><b>Ask your question.</b>
       <label class="q" for="question">Optional — kept only in this browser.</label>
       <input type="text" id="question" placeholder="What should I pay attention to?" autocomplete="off"></li>
     <li><b>Draw.</b>
@@ -115,7 +115,6 @@
     <button id="copyBtn" type="button" disabled>Copy reading</button>
   </li>
   </ol>
-  <div id="coherence" class="coh" hidden></div>
   <div id="reading" aria-live="polite"><small>Click the orb, or press “Scry”.</small></div>
   <div class="spread" id="spread" hidden></div>
   <p><button id="dailyBtn" type="button">Today&rsquo;s glyph</button>
@@ -136,6 +135,7 @@
   <section class="details" aria-label="Details">
     <h2>Details</h2>
     <div id="prov" class="prov" hidden></div>
+    <div id="usage" class="coh" hidden></div>
     <div class="mode" id="modePanel">
     <div class="mode-row">
       <span class="mode-label">Source of the draw:</span>
@@ -145,19 +145,19 @@
     <p class="mode-note" id="modeNote">One field read per reading, in three tiers. The pair (Outshift and QCi, pre-generated samples) shows the baseline field — bits collapsed before the question existed, the one sample guaranteed un-imprinted by the asking; it never pools and never selects. The live tier (ANU, LfDR, QbitSeed) is your own collapse: bits collapsed in response to the asking, and they choose the glyph and its emphasized facet by rejection sampling. The shared tier (NQSN, NIST, Qrypt) is other collapses at the same moment — identical for all readers in the window — and it chooses the frame and sentence. Z_live and Z_shared are Stouffer figures over each tier's fresh sources, α_live and α_shared their distances from the baseline field, and the imprint factor reads your own collapse against that baseline. If no live source answers, shared bytes choose the glyph and the readout labels the fallback; if no shared source answers, live bytes compose the reading too. If no quantum source answers, the orb shows no reading. It never substitutes a local draw.</p>
     <div class="mode-row">
       
-      <button id="coherenceBtn" type="button">Check coherence</button>
       <button id="quotaBtn" type="button">Check usage</button>
     </div>
-    <p class="mode-note">Coherence: the same tiered field read on its own, without choosing glyphs. Usage: the counted sources' usage — ANU, QbitSeed, Qrypt and QCi monthly, Outshift daily — read from the Workers without spending a draw. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi.</p>
+    <p class="mode-note">Usage: the counted sources' usage — ANU, QbitSeed, Qrypt and QCi monthly, Outshift daily — read from the Workers without spending a draw. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi. Support the tool on <a href="https://ko-fi.com/alistairatrus11" target="_blank" rel="noopener">Ko-fi</a>.</p>
   </div>
     <p class="hint">Single scry: one glyph, one line. Three glyphs: assertion → transformation → anchoring. Click any lexicon glyph to consult it. Each reading is composed fresh — a short sentence, a facet, a frame. The same glyph never reads the same way twice. Enter in the question box also scries. A scry takes a moment: it is fetching real quantum bytes. Daily glyph / daily spread stay deterministic for the date, and lexicon consults are just lookups — neither is a live draw.</p>
   </section>
 
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.16.2 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.16.3 · Single file, no tracking, no server.<br>
+    Support the tool: <a href="https://ko-fi.com/alistairatrus11" target="_blank" rel="noopener">ko-fi.com/alistairatrus11</a> — donations keep the quantum draws flowing.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.16.2: Check usage now reads all five counted Workers — ANU, QbitSeed and Qrypt monthly, Outshift daily, QCi monthly — with grouped numbers; an over-limit count displays as-is with 0 left instead of vanishing. v0.16.1: The tiered field replaces the old combined figure. The pre-generated pair (Outshift, QCi) shows the baseline field; the live tier (ANU, LfDR, QbitSeed) is your own collapse and chooses the glyph and facet; the shared tier (NQSN, NIST, Qrypt) is other collapses at the same moment and chooses frame and sentence. Z_live, Z_shared, α_live and α_shared read each tier against the baseline, and the imprint factor is your own collapse against that baseline. The main-six Stouffer, the captured-baseline ritual and the old imprints are dropped. Fallbacks are labelled in the readout; the pair never selects. v0.16.0: Outshift and QCi join as a labelled pre-generated contrast pair — fetched with every field read and shown beside the main Stouffer Z with their own combined contrast figure, never pooled and never merged into the main six, so the main series stays comparable. A capped or down contrast source shows as no sample and the reading still works on the rest. v0.15.0: The glyph deck is renumbered to the joint archetype-by-Unicode order — 134 glyphs, the six composite entries removed; the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 134 and every fortune line is unchanged. v0.14.0: The glyph deck is renumbered to the new Pythagorean order — the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 140 and every fortune line is unchanged. v0.13.3: Local mode removed — the orb is live QRNG only, no toggle and no local draws. Daily glyph / daily spread and lexicon consults are unchanged (their glyphs are fixed by date or chosen by you; their sentences are composed in the browser). v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.16.3: Ko-fi support link added (footer and Details). Check coherence button removed — the tier figures in every reading carry it; the usage card now sits in Details underneath the reading with the rest of the provenance. v0.16.2: Check usage now reads all five counted Workers — ANU, QbitSeed and Qrypt monthly, Outshift daily, QCi monthly — with grouped numbers; an over-limit count displays as-is with 0 left instead of vanishing. v0.16.1: The tiered field replaces the old combined figure. The pre-generated pair (Outshift, QCi) shows the baseline field; the live tier (ANU, LfDR, QbitSeed) is your own collapse and chooses the glyph and facet; the shared tier (NQSN, NIST, Qrypt) is other collapses at the same moment and chooses frame and sentence. Z_live, Z_shared, α_live and α_shared read each tier against the baseline, and the imprint factor is your own collapse against that baseline. The main-six Stouffer, the captured-baseline ritual and the old imprints are dropped. Fallbacks are labelled in the readout; the pair never selects. v0.16.0: Outshift and QCi join as a labelled pre-generated contrast pair — fetched with every field read and shown beside the main Stouffer Z with their own combined contrast figure, never pooled and never merged into the main six, so the main series stays comparable. A capped or down contrast source shows as no sample and the reading still works on the rest. v0.15.0: The glyph deck is renumbered to the joint archetype-by-Unicode order — 134 glyphs, the six composite entries removed; the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 134 and every fortune line is unchanged. v0.14.0: The glyph deck is renumbered to the new Pythagorean order — the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 140 and every fortune line is unchanged. v0.13.3: Local mode removed — the orb is live QRNG only, no toggle and no local draws. Daily glyph / daily spread and lexicon consults are unchanged (their glyphs are fixed by date or chosen by you; their sentences are composed in the browser). v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1425,32 +1425,6 @@
     var s = 'baseline field (' + parts.join(' · ') + ')' + (c.z !== null ? ' contrast Z ' + qrngFmtZ(c.z) : ' contrast Z unavailable');
     return s;
   }
-  function qrngCoherenceHtml(field) {
-    var html = '<b>Coherence check — ' + field.fetchedAt.toLocaleString() + '</b><br>';
-    field.fresh.forEach(function (d) {
-      html += esc(QRNG_NAMES[d.id]) + ': z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + d.stats.ones + '/' + d.stats.n + ' · ' + esc(d.via) + '<br>';
-    });
-    field.failures.forEach(function (r) {
-      html += esc(QRNG_NAMES[r.id]) + ': <b>no sample</b> — ' + esc(r.error) + '<br>';
-    });
-    if (field.drand.ok) html += 'DRAND control (non-quantum, excluded): z <b>' + qrngFmtZ(field.drand.res.stats.z) + '</b> · ' + esc(field.drand.res.ref) + '<br>';
-    else html += 'DRAND control: <b>no round</b> — ' + esc(field.drand.error) + '<br>';
-    var liveTier = qrngTierZ(field, QRNG_LIVE_TIER);
-    if (!field.fresh.length) {
-      html += '<b>No fresh quantum source in this window, so no coherence figure can be computed.</b><br><small>The orb does not combine stale or duplicate samples to manufacture a number.</small>';
-    } else if (liveTier.n >= 2 && Math.abs(liveTier.z) >= 1.96) {
-      html += '<small>\u0393 (koll) — the live-tier laboratories collapsed in the same direction inside the same window. That same-direction agreement is the coherence event, not one source drifting alone.</small>';
-      if (field.drand.ok && Math.abs(field.drand.res.stats.z) < 1.96) html += '<br><small>Control contrast: the live tier deviates while DRAND does not — that strengthens a coherence claim.</small>';
-      else if (field.drand.ok && Math.abs(field.drand.res.stats.z) >= 1.96 && ((liveTier.z > 0) === (field.drand.res.stats.z > 0))) html += '<br><small>Control contrast — caution: live tier and DRAND move together, which points at a shared artefact rather than a quantum-only signal.</small>';
-    } else if (liveTier.n >= 2) {
-      html += '<small>The live-tier sources do not reinforce each other in this window — their deviations cancel rather than compound. Recorded as a data point, not a failure.</small>';
-    } else if (liveTier.n === 1) {
-      html += '<small>Only one live-tier source, so cross-source coherence cannot be read yet; Z_live rests on it alone and the count says so.</small>';
-    }
-    html += qrngTiersHtml(field);
-    html += qrngContrastHtml(field);
-    return html;
-  }
   function qrngCompleteDraw(raw) {
     var stats = qrngBitStats(raw.bytes);
     return qrngSha256Hex(raw.bytes).then(function (hash) {
@@ -1461,7 +1435,7 @@
   var qrngBusy = false;
   function qrngSetBusy(b) {
     qrngBusy = b;
-    ['scryBtn', 'spreadBtn', 'coherenceBtn', 'quotaBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = b; });
+    ['scryBtn', 'spreadBtn', 'quotaBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = b; });
   }
   function qrngQuotaLine(quota, showMissing) {
     var fmt = function (n) { return n.toLocaleString('en-US'); };
@@ -1636,21 +1610,11 @@
     saveHistory(items);
     renderHistory();
   }
-  document.getElementById('coherenceBtn').addEventListener('click', function () {
-    if (qrngBusy) return;
-    qrngSetBusy(true);
-    document.getElementById('coherenceBtn').textContent = 'Checking coherence…';
-    var coh = document.getElementById('coherence');
-    coh.innerHTML = '<small>Checking coherence — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt in parallel, plus the pre-generated contrast pair (Outshift, QCi) and the DRAND control…</small>'; coh.hidden = false;
-    qrngFetchField().then(function (field) {
-      coh.innerHTML = qrngCoherenceHtml(field);
-    }).then(function () { var b = document.getElementById('coherenceBtn'); b.textContent = 'Checked ✓'; setTimeout(function () { b.textContent = 'Check coherence'; }, 1500); qrngSetBusy(false); });
-  });
   document.getElementById('quotaBtn').addEventListener('click', function () {
     if (qrngBusy) return;
     qrngSetBusy(true);
     document.getElementById('quotaBtn').textContent = 'Checking usage…';
-    var coh = document.getElementById('coherence');
+    var coh = document.getElementById('usage');
     coh.innerHTML = '<small>Checking usage — reading the counts from the ANU, QbitSeed, Qrypt, Outshift and QCi Workers (no draw spent)…</small>'; coh.hidden = false;
     Promise.all(QRNG_QUOTA_ORDER.map(function (id) { return qrngFetchQuota(id); })).then(function (res) {
       var quota = {};
