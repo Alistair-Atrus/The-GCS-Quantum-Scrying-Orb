@@ -22,7 +22,7 @@ The contrast pair is never pooled and never merged into the main Stouffer Z, whi
 
 The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 384.
 
-Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the pre-generated contrast pair with its own contrast Z, the DRAND contrast, and the quota line (ANU / QbitSeed / Qrypt used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi (not usage-counted yet).
+Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256, the Stouffer Z over the fresh quantum sources, the pre-generated contrast pair with its own contrast Z, the DRAND contrast, and the quota line (ANU / QbitSeed / Qrypt used and left this month, counted by the Workers). **Capture baseline** takes a field read before the question, so a reading shows its focus-minus-baseline shift in Stouffer Z. The provenance also shows the imprint factor — Ω the field's coherence (|Stouffer Z|), α the focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). **Check coherence** is the same field read on its own, without choosing glyphs. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi (both usage-counted; Check usage reads all five counted Workers).
 
 If no quantum source answers, the orb shows no reading and nothing is substituted. There is no silent fallback. Daily glyph / daily spread stay deterministic for the date, and lexicon consults are just lookups — neither is a live draw.
 
@@ -35,6 +35,7 @@ If no quantum source answers, the orb shows no reading and nothing is substitute
 
 ## Version
 
+- v0.16.2: Check usage reads all five counted Workers (Outshift daily, QCi monthly added), grouped numbers, over-limit counts display as-is with 0 left.
 - v0.16.1: The tiered field replaces the old combined figure — pair as baseline field, live tier (own collapse) chooses glyph and facet, shared tier (other collapses) chooses frame and sentence, Z_live/Z_shared/α_live/α_shared with per-tier n, imprint as own collapse vs baseline; main-six Stouffer and captured-baseline ritual dropped.
 - v0.16.0: Outshift and QCi join as a labelled pre-generated contrast pair — fetched with every field read, shown beside the main Stouffer Z with their own contrast Z, never pooled and never merged into the main six.
 - v0.13.3: Local mode removed — the orb is live QRNG only; daily glyph/spread and lexicon consults unchanged.
