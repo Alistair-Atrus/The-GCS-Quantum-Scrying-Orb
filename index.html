@@ -142,25 +142,25 @@
     <div class="mode-row">
       <span class="mode-label">Source of the draw:</span>
       
-      <span class="mode-label">All six quantum sources, pooled — ANU · LfDR · NQSN · QbitSeed · NIST · Qrypt</span>
+      <span class="mode-label">All six quantum sources, pooled — ANU · LfDR · NQSN · QbitSeed · NIST · Qrypt · plus a pre-generated contrast pair (Outshift · QCi), never pooled</span>
     </div>
-    <p class="mode-note" id="modeNote">One field read per reading — ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once and pooled, plus the DRAND control. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw.</p>
+    <p class="mode-note" id="modeNote">One field read per reading — ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once and pooled, plus the DRAND control and a pre-generated contrast pair (Outshift and QCi) fetched alongside. The contrast pair is labelled pre-generated, shown beside the main figure with its own combined contrast Z, and is never pooled and never merged into the main Stouffer Z, so the main series stays comparable. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw.</p>
     <div class="mode-row">
       
       <button id="clearBaselineBtn" type="button">Clear baseline</button>
       <button id="coherenceBtn" type="button">Check coherence</button>
       <button id="quotaBtn" type="button">Check usage</button>
     </div>
-    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU, QbitSeed and Qrypt counts, read from the Workers without spending a draw. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request.</p>
+    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU, QbitSeed and Qrypt counts, read from the Workers without spending a draw (Outshift and QCi are not counted yet). Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi.</p>
   </div>
     <p class="hint">Single scry: one glyph, one line. Three glyphs: assertion → transformation → anchoring. Click any lexicon glyph to consult it. Each reading is composed fresh — a short sentence, a facet, a frame. The same glyph never reads the same way twice. Enter in the question box also scries. A scry takes a moment: it is fetching real quantum bytes. Daily glyph / daily spread stay deterministic for the date, and lexicon consults are just lookups — neither is a live draw.</p>
   </section>
 
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.15.0 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.16.0 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.15.0: The glyph deck is renumbered to the joint archetype-by-Unicode order — 134 glyphs, the six composite entries removed; the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 134 and every fortune line is unchanged. v0.14.0: The glyph deck is renumbered to the new Pythagorean order — the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 140 and every fortune line is unchanged. v0.13.3: Local mode removed — the orb is live QRNG only, no toggle and no local draws. Daily glyph / daily spread and lexicon consults are unchanged (their glyphs are fixed by date or chosen by you; their sentences are composed in the browser). v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.16.0: Outshift and QCi join as a labelled pre-generated contrast pair — fetched with every field read and shown beside the main Stouffer Z with their own combined contrast figure, never pooled and never merged into the main six, so the main series stays comparable. A capped or down contrast source shows as no sample and the reading still works on the rest. v0.15.0: The glyph deck is renumbered to the joint archetype-by-Unicode order — 134 glyphs, the six composite entries removed; the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 134 and every fortune line is unchanged. v0.14.0: The glyph deck is renumbered to the new Pythagorean order — the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 140 and every fortune line is unchanged. v0.13.3: Local mode removed — the orb is live QRNG only, no toggle and no local draws. Daily glyph / daily spread and lexicon consults are unchanged (their glyphs are fixed by date or chosen by you; their sentences are composed in the browser). v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1067,6 +1067,15 @@
      Qrypt draws accepted only when source is qrypt_atlas; whether the EaaS
      endpoint is a per-request live draw or a pool is not yet established,
      so Qrypt is labelled Atlas and is not called a live draw.
+     Outshift and QCi are the pre-generated contrast pair (v0.16.0):
+     Worker-only, accepted only when source reads outshift_pregen / qci
+     respectively AND pre_generated is true, with 128 valid hex. Their
+     samples are pre-generated and are never called live draws; they are
+     fetched with every field read for contrast only — never pooled,
+     never in the main Stouffer Z. Outshift caps at 100,000 bits/day
+     (~195 samples/day across all visitors) and QCi limits are unknown,
+     so a capped or down contrast source is excluded as no sample and
+     the reading still works on the rest.
      No key is pasted into this page: ANU has no direct fallback here, so
      if its Worker fails ANU is down for this page. A failed fetch throws;
      the caller shows the error and no reading. */
@@ -1075,16 +1084,20 @@
     lfdr: 'https://lfdr-qrng-proxy.alistairatrus.workers.dev/lfdr',
     nqsn: 'https://nqsn-qrng-proxy.alistairatrus.workers.dev/nqsn',
     qbitseed: 'https://qbitseed-qrng-proxy.alistairatrus.workers.dev/qbitseed',
-    qrypt: 'https://qrypt-qrng-proxy.alistairatrus.workers.dev/qrypt'
+    qrypt: 'https://qrypt-qrng-proxy.alistairatrus.workers.dev/qrypt',
+    outshift: 'https://outshift-qrng-proxy.alistairatrus.workers.dev/outshift',
+    qci: 'https://qci-qrng-proxy.alistairatrus.workers.dev/qci'
   };
-  var QRNG_NAMES = { anu: 'ANU Quantum Numbers', lfdr: 'LfDR — Quantis QRNG', nqsn: 'NQSN Beacon — Singapore', qbitseed: 'QbitSeed — IBM Quantum', nist: 'NIST Randomness Beacon — chain 2', qrypt: 'Qrypt — Atlas (EaaS)' };
+  var QRNG_NAMES = { anu: 'ANU Quantum Numbers', lfdr: 'LfDR — Quantis QRNG', nqsn: 'NQSN Beacon — Singapore', qbitseed: 'QbitSeed — IBM Quantum', nist: 'NIST Randomness Beacon — chain 2', qrypt: 'Qrypt — Atlas (EaaS)', outshift: 'Outshift — pre-generated', qci: 'QCi — pre-generated' };
   var QRNG_BASIS = {
     anu: 'Quantum vacuum fluctuations, Canberra — on-demand, via Worker (key held as a Cloudflare secret).',
     lfdr: 'ID Quantique Quantis hardware via LfDR.de — on-demand, no key, via Worker.',
     nqsn: 'NQSN Beacon, Singapore — NIST Beacon 2.0 pulse, one shared 512-bit pulse per minute. Beacon, not on-demand per user.',
     qbitseed: 'IBM Quantum Heron QPU reservoir — pool-served, Ed25519 certificate per draw, via Worker only. Only ibm_quantum draws count.',
     nist: 'NIST Randomness Beacon, chain 2 — NIST Beacon 2.0 pulse, one shared 512-bit pulse per minute. Beacon, not on-demand per user. Direct first (CORS *), no Worker; re-added after a ~6-day stall, so pulses older than 2 minutes are stale and excluded.',
-    qrypt: 'Qrypt Entropy-as-a-Service, Atlas QRNG (Oak Ridge lineage, four quantum sources XOR-combined, NIST SP 800-90B ESV validated) — 1 KiB per request, first 64 bytes scored, via Worker only. Only qrypt_atlas draws count. Whether the EaaS endpoint is a per-request live draw or a pool is not yet established, so Qrypt is labelled Atlas and is not called a live draw.'
+    qrypt: 'Qrypt Entropy-as-a-Service, Atlas QRNG (Oak Ridge lineage, four quantum sources XOR-combined, NIST SP 800-90B ESV validated) — 1 KiB per request, first 64 bytes scored, via Worker only. Only qrypt_atlas draws count. Whether the EaaS endpoint is a per-request live draw or a pool is not yet established, so Qrypt is labelled Atlas and is not called a live draw.',
+    outshift: 'Cisco Outshift quantum randomness — pre-generated sample via Worker only, labelled pre-generated and never called a live draw. Contrast pair only: never pooled, never in the main Stouffer Z. Daily cap 100,000 bits (~195 samples/day across all visitors); when capped it shows as no sample.',
+    qci: 'Quantum Computing Inc. (QCi) quantum randomness — pre-generated sample via Worker only, labelled pre-generated and never called a live draw. Contrast pair only: never pooled, never in the main Stouffer Z. When down or capped it shows as no sample.'
   };
   function qrngFetchT(url, opts, ms) {
     var ctl = new AbortController();
@@ -1213,6 +1226,18 @@
         return { id: 'nist', bytes: qrngHexToBytes(hex), sampleTime: sampleTime, ref: (pulse.pulseIndex != null ? 'pulse ' + pulse.pulseIndex : 'latest pulse') + ' · chain 2', via: got.via };
       });
     }
+    if (id === 'outshift' || id === 'qci') {
+      var want = id === 'outshift' ? 'outshift_pregen' : 'qci';
+      var label = id === 'outshift' ? 'Outshift' : 'QCi';
+      return qrngFetchJsonRoutes([{ name: 'via Worker', url: QRNG_WORKERS[id], ms: 30000 }]).then(function (got) {
+        var j = got.json;
+        if (!j || typeof j.data_hex !== 'string') throw new Error(label + ' returned no data_hex value via ' + got.via);
+        if (j.source !== want || j.pre_generated !== true) throw new Error(label + ' sample was not labelled pre-generated (source: ' + (j.source || 'unknown') + ') — excluded from the contrast pair');
+        var hex = j.data_hex.trim();
+        if (!/^[0-9a-fA-F]{128}$/.test(hex)) throw new Error(label + ' data_hex was not 64 bytes of hex via ' + got.via);
+        return { id: id, bytes: qrngHexToBytes(hex), sampleTime: new Date(), ref: 'pre-generated sample', via: got.via };
+      });
+    }
     return Promise.reject(new Error('Unknown QRNG source: ' + id));
   }
   function qrngFetchDrand() {
@@ -1241,7 +1266,12 @@
      never enters Stouffer. A stale NQSN or NIST pulse, a non-quantum QbitSeed draw
      or a non-Atlas Qrypt draw
      is excluded by qrngFetchSource before it can reach the pool. If no
-     quantum source is fresh, fresh is empty and the caller shows no reading. */
+     quantum source is fresh, fresh is empty and the caller shows no reading.
+     The pre-generated contrast pair (Outshift, QCi) is fetched in the same
+     window and combined on its own — sum(z)/sqrt(n) over the fresh pair
+     members, unavailable when neither is fresh — and is never pooled and
+     never merged into the main Stouffer Z, so the main series stays
+     comparable with every reading taken before the pair existed. */
   /* ---------- Monthly usage check (no draw spent) ----------
      GET /quota on the ANU, QbitSeed and Qrypt Workers returns the month's counted
      usage without touching the upstream providers — the same route the
@@ -1269,15 +1299,20 @@
     }).catch(function (e) { return { id: id, error: e && e.message ? e.message : String(e) }; });
   }
   var QRNG_FIELD_ORDER = ['anu', 'lfdr', 'nqsn', 'qbitseed', 'nist', 'qrypt'];
+  var QRNG_CONTRAST_ORDER = ['outshift', 'qci'];
   function qrngFetchField() {
     var jobs = QRNG_FIELD_ORDER.map(function (id) {
       return qrngFetchSource(id).then(qrngCompleteDraw).then(function (d) { return { ok: true, res: d }; },
         function (e) { return { ok: false, id: id, error: e && e.message ? e.message : String(e) }; });
     });
+    var contrastJobs = QRNG_CONTRAST_ORDER.map(function (id) {
+      return qrngFetchSource(id).then(qrngCompleteDraw).then(function (d) { return { ok: true, res: d }; },
+        function (e) { return { ok: false, id: id, error: e && e.message ? e.message : String(e) }; });
+    });
     var drandJob = qrngFetchDrand().then(qrngCompleteDraw).then(function (d) { return { ok: true, res: d }; },
       function (e) { return { ok: false, error: e && e.message ? e.message : String(e) }; });
-    return Promise.all(jobs.concat([drandJob])).then(function (all) {
-      var results = all.slice(0, 6), drand = all[6];
+    return Promise.all(jobs.concat(contrastJobs).concat([drandJob])).then(function (all) {
+      var results = all.slice(0, 6), contrastResults = all.slice(6, 8), drand = all[8];
       var fresh = results.filter(function (r) { return r.ok; }).map(function (r) { return r.res; });
       var zs = fresh.map(function (r) { return r.stats.z; });
       var Z = zs.length ? zs.reduce(function (a, b) { return a + b; }, 0) / Math.sqrt(zs.length) : null;
@@ -1286,8 +1321,34 @@
       fresh.forEach(function (d) { pooled.set(d.bytes, off); off += d.bytes.length; });
       var quota = {};
       fresh.forEach(function (d) { if (d.quota) quota[d.id] = d.quota; });
-      return { fresh: fresh, failures: results.filter(function (r) { return !r.ok; }), drand: drand, stoufferZ: Z, pooled: pooled, quota: quota, fetchedAt: new Date() };
+      var contrastFresh = contrastResults.filter(function (r) { return r.ok; }).map(function (r) { return r.res; });
+      var czs = contrastFresh.map(function (r) { return r.stats.z; });
+      var contrastZ = czs.length ? czs.reduce(function (a, b) { return a + b; }, 0) / Math.sqrt(czs.length) : null;
+      return { fresh: fresh, failures: results.filter(function (r) { return !r.ok; }), drand: drand, stoufferZ: Z, pooled: pooled, quota: quota, fetchedAt: new Date(),
+        contrast: { fresh: contrastFresh, failures: contrastResults.filter(function (r) { return !r.ok; }), z: contrastZ } };
     });
+  }
+  function qrngContrastHtml(field) {
+    var c = field.contrast;
+    var html = '<b>Pre-generated contrast pair</b> <small>(Outshift + QCi — pre-generated quantum samples, fetched for contrast only: never pooled, never in the main Stouffer Z)</small><br>';
+    c.fresh.forEach(function (d) {
+      html += esc(QRNG_NAMES[d.id]) + ': z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + d.stats.ones + '/' + d.stats.n + ' ones · ' + esc(d.via) + ' · <span class="mono">SHA-256 ' + esc(d.hash.slice(0, 12)) + '…</span><br>';
+    });
+    c.failures.forEach(function (r) {
+      html += esc(QRNG_NAMES[r.id]) + ': <b>no sample</b> — ' + esc(r.error) + '<br>';
+    });
+    if (c.z !== null) html += 'Contrast Z: <b>' + qrngFmtZ(c.z) + '</b> over ' + c.fresh.length + ' pre-generated sample' + (c.fresh.length === 1 ? '' : 's') + ' — shown beside the main figure, not merged with it.<br>';
+    else html += 'Contrast Z: <b>unavailable</b> — neither pre-generated sample answered; the main reading is unaffected.<br>';
+    return html;
+  }
+  function qrngContrastText(field) {
+    var c = field.contrast;
+    var parts = QRNG_CONTRAST_ORDER.map(function (id) {
+      var d = null;
+      c.fresh.forEach(function (x) { if (x.id === id) d = x; });
+      return QRNG_NAMES[id].split(' —')[0] + (d ? ' z ' + qrngFmtZ(d.stats.z) : ' no sample');
+    });
+    return 'pre-generated contrast (' + parts.join(' · ') + ')' + (c.z !== null ? ' contrast Z ' + qrngFmtZ(c.z) : ' contrast Z unavailable');
   }
   function qrngCoherenceHtml(field) {
     var html = '<b>Coherence check — ' + field.fetchedAt.toLocaleString() + '</b><br>';
@@ -1312,6 +1373,7 @@
     } else {
       html += '<b>No fresh quantum source in this window, so no coherence figure can be computed.</b><br><small>The checker does not combine stale or duplicate samples to manufacture a number.</small>';
     }
+    html += qrngContrastHtml(field);
     return html;
   }
   function qrngCompleteDraw(raw) {
@@ -1373,7 +1435,7 @@
   function qrngProvHtml(field, bytesUsed) {
     var shift = (qrngBaseline && field.stoufferZ !== null) ? (field.stoufferZ - qrngBaseline.z) : null;
     var html = '<b>Live field read — ' + field.fresh.length + ' fresh quantum source' + (field.fresh.length === 1 ? '' : 's') + ', pooled</b><br>' +
-      '<small>ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once; their bytes are pooled in that order and the glyph, facet, frame and sentence all come from the pooled bytes, by rejection sampling. DRAND is a non-quantum control and is never pooled.</small><br>';
+      '<small>ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once; their bytes are pooled in that order and the glyph, facet, frame and sentence all come from the pooled bytes, by rejection sampling. DRAND is a non-quantum control and is never pooled. Outshift and QCi are fetched alongside as a pre-generated contrast pair and are never pooled.</small><br>';
     field.fresh.forEach(function (d) {
       html += esc(QRNG_NAMES[d.id]) + ': z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + d.stats.ones + '/' + d.stats.n + ' ones · ' + esc(d.via) + ' · <span class="mono">SHA-256 ' + esc(d.hash.slice(0, 12)) + '…</span><br>';
     });
@@ -1387,10 +1449,11 @@
     }
     var imp = qrngImprint(field, shift);
     if (imp) html += 'Imprint <b>' + imp.factor.toFixed(3) + '</b> · \u03a9 ' + imp.omega.toFixed(2) + ' (field coherence |Stouffer|) · \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' (measured focus |baseline\u2192focus shift|)' : ' (assumed \u2014 capture a baseline to measure focus)') + '<br>';
+    html += qrngContrastHtml(field);
     if (field.drand.ok) html += 'DRAND control (excluded): z <b>' + qrngFmtZ(field.drand.res.stats.z) + '</b> · ' + esc(field.drand.res.ref) + '<br>';
     else html += 'DRAND control: <b>no round</b> — ' + esc(field.drand.error) + '<br>';
     html += esc(qrngQuotaLine(field.quota)) + '<br>' +
-      '<small>Bytes consumed for this reading: ' + bytesUsed + ' of ' + field.pooled.length + ' pooled bytes. Costs 1 ANU + 1 QbitSeed + 1 Qrypt request per live field read.</small>' +
+      '<small>Bytes consumed for this reading: ' + bytesUsed + ' of ' + field.pooled.length + ' pooled bytes. Costs 1 ANU + 1 QbitSeed + 1 Qrypt request per live field read, plus one pre-generated sample each from Outshift and QCi.</small>' +
       (shift !== null ? '<br><small>Baseline \u2192 focus shift: <b>' + qrngFmtZ(shift) + '</b> (focus Stouffer ' + qrngFmtZ(field.stoufferZ) + ' minus baseline Stouffer ' + qrngFmtZ(qrngBaseline.z) + ', ' + esc(qrngBaseline.sources) + ' at ' + esc(qrngBaseline.at) + '). One draw proves nothing; the shift is a data point, not a verdict.</small>' : '') +
       (qrngBaseline ? '' : '<br><small>No baseline captured — capture one before the question to read a shift.</small>');
     return html;
@@ -1398,7 +1461,7 @@
   function qrngProvText(field, bytesUsed) {
     var s = 'Live field read: ' + field.fresh.map(function (d) { return QRNG_NAMES[d.id] + ' z ' + qrngFmtZ(d.stats.z); }).join(' · ') +
       (field.stoufferZ !== null ? ' · Stouffer ' + qrngFmtZ(field.stoufferZ) : '') +
-      ' · ' + bytesUsed + '/' + field.pooled.length + ' pooled bytes · ' + qrngQuotaLine(field.quota);
+      ' · ' + bytesUsed + '/' + field.pooled.length + ' pooled bytes · ' + qrngContrastText(field) + ' · ' + qrngQuotaLine(field.quota);
     if (qrngBaseline && field.stoufferZ !== null) s += ' · baseline\u2192focus shift ' + qrngFmtZ(field.stoufferZ - qrngBaseline.z);
     var imp = qrngImprint(field, (qrngBaseline && field.stoufferZ !== null) ? field.stoufferZ - qrngBaseline.z : null);
     if (imp) s += ' · imprint ' + imp.factor.toFixed(3) + ' (\u03a9 ' + imp.omega.toFixed(2) + ', \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' measured' : ' assumed') + ')';
@@ -1508,12 +1571,12 @@
     qrngSetBusy(true);
     document.getElementById('baselineBtn').textContent = 'Capturing baseline…';
     var coh = document.getElementById('coherence');
-    coh.innerHTML = '<small>Capturing baseline — fetching the live field (all six sources at once)…</small>'; coh.hidden = false;
+    coh.innerHTML = '<small>Capturing baseline — fetching the live field (all six pooled sources at once, plus the pre-generated contrast pair)…</small>'; coh.hidden = false;
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered — no baseline was stored.');
       qrngBaseline = { z: field.stoufferZ, sources: field.fresh.map(function (d) { return QRNG_NAMES[d.id]; }).join(', '), at: field.fetchedAt.toLocaleString() };
       document.getElementById('baselineBtn').textContent = 'Baseline captured ✓';
-      coh.innerHTML = '<b>Baseline captured.</b> Stouffer Z <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + field.fresh.length + ' fresh source' + (field.fresh.length === 1 ? '' : 's') + ' (' + esc(qrngBaseline.sources) + ') · ' + esc(qrngBaseline.at) + '<br><small>Now ask your question and scry or draw three glyphs. The reading will show its focus-minus-baseline shift. Baseline is kept in this page only; closing the page clears it.</small>';
+      coh.innerHTML = '<b>Baseline captured.</b> Stouffer Z <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + field.fresh.length + ' fresh source' + (field.fresh.length === 1 ? '' : 's') + ' (' + esc(qrngBaseline.sources) + ') · ' + esc(qrngBaseline.at) + ' · ' + esc(qrngContrastText(field)) + '<br><small>Now ask your question and scry or draw three glyphs. The reading will show its focus-minus-baseline shift. Baseline is kept in this page only; closing the page clears it.</small>';
     }).catch(function (e) {
       document.getElementById('baselineBtn').textContent = 'Capture baseline';
       coh.innerHTML = '<b>Baseline failed.</b> ' + esc(e && e.message ? e.message : String(e)) + '<br><small>No baseline was stored.</small>';
@@ -1531,7 +1594,7 @@
     qrngSetBusy(true);
     document.getElementById('coherenceBtn').textContent = 'Checking coherence…';
     var coh = document.getElementById('coherence');
-    coh.innerHTML = '<small>Checking coherence — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt in parallel, plus the DRAND control…</small>'; coh.hidden = false;
+    coh.innerHTML = '<small>Checking coherence — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt in parallel, plus the pre-generated contrast pair (Outshift, QCi) and the DRAND control…</small>'; coh.hidden = false;
     qrngFetchField().then(function (field) {
       coh.innerHTML = qrngCoherenceHtml(field);
     }).then(function () { var b = document.getElementById('coherenceBtn'); b.textContent = 'Checked ✓'; setTimeout(function () { b.textContent = 'Check coherence'; }, 1500); qrngSetBusy(false); });
@@ -1549,7 +1612,7 @@
       res.forEach(function (r) {
         if (r.error) html += '<small>' + esc(QRNG_NAMES[r.id]) + ': count unavailable — ' + esc(r.error) + '. The other sources, if shown, are still real.</small><br>';
       });
-      html += '<small>LfDR, NQSN and NIST have no monthly limit, so the Workers do not count them. Qrypt is counted monthly only (10 MB/month at 1 KiB per request); the daily 1,000-request cap is not tracked. This check spent no draw.</small>';
+      html += '<small>LfDR, NQSN and NIST have no monthly limit, so the Workers do not count them. Qrypt is counted monthly only (10 MB/month at 1 KiB per request); the daily 1,000-request cap is not tracked. Outshift and QCi are not counted yet. This check spent no draw.</small>';
       coh.innerHTML = html;
     }).then(function () { var b = document.getElementById('quotaBtn'); b.textContent = 'Checked ✓'; setTimeout(function () { b.textContent = 'Check usage'; }, 1500); qrngSetBusy(false); });
   });
@@ -1612,7 +1675,7 @@
     if (qrngBusy) return;
     qrngSetBusy(true);
     document.getElementById('scryBtn').textContent = 'Scrying…';
-    readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt at once, plus the DRAND control…</small>';
+    readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt at once, plus the pre-generated contrast pair (Outshift, QCi) and the DRAND control…</small>';
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
       var ent = makeQrngEntropy(field.pooled);
@@ -1659,7 +1722,7 @@
     if (qrngBusy) return;
     qrngSetBusy(true);
     document.getElementById('spreadBtn').textContent = 'Drawing…';
-    readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt at once, plus the DRAND control…</small>';
+    readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt at once, plus the pre-generated contrast pair (Outshift, QCi) and the DRAND control…</small>';
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
       var ent = makeQrngEntropy(field.pooled);
