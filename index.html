@@ -106,9 +106,7 @@
   </div>
 
     <ol class="steps">
-    <li><b>Capture your baseline first,</b> so the reading can show your shift.
-      <button id="baselineBtn" type="button">Capture baseline</button></li>
-    <li><b>Ask your question.</b>
+    <li><b>Ask your question.</b> The pre-generated pair shows the baseline field — no capture step needed.
       <label class="q" for="question">Optional — kept only in this browser.</label>
       <input type="text" id="question" placeholder="What should I pay attention to?" autocomplete="off"></li>
     <li><b>Draw.</b>
@@ -142,25 +140,24 @@
     <div class="mode-row">
       <span class="mode-label">Source of the draw:</span>
       
-      <span class="mode-label">All six quantum sources, pooled — ANU · LfDR · NQSN · QbitSeed · NIST · Qrypt · plus a pre-generated contrast pair (Outshift · QCi), never pooled</span>
+      <span class="mode-label">Live tier (ANU · LfDR · QbitSeed) chooses glyph and facet · shared tier (NQSN · NIST · Qrypt) frames it · pre-generated pair (Outshift · QCi) shows the baseline field</span>
     </div>
-    <p class="mode-note" id="modeNote">One field read per reading — ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once and pooled, plus the DRAND control and a pre-generated contrast pair (Outshift and QCi) fetched alongside. The contrast pair is labelled pre-generated, shown beside the main figure with its own combined contrast Z, and is never pooled and never merged into the main Stouffer Z, so the main series stays comparable. The pooled bytes choose the glyph, the facet, the frame and the sentence, by rejection sampling. If no quantum source answers, the orb shows no reading. It never substitutes a local draw.</p>
+    <p class="mode-note" id="modeNote">One field read per reading, in three tiers. The pair (Outshift and QCi, pre-generated samples) shows the baseline field — bits collapsed before the question existed, the one sample guaranteed un-imprinted by the asking; it never pools and never selects. The live tier (ANU, LfDR, QbitSeed) is your own collapse: bits collapsed in response to the asking, and they choose the glyph and its emphasized facet by rejection sampling. The shared tier (NQSN, NIST, Qrypt) is other collapses at the same moment — identical for all readers in the window — and it chooses the frame and sentence. Z_live and Z_shared are Stouffer figures over each tier's fresh sources, α_live and α_shared their distances from the baseline field, and the imprint factor reads your own collapse against that baseline. If no live source answers, shared bytes choose the glyph and the readout labels the fallback; if no shared source answers, live bytes compose the reading too. If no quantum source answers, the orb shows no reading. It never substitutes a local draw.</p>
     <div class="mode-row">
       
-      <button id="clearBaselineBtn" type="button">Clear baseline</button>
       <button id="coherenceBtn" type="button">Check coherence</button>
       <button id="quotaBtn" type="button">Check usage</button>
     </div>
-    <p class="mode-note">Baseline: a field read taken before the question, so a live reading can show its focus-minus-baseline shift (Stouffer Z). Coherence: the same field read on its own, without choosing glyphs. Usage: the month's ANU, QbitSeed and Qrypt counts, read from the Workers without spending a draw (Outshift and QCi are not counted yet). Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi.</p>
+    <p class="mode-note">Coherence: the same tiered field read on its own, without choosing glyphs. Usage: the month's ANU, QbitSeed and Qrypt counts, read from the Workers without spending a draw (Outshift and QCi are not counted yet). Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi.</p>
   </div>
     <p class="hint">Single scry: one glyph, one line. Three glyphs: assertion → transformation → anchoring. Click any lexicon glyph to consult it. Each reading is composed fresh — a short sentence, a facet, a frame. The same glyph never reads the same way twice. Enter in the question box also scries. A scry takes a moment: it is fetching real quantum bytes. Daily glyph / daily spread stay deterministic for the date, and lexicon consults are just lookups — neither is a live draw.</p>
   </section>
 
 
   <footer>
-    The GCS Quantum Scrying Orb · v0.16.0 · Single file, no tracking, no server.<br>
+    The GCS Quantum Scrying Orb · v0.16.1 · Single file, no tracking, no server.<br>
     Glyphs are drawn from the Glyphic Cybermancy map. Readings are prompts for reflection, not predictions.<br>
-    v0.16.0: Outshift and QCi join as a labelled pre-generated contrast pair — fetched with every field read and shown beside the main Stouffer Z with their own combined contrast figure, never pooled and never merged into the main six, so the main series stays comparable. A capped or down contrast source shows as no sample and the reading still works on the rest. v0.15.0: The glyph deck is renumbered to the joint archetype-by-Unicode order — 134 glyphs, the six composite entries removed; the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 134 and every fortune line is unchanged. v0.14.0: The glyph deck is renumbered to the new Pythagorean order — the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 140 and every fortune line is unchanged. v0.13.3: Local mode removed — the orb is live QRNG only, no toggle and no local draws. Daily glyph / daily spread and lexicon consults are unchanged (their glyphs are fixed by date or chosen by you; their sentences are composed in the browser). v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
+    v0.16.1: The tiered field replaces the old combined figure. The pre-generated pair (Outshift, QCi) shows the baseline field; the live tier (ANU, LfDR, QbitSeed) is your own collapse and chooses the glyph and facet; the shared tier (NQSN, NIST, Qrypt) is other collapses at the same moment and chooses frame and sentence. Z_live, Z_shared, α_live and α_shared read each tier against the baseline, and the imprint factor is your own collapse against that baseline. The main-six Stouffer, the captured-baseline ritual and the old imprints are dropped. Fallbacks are labelled in the readout; the pair never selects. v0.16.0: Outshift and QCi join as a labelled pre-generated contrast pair — fetched with every field read and shown beside the main Stouffer Z with their own combined contrast figure, never pooled and never merged into the main six, so the main series stays comparable. A capped or down contrast source shows as no sample and the reading still works on the rest. v0.15.0: The glyph deck is renumbered to the joint archetype-by-Unicode order — 134 glyphs, the six composite entries removed; the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 134 and every fortune line is unchanged. v0.14.0: The glyph deck is renumbered to the new Pythagorean order — the daily glyph and daily spread now map to different glyphs for every date, and live QRNG draws map each index to a different glyph; the draw stays uniform over 140 and every fortune line is unchanged. v0.13.3: Local mode removed — the orb is live QRNG only, no toggle and no local draws. Daily glyph / daily spread and lexicon consults are unchanged (their glyphs are fixed by date or chosen by you; their sentences are composed in the browser). v0.13.2: The imprint readout is shown in words only — the factor, coherence and shift, with no formula displayed — and the per-read cost line now counts all three metered sources (1 ANU, 1 QbitSeed and 1 Qrypt request). v0.13.1: Qrypt usage is now counted — the "Check usage" button shows the month's Qrypt count alongside ANU and QbitSeed, and the quota line in live readings carries it too; counted monthly only (10 MB/month at 1 KiB per request, limit 10240), the daily 1,000-request cap is not tracked, and a Worker without quota counting shows "Qrypt: not counted yet" instead of a guessed number. v0.13.0: NIST Beacon chain 2 added as a fifth live quantum source — direct first, CORS *, stale after 2 minutes — and Qrypt (Atlas EaaS) added as a sixth, Worker-only, source checked per draw (qrypt_atlas only), labelled Atlas and not called a live draw. v0.12.2: Every working button now shows its own state — Scry reads “Scrying…” while it fetches, Draw three glyphs reads “Drawing…”, Check coherence / Check usage flash “Checked ✓”, Copy reading flashes “Copied ✓”, Clear baseline flashes “Cleared ✓”. v0.12.1: The Capture baseline button now shows its own state — “Capturing baseline…” while it fetches, “Baseline captured ✓” once stored, back to “Capture baseline” if it fails or is cleared. v0.12.0: Simplified — three steps at the top (capture baseline, ask, draw); all sources, math and tools moved to Details at the bottom. v0.11.2: Spread positions carry their own imprint — each position's Ω is read from the pooled bytes that drew that position. v0.11.1: Renamed to The GCS Quantum Scrying Orb — display name only; the repo, the URL and the behaviour are unchanged. The Live QRNG / Local buttons now sit side by side on narrow screens. v0.11.0: Imprint readout — the provenance now shows the imprint factor with the measured values: Ω is the field's coherence (|Stouffer Z|), α is focus intensity (|baseline→focus shift|, or 1 assumed until a baseline is captured). v0.10.1: A "Check usage" button shows the month's ANU and QbitSeed counts without spending a draw. v0.10.0: Every glyph now carries three fortune lines of its own — short, written for that glyph alone, drawn by entropy — replacing the template sentences. The 140th glyph, ℑ (m'ir), joins the deck. The live field read is unchanged.
   </footer>
 </main>
 <script>
@@ -1072,7 +1069,7 @@
      respectively AND pre_generated is true, with 128 valid hex. Their
      samples are pre-generated and are never called live draws; they are
      fetched with every field read for contrast only — never pooled,
-     never in the main Stouffer Z. Outshift caps at 100,000 bits/day
+     baseline field only. Outshift caps at 100,000 bits/day
      (~195 samples/day across all visitors) and QCi limits are unknown,
      so a capped or down contrast source is excluded as no sample and
      the reading still works on the rest.
@@ -1096,8 +1093,8 @@
     qbitseed: 'IBM Quantum Heron QPU reservoir — pool-served, Ed25519 certificate per draw, via Worker only. Only ibm_quantum draws count.',
     nist: 'NIST Randomness Beacon, chain 2 — NIST Beacon 2.0 pulse, one shared 512-bit pulse per minute. Beacon, not on-demand per user. Direct first (CORS *), no Worker; re-added after a ~6-day stall, so pulses older than 2 minutes are stale and excluded.',
     qrypt: 'Qrypt Entropy-as-a-Service, Atlas QRNG (Oak Ridge lineage, four quantum sources XOR-combined, NIST SP 800-90B ESV validated) — 1 KiB per request, first 64 bytes scored, via Worker only. Only qrypt_atlas draws count. Whether the EaaS endpoint is a per-request live draw or a pool is not yet established, so Qrypt is labelled Atlas and is not called a live draw.',
-    outshift: 'Cisco Outshift quantum randomness — pre-generated sample via Worker only, labelled pre-generated and never called a live draw. Contrast pair only: never pooled, never in the main Stouffer Z. Daily cap 100,000 bits (~195 samples/day across all visitors); when capped it shows as no sample.',
-    qci: 'Quantum Computing Inc. (QCi) quantum randomness — pre-generated sample via Worker only, labelled pre-generated and never called a live draw. Contrast pair only: never pooled, never in the main Stouffer Z. When down or capped it shows as no sample.'
+    outshift: 'Cisco Outshift quantum randomness — pre-generated sample via Worker only, labelled pre-generated and never called a live draw. Baseline field only: never pooled, never selects. Daily cap 100,000 bits (~195 samples/day across all visitors); when capped it shows as no sample.',
+    qci: 'Quantum Computing Inc. (QCi) quantum randomness — pre-generated sample via Worker only, labelled pre-generated and never called a live draw. Baseline field only: never pooled, never selects. When down or capped it shows as no sample.'
   };
   function qrngFetchT(url, opts, ms) {
     var ctl = new AbortController();
@@ -1258,20 +1255,27 @@
     if (typeof month !== 'string' || !/^\d{4}-\d{2}$/.test(month)) return null;
     return { used: used, limit: limit, month: month };
   }
-  /* ---------- Pooled field read (same logic as the Discord bot's ?qscry) ----------
-     All six quantum sources plus the DRAND control, fetched at once.
-     Fresh quantum bytes are pooled in fixed order ANU, LfDR, NQSN, QbitSeed, NIST, Qrypt;
-     the pooled bytes are the entropy for the reading. Stouffer Z is over
-     fresh quantum sources only; DRAND is a control and is never pooled and
-     never enters Stouffer. A stale NQSN or NIST pulse, a non-quantum QbitSeed draw
-     or a non-Atlas Qrypt draw
-     is excluded by qrngFetchSource before it can reach the pool. If no
-     quantum source is fresh, fresh is empty and the caller shows no reading.
-     The pre-generated contrast pair (Outshift, QCi) is fetched in the same
-     window and combined on its own — sum(z)/sqrt(n) over the fresh pair
-     members, unavailable when neither is fresh — and is never pooled and
-     never merged into the main Stouffer Z, so the main series stays
-     comparable with every reading taken before the pair existed. */
+  /* ---------- Tiered field read ----------
+     Three tiers, one draw. The pre-generated pair (Outshift, QCi) shows
+     the baseline field: bits collapsed before the question existed,
+     never pooled, never selecting. The live tier (ANU, LfDR, QbitSeed)
+     is the asker's own collapse — on-demand bits collapsed in response
+     to the asking — and chooses the glyph and emphasized facet by
+     rejection sampling from its interleaved bytes. The shared tier
+     (NQSN, NIST, Qrypt) is other collapses at the same moment,
+     identical for all readers in the window, and chooses frame and
+     sentence from its interleaved bytes. Z_live / Z_shared are Stouffer
+     over each tier's fresh members; alpha_live / alpha_shared are their
+     distances from the pair Z; the imprint factor is exp(-alpha_live *
+     |Z_live|), own collapse against baseline field. DRAND is a
+     non-quantum control, never pooled. Stale NQSN/NIST pulses,
+     non-quantum QbitSeed draws, wrong-source Qrypt/Outshift/QCi
+     samples are excluded before they can reach any tier. If no fresh
+     quantum source answers there is no reading and nothing is
+     substituted. Live tier down: shared bytes choose the glyph,
+     labelled fallback. Shared tier down: live bytes compose the
+     reading too. Under the null every byte is uniform, so the draw
+     stays uniform over the deck; what the tiers change is the carrier. */
   /* ---------- Monthly usage check (no draw spent) ----------
      GET /quota on the ANU, QbitSeed and Qrypt Workers returns the month's counted
      usage without touching the upstream providers — the same route the
@@ -1314,8 +1318,6 @@
     return Promise.all(jobs.concat(contrastJobs).concat([drandJob])).then(function (all) {
       var results = all.slice(0, 6), contrastResults = all.slice(6, 8), drand = all[8];
       var fresh = results.filter(function (r) { return r.ok; }).map(function (r) { return r.res; });
-      var zs = fresh.map(function (r) { return r.stats.z; });
-      var Z = zs.length ? zs.reduce(function (a, b) { return a + b; }, 0) / Math.sqrt(zs.length) : null;
       var total = fresh.reduce(function (a, d) { return a + d.bytes.length; }, 0);
       var pooled = new Uint8Array(total), off = 0;
       fresh.forEach(function (d) { pooled.set(d.bytes, off); off += d.bytes.length; });
@@ -1324,21 +1326,85 @@
       var contrastFresh = contrastResults.filter(function (r) { return r.ok; }).map(function (r) { return r.res; });
       var czs = contrastFresh.map(function (r) { return r.stats.z; });
       var contrastZ = czs.length ? czs.reduce(function (a, b) { return a + b; }, 0) / Math.sqrt(czs.length) : null;
-      return { fresh: fresh, failures: results.filter(function (r) { return !r.ok; }), drand: drand, stoufferZ: Z, pooled: pooled, quota: quota, fetchedAt: new Date(),
+      return { fresh: fresh, failures: results.filter(function (r) { return !r.ok; }), drand: drand, pooled: pooled, quota: quota, fetchedAt: new Date(),
         contrast: { fresh: contrastFresh, failures: contrastResults.filter(function (r) { return !r.ok; }), z: contrastZ } };
     });
   }
+  var QRNG_LIVE_TIER = ['anu', 'lfdr', 'qbitseed'];
+  var QRNG_SHARED_TIER = ['nqsn', 'nist', 'qrypt'];
+  function qrngTierZ(field, ids) {
+    var fresh = field.fresh.filter(function (d) { return ids.indexOf(d.id) >= 0; });
+    if (!fresh.length) return { z: null, n: 0 };
+    var sum = fresh.reduce(function (a, d) { return a + d.stats.z; }, 0);
+    return { z: sum / Math.sqrt(fresh.length), n: fresh.length };
+  }
+  function qrngTiersHtml(field) {
+    var live = qrngTierZ(field, QRNG_LIVE_TIER), shared = qrngTierZ(field, QRNG_SHARED_TIER);
+    var html = '<b>Tier decomposition</b> <small>(where the deviation lives: on-demand bits collapsed in response to the asking; shared bits are identical for all readers in the window and cannot carry asker-specific imprint)</small><br>';
+    html += live.z !== null
+      ? 'Z_live: <b>' + qrngFmtZ(live.z) + '</b> over ' + live.n + ' fresh live/on-demand source' + (live.n === 1 ? '' : 's') + ' (ANU, LfDR, QbitSeed)<br>'
+      : 'Z_live: <b>unavailable</b> — no live/on-demand source answered (0 of 3: ANU, LfDR, QbitSeed).<br>';
+    html += shared.z !== null
+      ? 'Z_shared: <b>' + qrngFmtZ(shared.z) + '</b> over ' + shared.n + ' fresh shared source' + (shared.n === 1 ? '' : 's') + ' (NQSN, NIST, Qrypt)<br>'
+      : 'Z_shared: <b>unavailable</b> — no shared source answered (0 of 3: NQSN, NIST, Qrypt).<br>';
+    if (live.z !== null && field.contrast.z !== null) html += '\u03b1_live: <b>' + Math.abs(live.z - field.contrast.z).toFixed(2) + '</b> (|Z_live \u2212 pair Z| — your own collapse against the baseline field)<br>';
+    else html += '\u03b1_live: <b>unavailable</b> — needs both a live-tier sample and the pre-generated pair.<br>';
+    if (shared.z !== null && field.contrast.z !== null) html += '\u03b1_shared: <b>' + Math.abs(shared.z - field.contrast.z).toFixed(2) + '</b> (|Z_shared \u2212 pair Z| — other collapses at the same moment, against the same baseline)<br>';
+    else html += '\u03b1_shared: <b>unavailable</b> — needs both a shared-tier sample and the pre-generated pair.<br>';
+    return html;
+  }
+  function qrngTiersText(field) {
+    var live = qrngTierZ(field, QRNG_LIVE_TIER), shared = qrngTierZ(field, QRNG_SHARED_TIER);
+    var s = 'Z_live ' + (live.z !== null ? qrngFmtZ(live.z) + ' (n=' + live.n + ')' : 'unavailable (n=0)') +
+      ' · Z_shared ' + (shared.z !== null ? qrngFmtZ(shared.z) + ' (n=' + shared.n + ')' : 'unavailable (n=0)');
+    s += (live.z !== null && field.contrast.z !== null)
+      ? ' · \u03b1_live ' + Math.abs(live.z - field.contrast.z).toFixed(2)
+      : ' · \u03b1_live unavailable';
+    s += (shared.z !== null && field.contrast.z !== null)
+      ? ' · \u03b1_shared ' + Math.abs(shared.z - field.contrast.z).toFixed(2)
+      : ' · \u03b1_shared unavailable';
+    return s;
+  }
+  function qrngInterleave(list) {
+    var total = list.reduce(function (a, d) { return a + d.bytes.length; }, 0);
+    var bytes = new Uint8Array(total), pos = 0, i = 0, added = true;
+    while (added) {
+      added = false;
+      for (var j = 0; j < list.length; j++) {
+        if (i < list[j].bytes.length) { bytes[pos++] = list[j].bytes[i]; added = true; }
+      }
+      i++;
+    }
+    return bytes;
+  }
+  function qrngSelection(field) {
+    var live = field.fresh.filter(function (d) { return QRNG_LIVE_TIER.indexOf(d.id) >= 0; });
+    var shared = field.fresh.filter(function (d) { return QRNG_SHARED_TIER.indexOf(d.id) >= 0; });
+    var names = function (list) { return list.map(function (d) { return QRNG_NAMES[d.id]; }).join(', '); };
+    if (live.length && shared.length) return {
+      glyphBytes: qrngInterleave(live), readingBytes: qrngInterleave(shared), sameStream: false,
+      html: 'Selection: glyph and facet chosen by live/on-demand bytes (' + names(live) + ') — your own collapse; frame and sentence from shared bytes (' + names(shared) + ') — other collapses at the same moment. The pair shows the baseline field and never selects.',
+      text: 'glyph and facet from live bytes · frame and sentence from shared bytes' };
+    if (live.length) return {
+      glyphBytes: qrngInterleave(live), readingBytes: null, sameStream: true,
+      html: 'Selection: glyph and reading from live/on-demand bytes (' + names(live) + '); no shared source answered. The pre-generated pair never selects.',
+      text: 'glyph and reading from live bytes (no shared sample)' };
+    return {
+      glyphBytes: qrngInterleave(shared), readingBytes: null, sameStream: true,
+      html: 'Selection: no live/on-demand source answered, so shared bytes (' + names(shared) + ') chose the glyph and the reading — fallback, labelled as such. The pre-generated pair never selects.',
+      text: 'glyph from shared bytes (live tier down — fallback)' };
+  }
   function qrngContrastHtml(field) {
     var c = field.contrast;
-    var html = '<b>Pre-generated contrast pair</b> <small>(Outshift + QCi — pre-generated quantum samples, fetched for contrast only: never pooled, never in the main Stouffer Z)</small><br>';
+    var html = '<b>Baseline field — pre-generated pair</b> <small>(Outshift + QCi — pre-generated quantum samples, collapsed before the question: never pooled, never selects)</small><br>';
     c.fresh.forEach(function (d) {
       html += esc(QRNG_NAMES[d.id]) + ': z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + d.stats.ones + '/' + d.stats.n + ' ones · ' + esc(d.via) + ' · <span class="mono">SHA-256 ' + esc(d.hash.slice(0, 12)) + '…</span><br>';
     });
     c.failures.forEach(function (r) {
       html += esc(QRNG_NAMES[r.id]) + ': <b>no sample</b> — ' + esc(r.error) + '<br>';
     });
-    if (c.z !== null) html += 'Contrast Z: <b>' + qrngFmtZ(c.z) + '</b> over ' + c.fresh.length + ' pre-generated sample' + (c.fresh.length === 1 ? '' : 's') + ' — shown beside the main figure, not merged with it.<br>';
-    else html += 'Contrast Z: <b>unavailable</b> — neither pre-generated sample answered; the main reading is unaffected.<br>';
+    if (c.z !== null) html += 'Contrast Z: <b>' + qrngFmtZ(c.z) + '</b> over ' + c.fresh.length + ' pre-generated sample' + (c.fresh.length === 1 ? '' : 's') + ' — the baseline field figure.<br>';
+    else html += 'Contrast Z: <b>unavailable</b> — neither pre-generated sample answered; no baseline field this draw.<br>';
     return html;
   }
   function qrngContrastText(field) {
@@ -1348,7 +1414,8 @@
       c.fresh.forEach(function (x) { if (x.id === id) d = x; });
       return QRNG_NAMES[id].split(' —')[0] + (d ? ' z ' + qrngFmtZ(d.stats.z) : ' no sample');
     });
-    return 'pre-generated contrast (' + parts.join(' · ') + ')' + (c.z !== null ? ' contrast Z ' + qrngFmtZ(c.z) : ' contrast Z unavailable');
+    var s = 'baseline field (' + parts.join(' · ') + ')' + (c.z !== null ? ' contrast Z ' + qrngFmtZ(c.z) : ' contrast Z unavailable');
+    return s;
   }
   function qrngCoherenceHtml(field) {
     var html = '<b>Coherence check — ' + field.fetchedAt.toLocaleString() + '</b><br>';
@@ -1360,19 +1427,19 @@
     });
     if (field.drand.ok) html += 'DRAND control (non-quantum, excluded): z <b>' + qrngFmtZ(field.drand.res.stats.z) + '</b> · ' + esc(field.drand.res.ref) + '<br>';
     else html += 'DRAND control: <b>no round</b> — ' + esc(field.drand.error) + '<br>';
-    if (field.stoufferZ !== null) {
-      var zs = field.fresh.map(function (d) { return d.stats.z; });
-      var pos = zs.filter(function (z) { return z > 0; }).length;
-      var agree = Math.max(pos, zs.length - pos) + ' of ' + zs.length + ' fresh sources on the same side of \u00bd';
-      html += 'Stouffer Z: <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + zs.length + ' fresh source' + (zs.length === 1 ? '' : 's') + ' · ' + esc(agree) + '<br>';
-      if (zs.length >= 2 && Math.abs(field.stoufferZ) >= 1.96) html += '<small>\u0393 (koll) — independent laboratories collapsed in the same direction inside the same window. That same-direction agreement is the coherence event, not one source drifting alone.</small>';
-      else if (zs.length >= 2) html += '<small>The fresh sources do not reinforce each other in this window — their deviations cancel rather than compound. Recorded as a data point, not a failure.</small>';
-      else html += '<small>Only one fresh source, so coherence — a cross-source property by definition — cannot be read yet.</small>';
-      if (field.drand.ok && Math.abs(field.stoufferZ) >= 1.96 && Math.abs(field.drand.res.stats.z) < 1.96) html += '<br><small>Control contrast: the quantum sources deviate together while DRAND does not — that strengthens a coherence claim.</small>';
-      else if (field.drand.ok && Math.abs(field.stoufferZ) >= 1.96 && Math.abs(field.drand.res.stats.z) >= 1.96 && ((field.stoufferZ > 0) === (field.drand.res.stats.z > 0))) html += '<br><small>Control contrast — caution: quantum sources and DRAND all move together, which points at a shared artefact rather than a quantum-only signal.</small>';
-    } else {
-      html += '<b>No fresh quantum source in this window, so no coherence figure can be computed.</b><br><small>The checker does not combine stale or duplicate samples to manufacture a number.</small>';
+    var liveTier = qrngTierZ(field, QRNG_LIVE_TIER);
+    if (!field.fresh.length) {
+      html += '<b>No fresh quantum source in this window, so no coherence figure can be computed.</b><br><small>The orb does not combine stale or duplicate samples to manufacture a number.</small>';
+    } else if (liveTier.n >= 2 && Math.abs(liveTier.z) >= 1.96) {
+      html += '<small>\u0393 (koll) — the live-tier laboratories collapsed in the same direction inside the same window. That same-direction agreement is the coherence event, not one source drifting alone.</small>';
+      if (field.drand.ok && Math.abs(field.drand.res.stats.z) < 1.96) html += '<br><small>Control contrast: the live tier deviates while DRAND does not — that strengthens a coherence claim.</small>';
+      else if (field.drand.ok && Math.abs(field.drand.res.stats.z) >= 1.96 && ((liveTier.z > 0) === (field.drand.res.stats.z > 0))) html += '<br><small>Control contrast — caution: live tier and DRAND move together, which points at a shared artefact rather than a quantum-only signal.</small>';
+    } else if (liveTier.n >= 2) {
+      html += '<small>The live-tier sources do not reinforce each other in this window — their deviations cancel rather than compound. Recorded as a data point, not a failure.</small>';
+    } else if (liveTier.n === 1) {
+      html += '<small>Only one live-tier source, so cross-source coherence cannot be read yet; Z_live rests on it alone and the count says so.</small>';
     }
+    html += qrngTiersHtml(field);
     html += qrngContrastHtml(field);
     return html;
   }
@@ -1383,11 +1450,10 @@
       return raw;
     });
   }
-  var qrngBaseline = null;
   var qrngBusy = false;
   function qrngSetBusy(b) {
     qrngBusy = b;
-    ['scryBtn', 'spreadBtn', 'baselineBtn', 'coherenceBtn', 'quotaBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = b; });
+    ['scryBtn', 'spreadBtn', 'coherenceBtn', 'quotaBtn'].forEach(function (id) { var el = document.getElementById(id); if (el) el.disabled = b; });
   }
   function qrngQuotaLine(quota) {
     var a = quota.anu, q = quota.qbitseed, y = quota.qrypt;
@@ -1399,72 +1465,62 @@
     else parts.push('Qrypt: not counted yet');
     return 'Quota: ' + parts.join(' · ');
   }
-  function qrngImprint(field, shift, omegaOverride) {
-    // Imprint factor, from the field's measured coherence and focus shift.
-    // Ω is the field's measured coherence in this window — |Stouffer Z| —
-    // unless a caller passes omegaOverride, which is how a spread position
-    // supplies its own Ω (see qrngPositionImprint).
-    // α is focus intensity — |baseline→focus shift| when a baseline exists,
-    // else 1 (assumed; the readout says so). Factor 1.00 = no imprint.
-    // Null when there is no coherence figure to read from.
-    if (field.stoufferZ === null) return null;
-    var omega = (typeof omegaOverride === 'number') ? omegaOverride : Math.abs(field.stoufferZ);
-    var calibrated = shift !== null;
-    var alpha = calibrated ? Math.abs(shift) : 1;
-    return { omega: omega, alpha: alpha, factor: Math.exp(-alpha * omega), calibrated: calibrated };
+  function qrngImprint(omega, alpha) {
+    // Imprint factor exp(-alpha * omega): omega is coherence, alpha the
+    // distance from the baseline field. 1.00 = no imprint, lower =
+    // stronger. Alpha null means assumed 1, and the readout says so.
+    var calibrated = alpha !== null && alpha !== undefined;
+    var a = calibrated ? Math.abs(alpha) : 1;
+    return { omega: omega, alpha: a, factor: Math.exp(-a * omega), calibrated: calibrated };
   }
-  function qrngPositionImprint(field, shift, slice) {
-    // Per-position imprint: Ω(x) for one spread position, where x is the
-    // position (Assertion / Transformation / Anchoring). The factor stops
-    // being global here — Ω is the lean of the pooled bytes that actually
-    // composed this position: the bytes spent picking its glyph and drawing
-    // its facet, frame and fortune line. Same α as the whole-reading
-    // imprint (measured shift, else 1 assumed). Small sample (~8 bytes),
-    // so the figure is a per-position read of the bytes behind that
-    // position, not a coherence claim — coherence is still the
-    // whole-window Stouffer Z in the provenance. Null when there is no
-    // coherence figure or no bytes to read from; the position then shows
-    // no imprint line rather than an invented number.
-    if (!slice || !slice.length || field.stoufferZ === null) return null;
+  function qrngPositionImprint(alpha, slice) {
+    // Per-position imprint: omega(x) for one spread position, the lean
+    // of the bytes that composed it (glyph and facet bytes from the
+    // live stream, frame and sentence bytes from the shared stream).
+    // Alpha is alpha_live, own collapse against the baseline field, or
+    // 1 assumed when the pair did not answer. Small sample, so this is
+    // a per-position read, not a coherence claim. Null when there are
+    // no bytes to read from.
+    if (!slice || !slice.length) return null;
     var stats = qrngBitStats(slice);
-    var imp = qrngImprint(field, shift, Math.abs(stats.z));
+    var imp = qrngImprint(Math.abs(stats.z), alpha);
     if (!imp) return null;
     imp.z = stats.z; imp.bytes = slice.length;
     return imp;
   }
   function qrngProvHtml(field, bytesUsed) {
-    var shift = (qrngBaseline && field.stoufferZ !== null) ? (field.stoufferZ - qrngBaseline.z) : null;
-    var html = '<b>Live field read — ' + field.fresh.length + ' fresh quantum source' + (field.fresh.length === 1 ? '' : 's') + ', pooled</b><br>' +
-      '<small>ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once; their bytes are pooled in that order and the glyph, facet, frame and sentence all come from the pooled bytes, by rejection sampling. DRAND is a non-quantum control and is never pooled. Outshift and QCi are fetched alongside as a pre-generated contrast pair and are never pooled.</small><br>';
+    var html = '<b>Live field read — ' + field.fresh.length + ' fresh quantum source' + (field.fresh.length === 1 ? '' : 's') + '</b><br>' +
+      '<small>ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt fetched at once. Selection follows the tiers: the glyph and facet are chosen by rejection sampling from the live/on-demand bytes (your own collapse), the frame and sentence from the shared bytes (other collapses at the same moment); the pair shows the baseline field. DRAND is a non-quantum control and is never pooled. Outshift and QCi are fetched alongside as a pre-generated contrast pair and are never pooled.</small><br>';
     field.fresh.forEach(function (d) {
       html += esc(QRNG_NAMES[d.id]) + ': z <b>' + qrngFmtZ(d.stats.z) + '</b> · ' + d.stats.ones + '/' + d.stats.n + ' ones · ' + esc(d.via) + ' · <span class="mono">SHA-256 ' + esc(d.hash.slice(0, 12)) + '…</span><br>';
     });
     field.failures.forEach(function (r) {
       html += esc(QRNG_NAMES[r.id]) + ': <b>no sample</b> — ' + esc(r.error) + '<br>';
     });
-    if (field.stoufferZ !== null) {
-      var zs = field.fresh.map(function (d) { return d.stats.z; });
-      var pos = zs.filter(function (z) { return z > 0; }).length;
-      html += 'Stouffer Z: <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + zs.length + ' fresh source' + (zs.length === 1 ? '' : 's') + ' · ' + Math.max(pos, zs.length - pos) + ' of ' + zs.length + ' on the same side of \u00bd<br>';
+    html += qrngTiersHtml(field);
+    html += esc(qrngSelection(field).html) + '<br>';
+    var liveTier = qrngTierZ(field, QRNG_LIVE_TIER);
+    if (liveTier.z !== null && field.contrast.z !== null) {
+      var ownImp = qrngImprint(Math.abs(liveTier.z), liveTier.z - field.contrast.z);
+      html += 'Imprint, own collapse vs baseline field <b>' + ownImp.factor.toFixed(3) + '</b> · \u03a9_live ' + ownImp.omega.toFixed(2) + ' (|Z_live|) · \u03b1_live ' + ownImp.alpha.toFixed(2) + ' (|Z_live \u2212 pair Z|) — 1.000 means no imprint, lower means stronger<br>';
+    } else {
+      html += '<small>Imprint unavailable — it needs both a live-tier sample and the baseline pair; the tier figures above stand as read.</small><br>';
     }
-    var imp = qrngImprint(field, shift);
-    if (imp) html += 'Imprint <b>' + imp.factor.toFixed(3) + '</b> · \u03a9 ' + imp.omega.toFixed(2) + ' (field coherence |Stouffer|) · \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' (measured focus |baseline\u2192focus shift|)' : ' (assumed \u2014 capture a baseline to measure focus)') + '<br>';
     html += qrngContrastHtml(field);
     if (field.drand.ok) html += 'DRAND control (excluded): z <b>' + qrngFmtZ(field.drand.res.stats.z) + '</b> · ' + esc(field.drand.res.ref) + '<br>';
     else html += 'DRAND control: <b>no round</b> — ' + esc(field.drand.error) + '<br>';
     html += esc(qrngQuotaLine(field.quota)) + '<br>' +
-      '<small>Bytes consumed for this reading: ' + bytesUsed + ' of ' + field.pooled.length + ' pooled bytes. Costs 1 ANU + 1 QbitSeed + 1 Qrypt request per live field read, plus one pre-generated sample each from Outshift and QCi.</small>' +
-      (shift !== null ? '<br><small>Baseline \u2192 focus shift: <b>' + qrngFmtZ(shift) + '</b> (focus Stouffer ' + qrngFmtZ(field.stoufferZ) + ' minus baseline Stouffer ' + qrngFmtZ(qrngBaseline.z) + ', ' + esc(qrngBaseline.sources) + ' at ' + esc(qrngBaseline.at) + '). One draw proves nothing; the shift is a data point, not a verdict.</small>' : '') +
-      (qrngBaseline ? '' : '<br><small>No baseline captured — capture one before the question to read a shift.</small>');
+      '<small>Bytes consumed for this reading: ' + bytesUsed + ' of ' + field.pooled.length + ' pooled bytes. Costs 1 ANU + 1 QbitSeed + 1 Qrypt request per live field read, plus one pre-generated sample each from Outshift and QCi. One draw proves nothing; each figure is a data point, not a verdict.</small>';
     return html;
   }
   function qrngProvText(field, bytesUsed) {
     var s = 'Live field read: ' + field.fresh.map(function (d) { return QRNG_NAMES[d.id] + ' z ' + qrngFmtZ(d.stats.z); }).join(' · ') +
-      (field.stoufferZ !== null ? ' · Stouffer ' + qrngFmtZ(field.stoufferZ) : '') +
-      ' · ' + bytesUsed + '/' + field.pooled.length + ' pooled bytes · ' + qrngContrastText(field) + ' · ' + qrngQuotaLine(field.quota);
-    if (qrngBaseline && field.stoufferZ !== null) s += ' · baseline\u2192focus shift ' + qrngFmtZ(field.stoufferZ - qrngBaseline.z);
-    var imp = qrngImprint(field, (qrngBaseline && field.stoufferZ !== null) ? field.stoufferZ - qrngBaseline.z : null);
-    if (imp) s += ' · imprint ' + imp.factor.toFixed(3) + ' (\u03a9 ' + imp.omega.toFixed(2) + ', \u03b1 ' + imp.alpha.toFixed(2) + (imp.calibrated ? ' measured' : ' assumed') + ')';
+      ' · ' + bytesUsed + '/' + field.pooled.length + ' pooled bytes · ' + qrngSelection(field).text + ' · ' + qrngTiersText(field) + ' · ' + qrngContrastText(field) + ' · ' + qrngQuotaLine(field.quota);
+    var liveTier = qrngTierZ(field, QRNG_LIVE_TIER);
+    if (liveTier.z !== null && field.contrast.z !== null) {
+      var ownImp = qrngImprint(Math.abs(liveTier.z), liveTier.z - field.contrast.z);
+      s += ' · imprint ' + ownImp.factor.toFixed(3) + ' (own collapse vs baseline field)';
+    } else s += ' · imprint unavailable';
     return s;
   }
   function qrngShowProv(field, bytesUsed) {
@@ -1499,10 +1555,15 @@
   ];
   let lastDraw = { glyph: '', facet: '', frame: -1, sentence: -1 };
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function fieldReading(g, role, ent) {
+  function fieldReading(g, role, ent, facetEnt) {
     ent = ent || makeBrowserEntropy();
+    // The emphasized facet is part of the answer, so in a live reading it
+    // is drawn from the glyph stream (own collapse); frame and sentence
+    // come from ent (shared bytes). Daily/lexicon pass no facetEnt and
+    // everything comes from the browser entropy as before.
+    facetEnt = facetEnt || ent;
     const facets = g[3].split('; ');
-    let facet = facets[ent.uniform(facets.length)];
+    let facet = facets[facetEnt.uniform(facets.length)];
     if (facets.length > 1 && g[0] === lastDraw.glyph && facet === lastDraw.facet) {
       facet = facets[(facets.indexOf(facet) + 1) % facets.length];
     }
@@ -1566,29 +1627,6 @@
     saveHistory(items);
     renderHistory();
   }
-  document.getElementById('baselineBtn').addEventListener('click', function () {
-    if (qrngBusy) return;
-    qrngSetBusy(true);
-    document.getElementById('baselineBtn').textContent = 'Capturing baseline…';
-    var coh = document.getElementById('coherence');
-    coh.innerHTML = '<small>Capturing baseline — fetching the live field (all six pooled sources at once, plus the pre-generated contrast pair)…</small>'; coh.hidden = false;
-    qrngFetchField().then(function (field) {
-      if (!field.fresh.length) throw new Error('No fresh quantum source answered — no baseline was stored.');
-      qrngBaseline = { z: field.stoufferZ, sources: field.fresh.map(function (d) { return QRNG_NAMES[d.id]; }).join(', '), at: field.fetchedAt.toLocaleString() };
-      document.getElementById('baselineBtn').textContent = 'Baseline captured ✓';
-      coh.innerHTML = '<b>Baseline captured.</b> Stouffer Z <b>' + qrngFmtZ(field.stoufferZ) + '</b> over ' + field.fresh.length + ' fresh source' + (field.fresh.length === 1 ? '' : 's') + ' (' + esc(qrngBaseline.sources) + ') · ' + esc(qrngBaseline.at) + ' · ' + esc(qrngContrastText(field)) + '<br><small>Now ask your question and scry or draw three glyphs. The reading will show its focus-minus-baseline shift. Baseline is kept in this page only; closing the page clears it.</small>';
-    }).catch(function (e) {
-      document.getElementById('baselineBtn').textContent = 'Capture baseline';
-      coh.innerHTML = '<b>Baseline failed.</b> ' + esc(e && e.message ? e.message : String(e)) + '<br><small>No baseline was stored.</small>';
-    }).then(function () { qrngSetBusy(false); });
-  });
-  document.getElementById('clearBaselineBtn').addEventListener('click', function () {
-    qrngBaseline = null;
-    document.getElementById('baselineBtn').textContent = 'Capture baseline';
-    var b = document.getElementById('clearBaselineBtn'); b.textContent = 'Cleared ✓'; setTimeout(function () { b.textContent = 'Clear baseline'; }, 1500);
-    var coh = document.getElementById('coherence');
-    coh.innerHTML = '<small>Baseline cleared.</small>'; coh.hidden = false;
-  });
   document.getElementById('coherenceBtn').addEventListener('click', function () {
     if (qrngBusy) return;
     qrngSetBusy(true);
@@ -1678,14 +1716,16 @@
     readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt at once, plus the pre-generated contrast pair (Outshift, QCi) and the DRAND control…</small>';
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
-      var ent = makeQrngEntropy(field.pooled);
-      var g = GLYPHS[ent.uniform(GLYPHS.length)];
+      var sel = qrngSelection(field);
+      var entG = makeQrngEntropy(sel.glyphBytes);
+      var entR = sel.sameStream ? entG : makeQrngEntropy(sel.readingBytes);
+      var g = GLYPHS[entG.uniform(GLYPHS.length)];
       var q = questionText();
-      var r = fieldReading(g, null, ent);
+      var r = fieldReading(g, null, entR, entG);
       spreadEl.hidden = true; spreadEl.innerHTML = '';
       readingEl.innerHTML = '<span class="big">' + g[0] + '</span><strong>' + g[0] + ' (' + g[1] + ') — ' + g[2] + '</strong><br>' + r.html +
         (q ? '<small>Asked: ' + esc(q) + '</small>' : '');
-      qrngShowProv(field, ent.bytesUsed());
+      qrngShowProv(field, entG.bytesUsed() + (sel.sameStream ? 0 : entR.bytesUsed()));
       lastReadingText = r.text + (q ? ' Asked: ' + q : '') + ' [' + lastProvText + ']';
       copyBtn.disabled = false;
       addHistory(g[0] + ' (' + g[1] + ')', r.summary, q, lastProvText);
@@ -1725,20 +1765,32 @@
     readingEl.innerHTML = '<small>Consulting the field — fetching ANU, LfDR, NQSN, QbitSeed, NIST and Qrypt at once, plus the pre-generated contrast pair (Outshift, QCi) and the DRAND control…</small>';
     qrngFetchField().then(function (field) {
       if (!field.fresh.length) throw new Error('No fresh quantum source answered (' + field.failures.map(function (r) { return QRNG_NAMES[r.id] + ': ' + r.error; }).join(' · ') + ')');
-      var ent = makeQrngEntropy(field.pooled);
+      var sel = qrngSelection(field);
+      var entG = makeQrngEntropy(sel.glyphBytes);
+      var entR = sel.sameStream ? entG : makeQrngEntropy(sel.readingBytes);
       var copy = GLYPHS.slice(), out = [], readings = [], imprints = [];
       const roles = ['Assertion', 'Transformation', 'Anchoring'];
       const q = questionText();
-      var shift = (qrngBaseline && field.stoufferZ !== null) ? (field.stoufferZ - qrngBaseline.z) : null;
-      // One pass per position: pick its glyph and compose its reading,
-      // tracking the pooled bytes spent on that position so its own
-      // imprint can be read from exactly those bytes.
+      var liveTier = qrngTierZ(field, QRNG_LIVE_TIER);
+      var alphaLive = (liveTier.z !== null && field.contrast.z !== null) ? (liveTier.z - field.contrast.z) : null;
+      // One pass per position: pick its glyph from the live stream and
+      // compose its reading from the shared stream, tracking the bytes
+      // spent on that position in both streams so its own imprint can
+      // be read from exactly those bytes.
       for (var i = 0; i < 3; i++) {
-        var start = ent.bytesUsed();
-        var g = copy.splice(ent.uniform(copy.length), 1)[0];
+        var startG = entG.bytesUsed(), startR = entR.bytesUsed();
+        var g = copy.splice(entG.uniform(copy.length), 1)[0];
         out.push(g);
-        readings.push(fieldReading(g, roles[i], ent));
-        imprints.push(qrngPositionImprint(field, shift, field.pooled.subarray(start, ent.bytesUsed())));
+        readings.push(fieldReading(g, roles[i], entR, entG));
+        var slice;
+        if (sel.sameStream) slice = sel.glyphBytes.subarray(startG, entG.bytesUsed());
+        else {
+          var gSlice = sel.glyphBytes.subarray(startG, entG.bytesUsed());
+          var rSlice = sel.readingBytes.subarray(startR, entR.bytesUsed());
+          slice = new Uint8Array(gSlice.length + rSlice.length);
+          slice.set(gSlice, 0); slice.set(rSlice, gSlice.length);
+        }
+        imprints.push(qrngPositionImprint(alphaLive, slice));
       }
       readingEl.innerHTML = '<small>Three glyphs — assertion → transformation → anchoring.' + (note ? ' ' + esc(note) : '') + ' Each position carries its own imprint, read from the bytes that drew it.</small>' +
         (q ? '<small>Asked: ' + esc(q) + '</small>' : '');
@@ -1750,7 +1802,7 @@
           (imp ? '<div class="p"><small>Imprint <b>' + imp.factor.toFixed(3) + '</b> · Ω ' + imp.omega.toFixed(2) + ' (z ' + qrngFmtZ(imp.z) + ' over ' + imp.bytes + ' bytes' + (imp.calibrated ? ', α measured' : ', α assumed') + ')</small></div>' : '') + '</figure>';
       }).join('');
       spreadEl.hidden = false;
-      qrngShowProv(field, ent.bytesUsed());
+      qrngShowProv(field, entG.bytesUsed() + (sel.sameStream ? 0 : entR.bytesUsed()));
       lastReadingText = out.map(function (g, i) {
         var t = roles[i] + ': ' + readings[i].text;
         if (imprints[i]) t += ' [imprint ' + imprints[i].factor.toFixed(3) + ', Ω ' + imprints[i].omega.toFixed(2) + ' over ' + imprints[i].bytes + ' bytes]';
