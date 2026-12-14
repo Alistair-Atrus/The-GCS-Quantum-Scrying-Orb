@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.16.0 — 2026-12-13
+
+- Outshift and QCi join as a labelled pre-generated contrast pair. Both are fetched with every field read, Worker-only, and a sample counts only when its source field reads `outshift_pregen` / `qci` respectively with `pre_generated: true` and 128 valid hex chars, checked per draw. Their samples are pre-generated and are never called live draws.
+- The pair is contrast only: never pooled, and never merged into the main Stouffer Z, which stays over the same six sources (ANU, LfDR, NQSN, QbitSeed, NIST, Qrypt) so the main series stays comparable with every earlier reading. The pair gets its own combined readout beside the main figure — per-source z, and a contrast Z of sum(z)/sqrt(n) over the fresh pair members (n = 1 or 2), unavailable when neither sample answers. It shows in the provenance, the coherence check, the baseline message and the copied reading text.
+- Burn and failure handling match the existing sources: Outshift caps at 100,000 bits/day (~195 samples/day across all visitors) and QCi limits are unknown, so a capped, down or wrong-source contrast sample is excluded as no sample and the reading still works on the rest. If all six pooled sources are down the orb still shows no reading — the contrast pair never substitutes for the pool. Usage counting for the two new Workers is not in yet; Check usage still reads ANU, QbitSeed and Qrypt only, and says so.
+- Both Workers verified live 2026-12-13 (Outshift `outshift_pregen`, QCi `qci`, both `pre_generated: true` with 128 hex). Verified in a harness on the real page code (34/34): main Stouffer over the six unchanged with the pair present, contrast Z over 2 / 1 / 0 fresh members, wrong-source and unlabelled samples excluded, pool still 384 bytes, spread and per-position imprint unchanged, baseline shift still main-only, daily glyph spends no draw.
+
 ## v0.15.0 — 2026-12-10
 
 - Glyph deck renumbered to the joint archetype-by-Unicode order (v5, 2026-12-10), the same renumber as the Discord bot's glyph map v1.11.0: 134 glyphs, the six composite entries removed and the rest reordered by closest numerological mapping. The daily glyph and daily spread now map to different glyphs for every date — today 2026-12-10 the daily glyph is Ƨ (rmem), where it was ⟊̇ (shoc) — and a live QRNG draw maps each index to a different glyph. The draw stays uniform over 134, and every fortune line is unchanged: fortunes are keyed by glyph character, so each glyph still speaks in its own voice.
