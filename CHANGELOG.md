@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.16.3 — 2026-12-14
+
+- Ko-fi support link added — footer and Details (https://ko-fi.com/alistairatrus11).
+- Check coherence button removed, with its handler and readout code: the tier figures in every reading carry the coherence information, and a separate glyph-less field read no longer earns its place. The usage card moves into Details, underneath the glyph reading with the provenance and the rest of the info, instead of appearing above the reading. The step-one line drops its baseline sentence — ask your question, draw.
+- Verified in a harness on the real page code (15/15): coherence button, handler and readout absent; usage card renders in Details under the reading with all five quota routes; scry and spread regressions intact.
+
 ## v0.16.2 — 2026-12-14
 
 - Check usage now reads all five counted Workers: ANU, QbitSeed, Qrypt and QCi monthly, Outshift daily (limit 195 samples/day). The parser accepts either period shape with validation, numbers are grouped, and the heading is "Usage" since Outshift is daily. Same patch as the checker's v0.8.1.
