@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.16.2 — 2026-12-14
+
+- Check usage now reads all five counted Workers: ANU, QbitSeed, Qrypt and QCi monthly, Outshift daily (limit 195 samples/day). The parser accepts either period shape with validation, numbers are grouped, and the heading is "Usage" since Outshift is daily. Same patch as the checker's v0.8.1.
+- An over-limit count now displays as-is with 0 left. ANU read 101/100 and the old parser rejected it, so ANU showed "not counted yet" despite a real count. The provenance quota line carries the same fix.
+- Verified against the live /quota shapes (no draws spent) and in a harness on the real page code (25/25): five-route usage display, over-limit, grouped QCi limit, invalid period/negative/non-integer rejection, one route down labelled with the others still shown, reading regression intact.
+
 ## v0.16.1 — 2026-12-13
 
 - The tiered field replaces the old combined figure. Three tiers, one draw: the pre-generated pair (Outshift, QCi) shows the baseline field — bits collapsed before the question existed, never pooled, never selecting; the live tier (ANU, LfDR, QbitSeed) is your own collapse, on-demand bits collapsed in response to the asking; the shared tier (NQSN, NIST, Qrypt) is other collapses at the same moment, identical for all readers in the window.
