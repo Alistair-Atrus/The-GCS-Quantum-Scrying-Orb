@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.16.1 — 2026-12-13
+
+- The tiered field replaces the old combined figure. Three tiers, one draw: the pre-generated pair (Outshift, QCi) shows the baseline field — bits collapsed before the question existed, never pooled, never selecting; the live tier (ANU, LfDR, QbitSeed) is your own collapse, on-demand bits collapsed in response to the asking; the shared tier (NQSN, NIST, Qrypt) is other collapses at the same moment, identical for all readers in the window.
+- Selection follows the tiers: the glyph and its emphasized facet are chosen by rejection sampling from the interleaved live bytes, the frame and sentence from the interleaved shared bytes. Personal bits answer which glyph and which aspect; shared bits shape the expression around it. If no live source answers, shared bytes choose the glyph and the readout labels the fallback; if no shared source answers, live bytes compose the reading too. Under the null every byte is uniform, so the draw stays uniform over the deck — what changes is the carrier. Spread positions draw glyphs from the live stream in sequence, each position's imprint read from its glyph/facet bytes plus frame/sentence bytes.
+- Readout: Z_live and Z_shared (Stouffer over each tier's fresh sources, per-tier n shown), α_live and α_shared (each tier's distance from the baseline field), and the imprint factor as your own collapse against that baseline — Ω_live = |Z_live|, α_live = |Z_live − pair Z|. With December's ANU and QbitSeed quotas exhausted, Z_live may rest on LfDR alone, and the per-tier n makes that visible. When the live tier or the pair does not answer, the imprint is shown unavailable rather than estimated.
+- Dropped: the main-six Stouffer Z, the captured-baseline ritual (the pair is the baseline now — no capture step), the baseline→focus shift, and the old main-based imprints. The steps are now ask, then draw.
+- Verified in a harness on the real page code (53/53): glyph index proven to come from the live bytes against a shared stream that would have chosen a different glyph, tier figures and imprint factor against hand-computed values including the LfDR-alone December shape, both tier fallbacks and pair-down states labelled, old combined figure and capture ritual absent, daily glyph spends no draw.
+
 ## v0.16.0 — 2026-12-13
 
 - Outshift and QCi join as a labelled pre-generated contrast pair. Both are fetched with every field read, Worker-only, and a sample counts only when its source field reads `outshift_pregen` / `qci` respectively with `pre_generated: true` and 128 valid hex chars, checked per draw. Their samples are pre-generated and are never called live draws.
