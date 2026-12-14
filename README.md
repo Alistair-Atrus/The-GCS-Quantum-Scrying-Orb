@@ -2,6 +2,8 @@
 
 A scrying orb whose readings are drawn from real quantum randomness, not a PRNG.
 
+Support the tool on [Ko-fi](https://ko-fi.com/alistairatrus11) — donations keep the quantum draws flowing.
+
 Ask a question, scry a single glyph or draw a three-glyph spread (Assertion → Transformation → Anchoring). Each glyph carries three fortune lines of its own — short, written for that glyph alone — and a reading draws one by entropy, so the same glyph speaks in its own voice and still varies draw to draw. The full map definition is always shown alongside, with the emphasized facet as small print underneath.
 
 ## The field read
@@ -22,7 +24,7 @@ The pair is never pooled and never selects anything: its bits collapsed before t
 
 Selection follows the tiers. The glyph and its emphasized facet are chosen by rejection sampling from the interleaved live bytes — bits collapsed in response to the asking answer which glyph and which aspect. The frame and sentence come from the interleaved shared bytes — other collapses at the same moment shape the expression around it. Rejection sampling runs on uint16 blocks, never modulo, which would bias the low indices; under the null every byte is uniform, so the draw stays uniform over the 134-glyph deck — what the tiers change is the carrier. If no live source answers, shared bytes choose the glyph and the readout labels the fallback; if no shared source answers, live bytes compose the reading too. Spread positions draw their glyphs from the live stream in sequence, and each position carries its own imprint, read from the bytes that composed it with α_live as its alpha. A whole reading uses well under 40 bytes of the pooled 384.
 
-Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256; the tier decomposition (Z_live, Z_shared, α_live, α_shared, per-tier counts); which tier chose the glyph; the imprint factor; the baseline pair with its contrast Z; the DRAND control; and the quota line. **Check coherence** is the same tiered field read on its own, without choosing glyphs. **Check usage** reads the five counted Workers without spending a draw — ANU, QbitSeed, Qrypt and QCi monthly, Outshift daily — with grouped numbers and over-limit counts shown as-is. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi.
+Provenance is shown under every live reading: each source with its bit-balance z, ones, route and SHA-256; the tier decomposition (Z_live, Z_shared, α_live, α_shared, per-tier counts); which tier chose the glyph; the imprint factor; the baseline pair with its contrast Z; the DRAND control; and the quota line. **Check usage**, in Details underneath the reading, reads the five counted Workers without spending a draw — ANU, QbitSeed, Qrypt and QCi monthly, Outshift daily — with grouped numbers and over-limit counts shown as-is. Every live field read costs 1 ANU, 1 QbitSeed and 1 Qrypt request, plus one pre-generated sample each from Outshift and QCi.
 
 If no quantum source answers, the orb shows no reading and nothing is substituted. There is no silent fallback. Daily glyph / daily spread stay deterministic for the date, and lexicon consults are just lookups — neither is a live draw.
 
@@ -35,6 +37,7 @@ If no quantum source answers, the orb shows no reading and nothing is substitute
 
 ## Version
 
+- v0.16.3: Ko-fi support link added; Check coherence button removed; usage card moves into Details underneath the reading.
 - v0.16.2: Check usage reads all five counted Workers (Outshift daily, QCi monthly added), grouped numbers, over-limit counts display as-is with 0 left.
 - v0.16.1: The tiered field replaces the old combined figure — pair as baseline field, live tier (own collapse) chooses glyph and facet, shared tier (other collapses) chooses frame and sentence, Z_live/Z_shared/α_live/α_shared with per-tier n, imprint as own collapse vs baseline; main-six Stouffer and captured-baseline ritual dropped.
 - v0.16.0: Outshift and QCi join as a labelled pre-generated contrast pair — fetched with every field read, shown beside the main Stouffer Z with their own contrast Z, never pooled and never merged into the main six.
