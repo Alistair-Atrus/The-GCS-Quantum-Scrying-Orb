@@ -18,7 +18,7 @@ Every live reading pulls all six quantum sources at once, plus the DRAND control
 - **QCi — pre-generated** (contrast pair): Quantum Computing Inc. quantum randomness, pre-generated sample via Worker only, labelled pre-generated and never called a live draw. Counts only when its source field reads `qci` with `pre_generated: true`. When down or capped it shows as no sample.
 - **DRAND** (control): a public randomness beacon, not quantum — fetched for contrast, never pooled, never in the coherence figure.
 
-The contrast pair is never pooled and never merged into the main Stouffer Z, which stays over the same six pooled sources so the main series stays comparable. The pair gets its own combined contrast Z — sum(z)/sqrt(n) over the fresh pair members — shown beside the main figure in the provenance and the coherence check.
+The contrast pair is never pooled and never merged into the main Stouffer Z, which stays over the same six pooled sources so the main series stays comparable. The readout is tiered. The pair shows the baseline field: its combined contrast Z is the reference both other tiers are read against, α_live = |Z_live − pair Z| for your own collapse and α_shared = |Z_shared − pair Z| for other collapses at the same moment, each with its fresh count shown. The imprint factor is your own collapse against that baseline — Ω_live = |Z_live|, α_live as above. Selection follows the tiers: the glyph and its emphasized facet are chosen by rejection sampling from the interleaved live bytes, the frame and sentence from the interleaved shared bytes; if no live source answers, shared bytes choose the glyph and the readout labels the fallback, and the pair never selects anything. The old main-six Stouffer, captured-baseline ritual and main-based imprints were dropped in v0.16.1.
 
 The pooled bytes choose the glyph, the facet, the frame, and the sentence, by rejection sampling on uint16 blocks — never modulo, which would bias the low indices. A whole reading uses well under 40 bytes of the pooled 384.
 
@@ -35,6 +35,7 @@ If no quantum source answers, the orb shows no reading and nothing is substitute
 
 ## Version
 
+- v0.16.1: The tiered field replaces the old combined figure — pair as baseline field, live tier (own collapse) chooses glyph and facet, shared tier (other collapses) chooses frame and sentence, Z_live/Z_shared/α_live/α_shared with per-tier n, imprint as own collapse vs baseline; main-six Stouffer and captured-baseline ritual dropped.
 - v0.16.0: Outshift and QCi join as a labelled pre-generated contrast pair — fetched with every field read, shown beside the main Stouffer Z with their own contrast Z, never pooled and never merged into the main six.
 - v0.13.3: Local mode removed — the orb is live QRNG only; daily glyph/spread and lexicon consults unchanged.
 - v0.13.2: Imprint readout in words only — no formula displayed; per-read cost line now counts ANU, QbitSeed and Qrypt.
