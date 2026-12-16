@@ -37,6 +37,7 @@ If no quantum source answers, the orb shows no reading and nothing is substitute
 
 ## Version
 
+- v0.16.5: Phonetic rename — Φ (87) harmo, 🜚 (31) integ, Ꞩ (35) sole divi; deck phonetics only, fortunes unchanged.
 - v0.16.4: Shared tier renamed — field-weather replaces “other collapses”; wording only, architecture unchanged (shared bytes still choose frame and sentence).
 - v0.16.3: Ko-fi support link added; Check coherence button removed; usage card moves into Details underneath the reading.
 - v0.16.2: Check usage reads all five counted Workers (Outshift daily, QCi monthly added), grouped numbers, over-limit counts display as-is with 0 left.
