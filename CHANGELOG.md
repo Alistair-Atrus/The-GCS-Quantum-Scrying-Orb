@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.16.4 — 2026-12-16
+
+- Shared tier renamed: the **field-weather** at the same moment replaces "other collapses" in the mode note, code comment, α_shared line, selection provenance, footer note, and README. The shared bits are ambient field conditions the asker's own collapse occurs within, identical for all readers in the window — not other people's collapses pulled into the reading.
+- Wording only. Architecture unchanged: glyph and facet from live bytes, frame and sentence from shared bytes, labelled fallbacks as before, pair never selects. No mechanics, math, or selection changed. Historical entries keep their original phrasing.
+
 ## v0.16.3 — 2026-12-14
 
 - Ko-fi support link added — footer and Details (https://ko-fi.com/alistairatrus11).
