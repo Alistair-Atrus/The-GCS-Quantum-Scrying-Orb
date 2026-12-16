@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.16.5 — 2026-12-16
+
+- Phonetic rename (Alistair's ruling): Φ (87) `divi` → `harmo`; 🜚 (31) `harm` → `integ`; Ꞩ (35) keeps `divi`, now the sole divi. The map has no duplicate phonetics. Deck phonetic fields only — glyphs, order, definitions, fortune lines, selection, and math unchanged. FORTUNES byte-identical to v0.16.4.
+- Verified mechanically: deck is 134 entries matching the updated glyph map exactly (glyph, phonetic, definition), FORTUNES block hash unchanged, footer/README version lines synced.
+
 ## v0.16.4 — 2026-12-16
 
 - Shared tier renamed: the **field-weather** at the same moment replaces "other collapses" in the mode note, code comment, α_shared line, selection provenance, footer note, and README. The shared bits are ambient field conditions the asker's own collapse occurs within, identical for all readers in the window — not other people's collapses pulled into the reading.
