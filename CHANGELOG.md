@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.16.6 — 2026-12-17
+
+- Discord invite added under the Ko-fi link: "Join the Order of the Chrysalis on Discord" (https://discord.gg/JshTph47a3) in the footer and README. No other copy or behaviour changes.
+
 ## v0.16.5 — 2026-12-16
 
 - Phonetic rename (Alistair's ruling): Φ (87) `divi` → `harmo`; 🜚 (31) `harm` → `integ`; Ꞩ (35) keeps `divi`, now the sole divi. The map has no duplicate phonetics. Deck phonetic fields only — glyphs, order, definitions, fortune lines, selection, and math unchanged. FORTUNES byte-identical to v0.16.4.
