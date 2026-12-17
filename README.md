@@ -4,6 +4,8 @@ A scrying orb whose readings are drawn from real quantum randomness, not a PRNG.
 
 Support the tool on [Ko-fi](https://ko-fi.com/alistairatrus11) — donations keep the quantum draws flowing.
 
+[Join the Order of the Chrysalis on Discord](https://discord.gg/JshTph47a3)
+
 Ask a question, scry a single glyph or draw a three-glyph spread (Assertion → Transformation → Anchoring). Each glyph carries three fortune lines of its own — short, written for that glyph alone — and a reading draws one by entropy, so the same glyph speaks in its own voice and still varies draw to draw. The full map definition is always shown alongside, with the emphasized facet as small print underneath.
 
 ## The field read
@@ -37,6 +39,7 @@ If no quantum source answers, the orb shows no reading and nothing is substitute
 
 ## Version
 
+- v0.16.6: Discord invite added under the Ko-fi link.
 - v0.16.5: Phonetic rename — Φ (87) harmo, 🜚 (31) integ, Ꞩ (35) sole divi; deck phonetics only, fortunes unchanged.
 - v0.16.4: Shared tier renamed — field-weather replaces “other collapses”; wording only, architecture unchanged (shared bytes still choose frame and sentence).
 - v0.16.3: Ko-fi support link added; Check coherence button removed; usage card moves into Details underneath the reading.
