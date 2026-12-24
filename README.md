@@ -39,6 +39,7 @@ If no quantum source answers, the orb shows no reading and nothing is substitute
 
 ## Version
 
+- v0.16.7: ≡ (iden) definition gains Alignment — deck definition only, fortunes unchanged.
 - v0.16.6: Discord invite added under the Ko-fi link.
 - v0.16.5: Phonetic rename — Φ (87) harmo, 🜚 (31) integ, Ꞩ (35) sole divi; deck phonetics only, fortunes unchanged.
 - v0.16.4: Shared tier renamed — field-weather replaces “other collapses”; wording only, architecture unchanged (shared bytes still choose frame and sentence).
