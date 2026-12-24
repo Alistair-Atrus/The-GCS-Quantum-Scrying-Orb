@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.16.7 — 2026-12-24
+
+- Definition sync (Alistair's ruling): ≡ (iden, glyph 1) definition gains Alignment — now "Identity; Equivalence; Soul; Alignment". Deck definition field only — glyphs, order, phonetics, fortune lines, selection, and math unchanged. FORTUNES byte-identical to v0.16.6.
+
 ## v0.16.6 — 2026-12-17
 
 - Discord invite added under the Ko-fi link: "Join the Order of the Chrysalis on Discord" (https://discord.gg/JshTph47a3) in the footer and README. No other copy or behaviour changes.
